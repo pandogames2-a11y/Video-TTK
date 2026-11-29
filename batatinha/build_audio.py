@@ -230,8 +230,8 @@ TURN_AWAY1 = wT('batatinha', 'game1'); creak_turn(TURN_AWAY1)
 SING1 = (T0('rule') + 0.2, wT('virou', 'turn')); music_box(*SING1)
 RUN1 = T0('rule') + 0.6
 SLIP = wT('escorregou', 'girl'); squeak(SLIP - 0.1, 0.07); whoosh(SLIP, 0.35, 0.08); thud(SLIP + 0.45, 0.28)
-put(fx, f32(tone(1568, 0.3, 0.04, 8)), wT('fila', 'fila') + 0.1); put(fx, f32(tone(2093, 0.4, 0.04, 6)), wT('fila', 'fila') + 0.2)
-for w in ('emborrachada', 'grossura', 'amortecendo', 'firmeza'): put(fx, f32(tone(1175, 0.18, 0.04, 10)), wT(w, 'fila'))
+put(fx, f32(tone(1568, 0.3, 0.04, 8)), wT('nike', 'fila') + 0.1); put(fx, f32(tone(2093, 0.4, 0.04, 6)), wT('nike', 'fila') + 0.2)
+for w in ('borracha', 'firme', 'espuma', 'amortece'): put(fx, f32(tone(1175, 0.18, 0.04, 10)), wT(w, 'fila'))
 TURN = wT('virou', 'turn'); creak_turn(TURN - 0.1); thud(TURN + 0.25, 0.18)
 OK1 = wT('milímetro', 'turn'); plim(OK1); scanner(TURN + 0.5, TE('rug') - TURN - 0.6, 0.035)
 put(fx, f32(np.concatenate([tone(196, 0.35, 0.05, 2), tone(185, 0.35, 0.05, 2), tone(175, 0.8, 0.05, 1.5)])), wT('estatelada', 'rug') + 0.2)   # sad trombone-ish

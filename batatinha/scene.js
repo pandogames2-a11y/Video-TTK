@@ -14,8 +14,8 @@ const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Mat
 function textOut(str, x, y, size, fill, opt = {}) { main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.translate(x, y); if (opt.rot) main.rotate(opt.rot); if (opt.s) main.scale(opt.s, opt.s); main.globalAlpha = opt.a ?? 1; main.textAlign = opt.align || 'center'; main.textBaseline = 'middle'; main.font = `900 ${size}px "Inter Display", Inter`; main.lineJoin = 'round'; main.lineWidth = size * 0.2; main.strokeStyle = '#08061a'; main.strokeText(str, 0, 0); main.fillStyle = fill; main.fillText(str, 0, 0); main.restore(); }
 const popS = (k, d = 0.25) => { const x = clamp(k / d); return x < 1 ? Math.max(0.01, x + Math.sin(x * Math.PI) * 0.25) : 1; };
 function fade(a, col = '0,0,0') { if (a <= 0) return; main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.fillStyle = `rgba(${col},${a})`; main.fillRect(0, 0, SW, SH); main.restore(); }
-const FILA_IMG = new Image(); FILA_IMG.src = 'tenis_fila.png'; await FILA_IMG.decode();
-const PRODUCT = { code: '2JUBS1-CKKG' };   // Mercado Livre affiliate code; the link (meli.la/2xCt7on) goes in the post description
+const FILA_IMG = new Image(); FILA_IMG.src = 'tenis_nike.png'; await FILA_IMG.decode();
+const PRODUCT = { code: '2JUBS1-C8CW' };   // Mercado Livre affiliate code (Nike Revolution 8); the link (meli.la/2QSsVuL) goes in the post description
 
 // ---------- 3D helpers ----------
 function setCam(pos, look, fov = 42) { cam3.fov = fov; cam3.updateProjectionMatrix(); cam3.position.set(...pos); cam3.lookAt(...look); cam3.updateMatrixWorld(); }
@@ -283,23 +283,23 @@ function sGirl(t) {   // side by side; she slips (thin sole) and falls flat
   vignette(main, 0.25);
 }
 function sFila(t) {   // his feet: the Fila; then the product (real photo), its features, the code
-  scan(0); const em = W0('emborrachada', 'fila') - 0.25;
+  scan(0); const em = W0('sola', 'fila') - 0.25;
   const pz = pedZ(t);
   if (t < em) {   // tracking shot of him running + a close-up insert of his Fila (thick rubber sole)
     setCam([PX - 0.2, 1.5, pz - 6.5], [PX - 0.2, 1.0, pz + 1]); draw3D(); people(fieldCrowd(t, { noGirl: true }));
-    const fi = W0('fila', 'fila') - 0.2, k = clamp((t - fi) / 0.25);
+    const fi = W0('nike', 'fila') - 0.2, k = clamp((t - fi) / 0.25);
     if (k > 0) { main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = k; main.fillStyle = 'rgba(6,8,20,0.8)'; main.beginPath(); main.arc(540, 640, 260 * popS(k, 1), 0, 7); main.fill(); main.lineWidth = 10; main.strokeStyle = '#ffd23f'; main.stroke(); main.restore();
       const pg = g; g = main; main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.translate(520, 720); main.scale(2.8 * popS(k, 1), 2.8 * popS(k, 1)); main.rotate(-0.12 + Math.sin(t * 3) * 0.03); sneaker(0, 0, 1, 'fila'); main.restore(); g = pg;
       for (let i = 0; i < 4; i++) { const a2 = t * 2 + i * 1.6; textOut('✦', 540 + Math.cos(a2) * 200, 640 + Math.sin(a2) * 170, 40, '#fff6c0', { a: 0.5 + 0.5 * Math.sin(t * 6 + i) }); }
-      tag('FILA', 540, 930, (t - fi - 0.1) / 0.25, '#1c1c22'); }
+      tag('NIKE REVOLUTION 8', 540, 930, (t - fi - 0.1) / 0.25, '#1c1c22'); }
     vignette(main, 0.25); return;
   }
   // product showcase over the blurred field
   setCam([0.3, 1.8, pz - 7.5], [0, 1.0, pz + 1]); draw3D(); people(fieldCrowd(t)); blurAll(16); fade(0.45, '6,8,24');
   const a = clamp((t - em) / 0.3); shoeShowcase(t, a, 540, 560, 880);
-  const T = [['emborrachada', 'SOLA EMBORRACHADA', 290, 880], ['grossura', '+3 CM DE SOLA', 790, 880], ['amortecendo', 'AMORTECE O PASSO', 290, 985], ['firmeza', 'FIRMEZA NO PÉ', 790, 985]];
+  const T = [['borracha', 'SOLA DE BORRACHA', 290, 880], ['firme', 'FIRME NO CHÃO', 790, 880], ['espuma', 'ESPUMA MACIA', 290, 985], ['amortece', 'AMORTECE O PASSO', 790, 985]];
   for (const [w, txt, x, y] of T) { const tw = W0(w, 'fila'); tag(txt, x, y, (t - tw + 0.1) / 0.25, '#7b3fe4'); }
-  const gro = W0('grossura', 'fila'); if (t > gro) {   // a little "3 cm" bracket on the sole of the photo
+  const gro = 1e9; if (t > gro) {   // a little "3 cm" bracket on the sole of the photo
     const k = clamp((t - gro) / 0.3); main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = k; main.strokeStyle = '#ffd23f'; main.lineWidth = 8; main.lineCap = 'round';
     const x = 980, y0 = 600, y1 = 735; main.beginPath(); main.moveTo(x - 20, y0); main.lineTo(x, y0); main.lineTo(x, y1); main.lineTo(x - 20, y1); main.stroke(); main.restore(); textOut('3 CM+', 960, 520, 50, '#ffd23f', { a: k }); }
   codeCard(1230, clamp((t - em - 0.3) / 0.3), popS(t - em - 0.3, 0.3));

@@ -15,7 +15,7 @@
 5. E então começou o primeiro jogo. Batatinha frita 1, 2, 3.
 6. A regra era simples. Quando a boneca estivesse contando, deviam correr até chegar a linha de chegada.
 7. Uma menina ao lado de Pedrinho estava correndo, mas escorregou por conta de o tênis dela ter a sola fina demais.
-8. Pedrinho já não tinha esse problema. Ele estava com um Fila em seus pés, com a sola emborrachada e de grossura de mais de 3 centímetros, amortecendo e dando firmeza aos passos de Pedrinho.
+8. ~~(Fila)~~ **Produto trocado (29/11) para o Nike Revolution 8** (Mercado Livre, código `2JUBS1-C8CW`, link https://meli.la/2QSsVuL): "Pedrinho já não tinha esse problema. Ele estava com um Nike Revolution 8 nos pés, com sola de borracha que segura firme no chão e uma espuma macia que amortece cada passo." (texto sugerido por mim no lugar da frase do usuário sobre o Fila)
 
 ### Resto escrito por mim (o usuário pediu; esperando aprovação)
 9. Quando a boneca virou, Pedrinho parou na hora. Firme. Sem escorregar nem um milímetro. → ACERTOU!

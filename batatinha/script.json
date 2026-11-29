@@ -54,8 +54,8 @@
  {
   "scene": "fila",
   "voice": "narr",
-  "text": "Pedrinho já não tinha esse problema. Ele estava com um Fila em seus pés, com a sola emborrachada e de grossura de mais de 3 centímetros, amortecendo e dando firmeza aos passos de Pedrinho.",
-  "say": "Pedrinho já não tinha esse problema. Ele estava com um Fíla em seus pés, com a sola emborrachada e de grossura de mais de três centímetros, amortecendo e dando firmeza aos passos de Pedrinho.",
+  "text": "Pedrinho já não tinha esse problema. Ele estava com um Nike Revolution 8 nos pés, com sola de borracha que segura firme no chão e uma espuma macia que amortece cada passo.",
+  "say": "Pedrinho já não tinha esse problema. Ele estava com um Nike Revolution oito nos pés, com sola de borracha que segura firme no chão e uma espuma macia que amortece cada passo.",
   "lead": 0.2,
   "tail": 0.5
  },
