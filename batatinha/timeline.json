@@ -1,133 +1,133 @@
 {
- "total": 79.16,
+ "total": 82.688,
  "fps": 30,
  "segs": [
   {
    "scene": "title",
    "voice": "narr",
    "start": 0.0,
-   "dur": 3.607,
+   "dur": 3.81,
    "vstart": 0.3,
-   "vdur": 2.807
+   "vdur": 3.01
   },
   {
    "scene": "street",
    "voice": "narr",
-   "start": 3.607,
-   "dur": 4.117,
-   "vstart": 3.907,
-   "vdur": 2.617
+   "start": 3.81,
+   "dur": 3.884,
+   "vstart": 4.11,
+   "vdur": 2.384
   },
   {
    "scene": "dorm",
    "voice": "narr",
-   "start": 7.725,
-   "dur": 6.532,
-   "vstart": 8.125,
-   "vdur": 5.732
+   "start": 7.694,
+   "dur": 6.111,
+   "vstart": 8.094,
+   "vdur": 5.311
   },
   {
    "scene": "told",
    "voice": "narr",
-   "start": 14.257,
-   "dur": 4.54,
-   "vstart": 14.457,
-   "vdur": 3.84
+   "start": 13.804,
+   "dur": 4.248,
+   "vstart": 14.004,
+   "vdur": 3.548
   },
   {
    "scene": "game1",
    "voice": "narr",
-   "start": 18.797,
-   "dur": 4.852,
-   "vstart": 19.097,
-   "vdur": 3.952
+   "start": 18.052,
+   "dur": 6.485,
+   "vstart": 18.352,
+   "vdur": 5.585
   },
   {
    "scene": "rule",
    "voice": "narr",
-   "start": 23.649,
-   "dur": 6.621,
-   "vstart": 23.849,
-   "vdur": 5.621
+   "start": 24.537,
+   "dur": 6.619,
+   "vstart": 24.737,
+   "vdur": 5.619
   },
   {
    "scene": "girl",
    "voice": "narr",
-   "start": 30.27,
-   "dur": 6.998,
-   "vstart": 30.47,
-   "vdur": 5.798
+   "start": 31.156,
+   "dur": 6.722,
+   "vstart": 31.356,
+   "vdur": 5.522
   },
   {
    "scene": "fila",
    "voice": "narr",
-   "start": 37.268,
-   "dur": 10.89,
-   "vstart": 37.468,
-   "vdur": 10.19
+   "start": 37.878,
+   "dur": 10.536,
+   "vstart": 38.078,
+   "vdur": 9.836
   },
   {
    "scene": "turn",
    "voice": "narr",
-   "start": 48.159,
-   "dur": 5.651,
-   "vstart": 48.359,
-   "vdur": 4.451
+   "start": 48.414,
+   "dur": 7.862,
+   "vstart": 48.614,
+   "vdur": 6.662
   },
   {
    "scene": "rug",
    "voice": "narr",
-   "start": 53.81,
-   "dur": 5.689,
-   "vstart": 54.01,
-   "vdur": 4.889
+   "start": 56.276,
+   "dur": 5.618,
+   "vstart": 56.476,
+   "vdur": 4.818
   },
   {
    "scene": "finish",
    "voice": "narr",
-   "start": 59.499,
-   "dur": 5.73,
-   "vstart": 59.699,
-   "vdur": 4.73
+   "start": 61.894,
+   "dur": 5.972,
+   "vstart": 62.094,
+   "vdur": 4.972
   },
   {
    "scene": "lesson",
    "voice": "narr",
-   "start": 65.229,
-   "dur": 6.297,
-   "vstart": 65.429,
-   "vdur": 5.597
+   "start": 67.866,
+   "dur": 7.109,
+   "vstart": 68.066,
+   "vdur": 6.409
   },
   {
    "scene": "cta",
    "voice": "narr",
-   "start": 71.526,
-   "dur": 7.634,
-   "vstart": 71.726,
-   "vdur": 6.234
+   "start": 74.975,
+   "dur": 7.714,
+   "vstart": 75.175,
+   "vdur": 6.314
   }
  ],
- "van_in": 4.928,
- "van_stop": 5.689,
- "door_o": 5.889,
- "door_c": 6.589,
- "van_out": 6.889,
- "away1": 21.161,
- "run1": 24.249,
+ "van_in": 5.07,
+ "van_stop": 5.673,
+ "door_o": 5.873,
+ "door_c": 6.573,
+ "van_out": 6.873,
+ "away1": 20.651,
+ "run1": 25.137,
  "sing1": [
-  23.849,
-  49.128
+  24.737,
+  49.165
  ],
- "slip": 33.085,
- "turn": 49.128,
+ "slip": 33.873,
+ "turn": 49.165,
  "ok": [
-  52.188,
-  63.074
+  53.971,
+  65.83
  ],
- "away2": 59.599,
+ "away2": 61.994,
  "sing2": [
-  60.099,
-  65.029
+  62.494,
+  67.666
  ],
- "cross": 61.644
+ "cross": 64.215
 }
