@@ -78,9 +78,21 @@ const SX = 300;
 }
 // the black van: body + cab + windows + wheels; a sliding side door (VAN.door.position.z moves)
 const VAN = new THREE.Group(); scene.add(VAN);
-{ box3(2.1, 1.9, 5.0, '#16181e', 0, 1.35, 0, VAN); box3(2.0, 0.9, 1.3, '#16181e', 0, 0.85, 2.9, VAN);
-  const ws = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.8), new THREE.MeshBasicMaterial({ color: '#2a3550' })); ws.position.set(0, 1.85, 2.52); ws.rotation.x = -0.35; VAN.add(ws);
-  for (const sx of [-1, 1]) { const sw = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.7), new THREE.MeshBasicMaterial({ color: '#232c44' })); sw.position.set(sx * 1.06, 1.85, 1.6); sw.rotation.y = sx * Math.PI / 2; VAN.add(sw); }
+{ box3(2.1, 1.9, 3.6, '#16181e', 0, 1.35, -0.7, VAN); box3(2.1, 0.75, 1.4, '#16181e', 0, 0.78, 1.8, VAN); box3(2.1, 0.12, 1.4, '#16181e', 0, 2.24, 1.8, VAN, 0.0);
+  for (const sx of [-1, 1]) box3(0.08, 1.0, 0.1, '#16181e', sx * 1.0, 1.75, 2.48, VAN, 0.0); box3(2.0, 0.9, 1.3, '#16181e', 0, 0.85, 2.9, VAN);
+  const glass = new THREE.MeshBasicMaterial({ color: '#9fc4e0', transparent: true, opacity: 0.35, depthWrite: false }); const ws = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.8), glass); ws.position.set(0, 1.85, 2.52); ws.rotation.x = -0.35; VAN.add(ws);
+  for (const sx of [-1, 1]) { const sw = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.7), glass); sw.position.set(sx * 1.06, 1.85, 1.95); sw.rotation.y = sx * Math.PI / 2; VAN.add(sw);
+    for (const z of [-0.2, -1.6]) { const tw = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.6), new THREE.MeshBasicMaterial({ color: '#1e2838' })); tw.position.set(sx * 1.056, 1.85, z); tw.rotation.y = sx * Math.PI / 2; VAN.add(tw);
+      const fr = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.7), new THREE.MeshBasicMaterial({ color: '#0a0a0e' })); fr.position.set(sx * 1.054, 1.85, z); fr.rotation.y = sx * Math.PI / 2; VAN.add(fr); }
+    const mir = box3(0.08, 0.18, 0.22, '#16181e', sx * 1.2, 1.75, 2.45, VAN, 0.0);
+    const hd = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.05, 0.3), new THREE.MeshBasicMaterial({ color: '#8a8e98' })); hd.position.set(sx * 1.08, 1.2, -0.9); VAN.add(hd); }
+  // cab interior: dashboard, seats, steering wheel (seen through the glass)
+  box3(1.9, 0.3, 0.4, '#22242a', 0, 1.25, 2.45, VAN, 0.0); for (const sx of [-1, 1]) { box3(0.6, 0.12, 0.6, '#2a2c34', sx * 0.48, 0.95, 1.6, VAN, 0.0); box3(0.6, 0.8, 0.12, '#2a2c34', sx * 0.48, 1.4, 1.28, VAN, 0.0); }
+  { const sw2 = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.025, 8, 20), toon('#111')); sw2.position.set(-0.48, 1.45, 2.2); sw2.rotation.x = -0.5; VAN.add(sw2); }
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.6), new THREE.MeshBasicMaterial({ color: '#1e2838' })); back.position.set(0, 1.9, -2.51); back.rotation.y = Math.PI; VAN.add(back);
+  for (const sx of [-1, 1]) { const tl = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.3), new THREE.MeshBasicMaterial({ color: '#d02020' })); tl.position.set(sx * 0.85, 1.0, -2.51); tl.rotation.y = Math.PI; VAN.add(tl); }
+  const grill = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.25), new THREE.MeshBasicMaterial({ color: '#2a2c32' })); grill.position.set(0, 0.75, 3.56); VAN.add(grill);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.15), new THREE.MeshBasicMaterial({ color: '#e8e8e0' })); plate.position.set(0, 0.45, 3.561); VAN.add(plate);
   for (const [sx, z] of [[-1, 1.9], [1, 1.9], [-1, -1.7], [1, -1.7]]) { const w = inked(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 16), toon('#0c0c10'), 0.03, VAN); w.rotation.z = Math.PI / 2; w.position.set(sx * 1.02, 0.42, z); }
   for (const sx of [-1, 1]) { const hl = new THREE.Mesh(new THREE.CircleGeometry(0.16, 12), new THREE.MeshBasicMaterial({ color: '#fff4c8' })); hl.position.set(sx * 0.7, 0.95, 3.56); VAN.add(hl); }
   VAN.door = box3(0.06, 1.6, 1.6, '#0f1014', -1.08, 1.3, 0.6, VAN, 0.0);
@@ -97,10 +109,10 @@ const DX = -300;
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(30, 40), toon('#2a2e38')); ceil.rotation.x = Math.PI / 2; ceil.position.set(DX, 9, -10); scene.add(ceil);
   for (const [w, x, z, ry] of [[40, DX - 15, -10, Math.PI / 2], [40, DX + 15, -10, -Math.PI / 2], [30, DX, 10, Math.PI], [30, DX, -30, 0]]) { const wl = box3(w, 9, 0.4, '#4a5a66', x, 4.5, z); wl.rotation.y = ry; const b = box3(w + 0.02, 1.4, 0.44, '#465458', x, 0.7, z, scene, 0.0); b.rotation.y = ry; }
   // bunk beds in rows (metal frame + 2 mattresses + pillows)
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
-    const x = DX - 10 + c * 5, z = 4 - r * 7.5;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) {
+    const x = DX - 8.75 + c * 2.5, z = 4 - r * 7.5;
     for (const [px, pz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box3(0.1, 3.4, 0.1, '#8a96a2', x + px * 0.95, 1.7, z + pz * 1.0, scene, 0.0);
-    for (const y of [0.4, 2.1]) { box3(2.0, 0.12, 2.1, '#7a8894', x, y, z, scene, 0.0); box3(1.9, 0.26, 2.0, '#b8b4a8', x, y + 0.19, z, scene, 0.02); box3(0.6, 0.18, 1.6, '#d0ccc0', x - 0.6, y + 0.4, z, scene, 0.02);
+    for (const y of [0.25, 2.0]) { box3(2.0, 0.12, 2.1, '#7a8894', x, y, z, scene, 0.0); box3(1.9, 0.26, 2.0, '#b8b4a8', x, y + 0.19, z, scene, 0.02); box3(0.6, 0.18, 1.6, '#d0ccc0', x - 0.6, y + 0.4, z, scene, 0.02);
       box3(1.2, 0.08, 1.98, '#5a7ab8', x + 0.3, y + 0.35, z, scene, 0.0); }   // blue blanket
   }
   for (let i = 0; i < 4; i++) { const lp = new THREE.Mesh(new THREE.BoxGeometry(3, 0.12, 0.6), new THREE.MeshBasicMaterial({ color: '#f4f4e8' })); lp.position.set(DX, 8.9, 2 - i * 8); scene.add(lp);

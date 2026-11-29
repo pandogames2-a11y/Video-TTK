@@ -223,13 +223,12 @@ whoosh(DOOR_O, 0.3, 0.12); click(DOOR_O + 0.25, 0.2); door_slam(DOOR_C); whoosh(
 n = int((TE('told') - T0('dorm')) * SR); put(mus, f32(np.sin(2 * np.pi * 60 * np.arange(n) / SR) * 0.012), T0('dorm'))
 crowd(T0('dorm') + 0.3, TE('told') - 0.2, 0.012)
 SCR_ON = T0('told') + 0.2; put(fx, f32(tone(880, 0.25, 0.06, 6)), SCR_ON); put(fx, f32(tone(660, 0.4, 0.05, 4)), SCR_ON + 0.18)
-sting(wT('sobreviver', 'told'), 0.12)
+sting(wT('vencer', 'told'), 0.12)
 # game 1: card whoosh + bell, the doll turns away on "batatinha"
 whoosh(T0('game1') + 0.1, 0.4, 0.1); bell(T0('game1') + 0.35, 196, 0.12)
 TURN_AWAY1 = wT('batatinha', 'game1'); creak_turn(TURN_AWAY1)
 SING1 = (T0('rule') + 0.2, wT('virou', 'turn')); music_box(*SING1)
 RUN1 = T0('rule') + 0.6
-walk_steps(RUN1, SING1[1], 0.17, 0.045); walk_steps(RUN1 + 0.08, SING1[1], 0.23, 0.025)
 SLIP = wT('escorregou', 'girl'); squeak(SLIP - 0.1, 0.07); whoosh(SLIP, 0.35, 0.08); thud(SLIP + 0.45, 0.28)
 put(fx, f32(tone(1568, 0.3, 0.04, 8)), wT('fila', 'fila') + 0.1); put(fx, f32(tone(2093, 0.4, 0.04, 6)), wT('fila', 'fila') + 0.2)
 for w in ('emborrachada', 'grossura', 'amortecendo', 'firmeza'): put(fx, f32(tone(1175, 0.18, 0.04, 10)), wT(w, 'fila'))
@@ -238,7 +237,7 @@ OK1 = wT('milímetro', 'turn'); plim(OK1); scanner(TURN + 0.5, TE('rug') - TURN 
 put(fx, f32(np.concatenate([tone(196, 0.35, 0.05, 2), tone(185, 0.35, 0.05, 2), tone(175, 0.8, 0.05, 1.5)])), wT('estatelada', 'rug') + 0.2)   # sad trombone-ish
 TURN_AWAY2 = T0('finish') + 0.1; creak_turn(TURN_AWAY2)
 SING2 = (T0('finish') + 0.6, TE('finish') - 0.2); music_box(*SING2, 0.06)
-CROSS = wT('cruzou', 'finish'); walk_steps(SING2[0], CROSS + 0.3, 0.16, 0.05)
+CROSS = wT('cruzou', 'finish')
 OK2 = wT('passou', 'finish'); plim(OK2)
 for j, f in enumerate([523, 659, 784, 1047]): put(fx, f32(tone(f, 0.45 if j < 3 else 0.9, 0.06, 3)), CROSS + 0.1 + j * 0.12)
 for i in range(6): click(CROSS + 0.15 + i * 0.07, 0.08)   # confetti pops

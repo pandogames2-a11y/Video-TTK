@@ -30,8 +30,8 @@ function people(list) {
     const o = p.o || {}, back = p.who === 'back' || p.who.endsWith('Back');
     let ry = p.ry; if (ry === undefined) { ry = Math.atan2(cam3.position.x - p.x, cam3.position.z - p.z); if (back) ry += Math.PI; }
     const armR = o.phone ? 'phone' : o.armR && o.armR[3] < -600 ? 'up' : o.armRk, look = o.look || [0, 0];
-    H.pose({ x: p.x, z: p.z, ry, run: Math.min(1, o.walk || 0), phase: o.phase || 0, sit: !!o.sit, seat: o.seat, lie: p.lie, shoes: o.shoes, armR, armL: o.armLk, phone: !!o.phone, look: o.headYaw || 0,
-      face: { mouth: o.mouth, brows: o.brows, blink: o.blink, sweat: o.sweat, look } });
+    H.pose({ x: p.x, z: p.z, y: p.y, nod: o.nod, ry, run: Math.min(1, o.walk || 0), phase: o.phase || 0, sit: !!o.sit, seat: o.seat, lie: p.lie, shoes: o.shoes, armR, armL: o.armLk, phone: !!o.phone, look: o.headYaw || 0,
+      face: { mouth: o.mouth, brows: o.brows, blink: o.blink, sweat: o.sweat, look, mask: o.mask } });
   }
 }
 // ---------- the doll: when she faces the field, when she sings ----------
@@ -57,13 +57,13 @@ function zRun(t, sp = 1) {   // everyone's z: run while she counts (both songs),
   return z;
 }
 const ZT = zRun(RUN1_END);   // Pedrinho's spot when she turned
-const V2 = (-31.5 - ZT) / Math.max(0.6, TL.cross + 0.4 - TL.sing2[0]);   // the last run: he reaches the line at "cruzou"
-function pedZ(t) { let z = zRun(t); if (t > TL.sing2[0]) z = ZT - V2 * Math.min(t - TL.sing2[0], TL.cross + 0.4 - TL.sing2[0]) - Math.max(0, Math.min(1.6, (t - TL.cross - 0.4) * 2)); return z; }
+const V2 = (ZT + 31.5) / Math.max(0.6, TL.cross + 0.4 - TL.sing2[0]);   // the last run: he reaches the line at "cruzou"
+function pedZ(t) { let z = zRun(t); if (t > TL.sing2[0]) z = ZT - V2 * Math.min(t - TL.sing2[0], TL.cross + 0.4 - TL.sing2[0]) - Math.max(0, Math.min(1.0, (t - TL.cross - 0.4) * 2)); return z; }
 const running = t => (t > TL.run1 && t < RUN1_END) || (t > TL.sing2[0] && t < TL.cross + 1.0);
 const GX = -1.7, PX = 0.9;
 const GSLIDE = (t) => clamp((t - TL.slip) / 0.7);
 function girlZ(t) { return t < TL.slip ? zRun(t) : zRun(TL.slip) - 1.6 * ease(GSLIDE(t)); }
-const EXTRAS = [[-6.2, 0.86], [-4.4, 0.78], [-2.9, 1.04], [2.4, 0.92], [3.9, 0.82], [5.5, 0.97], [7.2, 0.74]].map(([x, sp], k) => ({ x, sp, k }));
+const EXTRAS = [[-6.2, 0.86], [-4.4, 0.78], [-2.9, 1.04], [2.4, 0.92], [3.9, 0.82], [5.5, 0.97], [7.2, 0.74], [-8.2, 0.9], [-5.3, 0.7], [-3.6, 0.95], [3.1, 0.76], [4.7, 1.02], [6.4, 0.84], [8.4, 0.8], [-7.1, 0.93], [9.3, 0.88]].map(([x, sp], k) => ({ x, sp, k }));
 function extraZ(e, t) { let z = zRun(t, e.sp); if (t > TL.sing2[0]) z = zRun(RUN1_END, e.sp) - V2 * e.sp * 0.8 * clamp(t - TL.sing2[0], 0, 4); return Math.max(z, -34); }
 function fieldCrowd(t, opt = {}) {   // the extras + the girl + Pedrinho, front-facing, running/frozen
   const run = running(t), ph = t * 11;
@@ -125,10 +125,11 @@ function screenDraw(mode, t) {   // the dorm's big screen
 }
 
 // ---------- scenes ----------
-function sTitle(t) {   // flash-forward: the players lined up at the start line, the doll facing them at the far end
-  setCam([0.9, 1.7, 8.5], [0, 12, -40]); scan(0.6, Math.sin(t) * 4, -3); draw3D();
+function sTitle(t) {   // Pedrinho, seen from low behind his shoulder, staring up at the giant doll
+  setCam([PX + 0.7, 0.7, 3.8], [PX - 0.9, 9.0, -40], 46); scan(0); draw3D();
   drawDoll(t, { eyes: 'scan' });
-  people([...EXTRAS.map(e => ({ x: e.x * 0.8, z: 0.2, who: 'extraBack', k: e.k })), { x: GX, z: 0.3, who: 'girlBack' }, { x: PX, z: 0.4, who: 'back', o: { shoes: 'fila' } }]);
+  people([{ x: PX, z: 0.4, ry: Math.PI + 0.15, who: 'ped', o: { shoes: 'fila', nod: -0.45, mouth: 'o', brows: -0.8, sweat: true, look: [0, -1] } },
+    ...[[-2.6, 0.6], [-4.4, 0.2], [-6.3, 0.5]].map(([x, z], i) => ({ x, z, ry: Math.PI, who: 'extra', k: i }))]);
   vignette(main, 0.25);
 }
 function titleZoom(t) {
@@ -144,13 +145,18 @@ function sStreet(t) {   // walking home with the phone... a black van stops next
   if (t >= TL.van_in && t < TL.van_stop) { const k = clamp((t - TL.van_in) / (TL.van_stop - TL.van_in)); vz = lerp(30, PZS, 1 - Math.pow(1 - k, 2.2)); }
   const door = t < TL.door_o ? 0 : t < TL.door_o + 0.25 ? (t - TL.door_o) / 0.25 : t < TL.door_c - 0.2 ? 1 : t < TL.door_c ? (TL.door_c - t) / 0.2 : 0;
   vanAt(SX + 2.3, vz + 0.6, door, 1);
-  sunAt(SX, -10); setCam([SX - 2.2, 1.7, -3.5], [SX + 4.3, 1.1, -12]); draw3D();
-  if (t < TL.door_c - 0.1) people([{ x: SX + 5.2, z: pz, who: 'ped', o: { walk: t < TL.van_stop ? 0.5 : 0, phase: t * 7, phone: 'R', armR: [150, -480, 160, -560], mouth: t > TL.van_stop - 0.4 ? 'o' : 'smile', look: t > TL.van_stop - 0.4 ? [-1, 0] : [0.3, -0.3], brows: t > TL.van_stop - 0.4 ? -1 : 0 } }]);
+  sunAt(SX, -10);
+  if (t > TL.van_stop - 0.1 && t < TL.door_c - 0.15) { const vf = vz + 0.6 - 3.6; setCam([SX + 1.5, 2.0, vf - 4.6], [SX + 1.9, 1.7, vf + 1.5], 34); }   // through the windshield: the masked driver in red
+  else setCam([SX - 2.2, 1.7, -3.5], [SX + 4.3, 1.1, -12]);
+  draw3D();
+  DRV.pose({ x: -0.48, z: 1.55, ry: 0, sit: true, seat: 1.02, armL: 'phone', armR: 'phone', face: { mask: true } });
+  if (t < TL.door_c - 0.1) people([{ x: SX + 5.2, z: pz, ry: 0, who: 'ped', o: { walk: t < TL.van_stop ? 0.5 : 0, phase: t * 7, phone: 'R', armR: [150, -480, 160, -560], mouth: t > TL.van_stop - 0.4 ? 'o' : 'smile', look: t > TL.van_stop - 0.4 ? [-1, 0] : [0.3, -0.3], brows: t > TL.van_stop - 0.4 ? -1 : 0 } }]);
   else { const [px, py, d] = proj(SX + 5.0, 0.02, PZS); const s = ppm(d) / 200; main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.translate(px, py); main.rotate(0.4); main.fillStyle = '#1c1c22'; main.strokeStyle = '#08061a'; main.lineWidth = 3; main.beginPath(); main.roundRect(-14 * s, -8 * s, 28 * s, 16 * s, 3 * s); main.fill(); main.stroke(); main.fillStyle = `rgba(150,200,255,${0.6 + 0.4 * Math.sin(t * 6)})`; main.fillRect(-11 * s, -6 * s, 22 * s, 12 * s); main.restore(); }
   vignette(main, 0.25);
 }
-const PB = { x: DX, z: -3.5 + 0.85 };   // Pedrinho's bunk (row 1, middle), he sits on the edge
-const DORM_PEOPLE = [[-10, 4.85, 1], [5, -2.65, 1], [10, 4.85, 1], [-5, -10.15, 1], [5, -10.15, 1], [-2.5, 0.5, 0], [2.6, -6.8, 0], [-7.5, -7.2, 0], [7.5, 0.8, 0]];
+const PB = { x: DX - 1.25, z: -3.5 + 0.9 };   // Pedrinho's bunk (row 1, middle), he sits on the edge
+const BX = c => -8.75 + c * 2.5;
+const DORM_PEOPLE = [[BX(0), 4.9, 1], [BX(2), 4.9, 1], [BX(5), 4.9, 1], [BX(7), 4.9, 1], [BX(1), -2.6, 1], [BX(5), -2.6, 1], [BX(6), -2.6, 1], [BX(0), -10.1, 1], [BX(3), -10.1, 1], [BX(6), -10.1, 1], [-3.7, 0.6, 0], [3.6, 0.2, 0], [-6.2, -7.1, 0], [1.3, -7.3, 0], [6.1, -6.9, 0], [8.8, 0.4, 0]];
 function sDorm(t) {
   moon.intensity = 0; HEMI.intensity = 0.7;
   scan(0); screenDraw('off', t); scrL.intensity = 0;
@@ -158,24 +164,24 @@ function sDorm(t) {
   if (t < vi) {   // his eyes opening: lying on the lower bunk, looking along the hall (blurry, then sharp)
     const k = clamp((t - T0('dorm') - 0.2) / (vi - T0('dorm') - 0.3));
     setCam([PB.x - 0.4, 0.95, PB.z - 1.0], [PB.x - 2, 1.4, -16], 55); draw3D();
-    people(DORM_PEOPLE.map(([x, z, sit], k2) => ({ x: DX + x, z, who: 'extra', k: k2, o: { sit: !!sit, look: [0.4, 0] } })));
-    blurAll(14 * (1 - k)); eyelids(k < 0.35 ? k / 0.35 * 0.5 : k < 0.5 ? 0.5 - (k - 0.35) * 2 : (k - 0.5) * 2 + 0.2);
+    people(DORM_PEOPLE.map(([x, z, sit], k2) => ({ x: DX + x, z, who: 'extra', k: k2, o: { sit: !!sit, seat: 0.58, look: [0.4, 0] } })));
+    blurAll(26 * (1 - ease(k))); fade(0.5 * (1 - k), '0,0,0');
     vignette(main, 0.25); return;
   }
   if (t < un - 0.3) {   // sitting up on the edge of his bunk, confused
     setCam([PB.x + 0.6, 1.25, PB.z + 3.4], [PB.x - 0.2, 1.0, PB.z]); draw3D();
-    people([{ x: PB.x, z: PB.z, who: 'ped', o: { sit: true, look: [Math.sin(t * 1.5), -0.1], mouth: 'o', brows: -0.6 } }, ...DORM_PEOPLE.map(([x, z, sit], k2) => ({ x: DX + x, z, who: 'extra', k: k2, o: { sit: !!sit } }))]);
+    people([{ x: PB.x, z: PB.z, who: 'ped', o: { sit: true, seat: 0.58, look: [Math.sin(t * 1.5), -0.1], mouth: 'o', brows: -0.6 } }, ...DORM_PEOPLE.map(([x, z, sit], k2) => ({ x: DX + x, z, who: 'extra', k: k2, o: { sit: !!sit, seat: 0.58 } }))]);
     vignette(main, 0.25); return;
   }
   // wide: the whole hall, beds and people in blue uniforms
   const k = ease(clamp((t - un + 0.3) / 2.5));
   setCam([DX + lerp(9, 7, k), lerp(6.5, 5.5, k), 8.5], [DX - 1, 1.2, -10]); draw3D();
-  people([{ x: PB.x, z: PB.z, who: 'ped', o: { sit: true, look: [-0.6, 0], mouth: 'o', brows: -0.6 } }, ...DORM_PEOPLE.map(([x, z, sit], k2) => ({ x: DX + x, z, who: 'extra', k: k2, o: { sit: !!sit, look: [0.5, 0] } }))]);
+  people([{ x: PB.x, z: PB.z, who: 'ped', o: { sit: true, seat: 0.58, look: [-0.6, 0], mouth: 'o', brows: -0.6 } }, ...DORM_PEOPLE.map(([x, z, sit], k2) => ({ x: DX + x, z, who: 'extra', k: k2, o: { sit: !!sit, seat: 0.58, look: [0.5, 0] } }))]);
   vignette(main, 0.25);
 }
 function sTold(t) {   // the big screen turns on and tells them: survive the games
   moon.intensity = 0; HEMI.intensity = 0.7;
-  const k0 = t - T0('told'), sob = W0('sobreviver', 'told');
+  const k0 = t - T0('told'), sob = W0('vencer', 'told');
   screenDraw(t < sob - 0.2 ? 'welcome' : 'survive', t); scrL.intensity = 30 * clamp(k0 / 0.3);
   if (t < W0('jogos', 'told') + 0.2) {
     setCam([DX + 1.0, 2.0, -14.0], [DX - 0.2, 3.2, -29.5]); draw3D();
@@ -258,7 +264,7 @@ function sRug(t) {   // the girl, flat on the ground, totally still: it counts
 function sFinish(t) {   // the doll turns away, the last count: he runs and crosses the finish line
   scan(0);
   if (t < TL.away2 + 0.7) { setCam([0.6, 1.4, DOLLZ + 34], [0, 10, DOLLZ]); draw3D(); drawDoll(t); vignette(main, 0.25); return; }
-  setCam([1.2, 1.3, FINISH - 4.5], [0, 1.0, FINISH + 4]); draw3D();
+  setCam([1.2, 1.4, FINISH - 8.5], [0, 1.0, FINISH + 4]); draw3D();
   people(fieldCrowd(t)); confetti(t, TL.cross + 0.1); vignette(main, 0.25);
 }
 function sLesson(t) {   // past the line: thumbs up; the two "rules"
@@ -292,7 +298,7 @@ function stamps(t) {
 }
 function hook(t) {
   const tw = WORDS.filter(w => w.seg === 'title'); if (!tw.length) return;
-  titleFX(t, tw[0].t0 - 0.3, tw[tw.length - 1].t1 - 0.05, [{ txt: 'COMO SOBREVIVER', size: 96, colors: ['#ffffff', '#d9e4ff'] }, { txt: 'À BATATINHA FRITA', size: 104, colors: ['#ffe27a', '#f0a020'] }, { txt: '1, 2, 3', size: 130, colors: ['#ff8a8a', '#d01e2a'] }], 420);
+  titleFX(t, tw[0].t0 - 0.3, tw[tw.length - 1].t1 - 0.05, [{ txt: 'COMO SOBREVIVER', size: 96, colors: ['#ffffff', '#d9e4ff'] }, { txt: 'À BATATINHA FRITA', size: 104, colors: ['#ffe27a', '#f0a020'] }, { txt: '1, 2, 3', size: 130, colors: ['#ff8a8a', '#d01e2a'] }], 290);
 }
 const SCENES = { title: sTitle, street: sStreet, dorm: sDorm, told: sTold, game1: sGame1, rule: sRule, girl: sGirl, fila: sFila, turn: sTurn, rug: sRug, finish: sFinish, lesson: sLesson, cta: sCta };
 const SHK = mk();

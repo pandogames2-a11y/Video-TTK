@@ -11,7 +11,7 @@
 1. Como sobreviver à batatinha frita 1, 2, 3.
 2. Pedrinho estava andando na rua quando foi sequestrado.
 3. Quando ele abriu os olhos, ele viu que estava num lugar cheio de camas e outras pessoas com uniformes azuis.
-4. Disseram para ele que ele teria que sobreviver a alguns jogos se quisesse sobreviver.
+4. Disseram para ele que ele teria que vencer alguns jogos se quisesse sair vivo. *(trocado a pedido do usuário: "sobreviver" aparecia 2 vezes)*
 5. E então começou o primeiro jogo. Batatinha frita 1, 2, 3.
 6. A regra era simples. Quando a boneca estivesse contando, deviam correr até chegar a linha de chegada.
 7. Uma menina ao lado de Pedrinho estava correndo, mas escorregou por conta de o tênis dela ter a sola fina demais.

@@ -15,6 +15,7 @@ function faceCanvas() { const cv = document.createElement('canvas'); cv.width = 
 // draws a face onto the patch texture. f: {mouth: smile|o|scream|flat|open, brows -1..1, blink 0..1, look [x,y], sweat, iris, girl, cheeks}
 function drawFace(F, f) {
   const c = F.cv.getContext('2d'); c.clearRect(0, 0, 512, 512); c.lineCap = 'round'; c.lineJoin = 'round';
+  if (f.mask) { c.fillStyle = '#121216'; c.beginPath(); c.ellipse(256, 270, 230, 250, 0, 0, 7); c.fill(); c.fillStyle = '#2a2a32'; c.beginPath(); c.ellipse(200, 170, 60, 26, -0.3, 0, 7); c.fill(); F.tx.needsUpdate = true; return; }
   const ey = 232, lk = f.look || [0, 0], scared = f.mouth === 'o' || f.mouth === 'scream', bl = f.blink || 0;
   for (const sx of [-1, 1]) {
     const ex = 256 + sx * 80, rx = 40, ry = (scared ? 52 : 45) * (1 - bl * 0.92);
@@ -120,7 +121,8 @@ function poseHuman(H, p) {
 const PED3 = makeHuman({ hood: '#f0ad22', hoodD: '#c88a14', pants: '#2f5a96', skin: '#d0946a', hair: '#2a1a12', shoes: 'fila' });
 const GIRL3 = makeHuman({ hood: '#3f86d8', hoodD: '#2d66b0', pants: '#2d66b0', skin: '#ecbc96', hair: '#4a2414', long: true, girl: true, shoes: 'thin', iris: '#3a5a2a' });
 const EX_LOOK = [['#e8b48e', '#5a3018', false], ['#8a5a3a', '#120c0a', true], ['#f2cbaa', '#c89a50', false], ['#b07850', '#1a1210', false], ['#d8a07a', '#3a2418', true], ['#f0d0b8', '#2a1a12', false], ['#9a6a44', '#2a1a12', false], ['#e2b896', '#7a4a20', true], ['#c48a60', '#140e0a', false]];
-const EX3 = EX_LOOK.map(([skin, hair, long]) => makeHuman({ hood: '#3f86d8', hoodD: '#2d66b0', pants: '#2d66b0', skin, hair, long, girl: long, shoes: 'white', cap: !long && hair === '#120c0a' }));
+const EX_MORE = [['#f0c4a0', '#3a2010', true], ['#7a4a2c', '#0e0a08', false], ['#e6b08a', '#b08040', true], ['#c89068', '#2a1810', false], ['#f4d4bc', '#6a3a1a', false], ['#a06a46', '#1a1210', true], ['#dca482', '#2a1a12', false]];
+const EX3 = [...EX_LOOK, ...EX_MORE].map(([skin, hair, long]) => makeHuman({ hood: '#3f86d8', hoodD: '#2d66b0', pants: '#2d66b0', skin, hair, long, girl: long, shoes: 'white', cap: !long && hair === '#120c0a' }));
 
 // ---------- the giant doll (original design) ~2 m model, scaled up to 18 m ----------
 const DOLL = { root: new THREE.Group() }; scene.add(DOLL.root);
@@ -160,3 +162,7 @@ function drawDollFace(eyes) {
 }
 function poseDoll(turn, eyes, sway = 0) { DOLL.root.visible = true; DOLL.root.rotation.y = Math.PI * (1 - turn); DOLL.head.rotation.z = sway; drawDollFace(turn > 0.6 ? eyes : null); }
 function hideAll() { for (const H of CH) H.root.visible = false; }
+
+// the van driver: red jumpsuit, plain black mask (no symbols), sits inside the van
+const DRV = makeHuman({ hood: '#c8203a', hoodD: '#a01a2e', pants: '#c8203a', skin: '#d8a07a', hair: '#121216', cap: true, strings: false, shoes: 'white' });
+VAN.add(DRV.root);
