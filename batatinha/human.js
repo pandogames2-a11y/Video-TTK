@@ -6,15 +6,13 @@ let SKIN = '#c98a5e', SKIN_D = '#a86c44', HAIR = '#2a1a12', HOOD = '#e8a423', HO
 const UNIFORM = { HOOD: '#3f82d4', HOOD_D: '#2d64ad', JEANS: '#2d64ad', JEANS_D: '#234f8c' };
 function withPal(p, fn) { const old = { SKIN, SKIN_D, HAIR, HOOD, HOOD_D, JEANS, JEANS_D }; ({ SKIN = SKIN, SKIN_D = SKIN_D, HAIR = HAIR, HOOD = HOOD, HOOD_D = HOOD_D, JEANS = JEANS, JEANS_D = JEANS_D } = p); try { fn(); } finally { ({ SKIN, SKIN_D, HAIR, HOOD, HOOD_D, JEANS, JEANS_D } = old); } }
 // sneakers, side-ish view, origin = foot point; sx = which foot (-1 left, 1 right). kind: 'white' (his everyday ones), 'fila' (black mesh, thick white rubber sole), 'thin' (flat pink canvas, paper-thin sole)
-function sneaker(fx, fy, sx, kind = 'white') {
-  const up = kind === 'fila' ? '#1c1c22' : kind === 'thin' ? '#f08aa8' : '#f4f4f0', soleH = kind === 'fila' ? 28 : kind === 'thin' ? 6 : 14, soleC = kind === 'fila' ? '#f2f0f6' : kind === 'thin' ? '#f6e6ea' : '#d64036';
-  const lift = kind === 'fila' ? 14 : 0;
-  shape(up, () => { g.moveTo(fx - 34, fy - 8 - lift); g.quadraticCurveTo(fx - 30, fy - 36 - lift, fx + 4, fy - 32 - lift); g.quadraticCurveTo(fx + sx * 56 + 8, fy - 14 - lift, fx + sx * 50, fy + 14 - soleH + 14 - lift); g.lineTo(fx - 36, fy + 14 - soleH + 14 - lift); g.closePath(); }, 6);
-  rect(fx - 38, fy + 6 - (soleH - 14) - lift, sx > 0 ? 96 : 92, soleH, soleC, 6, 5);
-  if (kind === 'fila') { line([fx - 30, fy + 6 - lift, fx + 50 * sx * 0.9 + (sx < 0 ? 40 : 0), fy + 6 - lift], 3, '#c8c4d8');   // sole seam
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) ell(fx - 18 + i * 12 + j * 6, fy - 22 + j * 9 - lift, 2.5, 2.5, '#3a3a46', 0, 0);   // mesh dots
-    line([fx - 22, fy - 4 - lift, fx + 14, fy - 18 - lift], 5, '#f2f0f6'); }   // white side stripe
-  for (let i = 0; i < 2; i++) line([fx - 14 + i * 12, fy - 28 + i * 4 - lift, fx + 2 + i * 12, fy - 22 + i * 4 - lift], 3, kind === 'fila' ? '#f2f0f6' : '#9aa0a8');   // laces
+function sneaker(fx, fy, sx, kind = 'white') {   // front-ish view: a rounded upper over a sole that sits on the ground; the toe points a little outward
+  const up = kind === 'fila' ? '#1c1c22' : kind === 'thin' ? '#f08aa8' : '#f4f4f0', soleH = kind === 'fila' ? 26 : kind === 'thin' ? 6 : 14, soleC = kind === 'fila' ? '#f2f0f6' : kind === 'thin' ? '#f6e6ea' : '#d64036';
+  const ground = fy + 20, st = ground - soleH, x0 = fx - 40 - (sx < 0 ? 14 : 0), x1 = fx + 40 + (sx > 0 ? 14 : 0), top = st - 46;
+  shape(up, () => { g.moveTo(x0, st + 2); g.bezierCurveTo(x0 - 4, top + 6, fx - 26, top, fx, top); g.bezierCurveTo(fx + 26, top, x1 + 4, top + 6, x1, st + 2); g.closePath(); }, 6);
+  rect(x0 - 3, st, x1 - x0 + 6, soleH, soleC, 7, 5);
+  if (kind === 'fila') { shape('#f2f0f6', () => { g.moveTo(fx - sx * 30, st - 8); g.quadraticCurveTo(fx, st - 4, fx + sx * 34, st - 26); g.quadraticCurveTo(fx + sx * 4, st - 12, fx - sx * 30, st - 8); }, 0); line([x0 + 4, st + soleH * 0.55, x1 - 4, st + soleH * 0.55], 2, '#c8c4d8'); }
+  for (let i = 0; i < 3; i++) line([fx - 14, top + 12 + i * 9, fx + 14, top + 12 + i * 9], 3, kind === 'fila' ? '#f2f0f6' : '#9aa0a8');   // laces
 }
 function pedro(x, y, o = {}) {
   const s = o.s || 1; g.save(); g.translate(x, y); g.scale(o.flip ? -s : s, s); if (o.tilt) g.rotate(o.tilt);
@@ -26,7 +24,7 @@ function pedro(x, y, o = {}) {
     const sw = Math.sin(ph + off) * w, lift = Math.max(0, Math.cos(ph + off)) * w;
     const hip = [sx * 34, -300], knee = o.sit ? [sx * 78, -330] : [sx * 38 + sw * 30, -160 - lift * 30], foot = o.sit ? [sx * 84, -18 - SITY] : [sx * 40 + sw * 60, -18 - lift * 40];
     g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(...hip); g.lineTo(...knee); g.lineTo(...foot); g.lineWidth = 62; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 50; g.strokeStyle = sx < 0 ? JEANS : JEANS_D; g.stroke();
+    g.beginPath(); g.moveTo(...hip); g.lineTo(...knee); g.lineTo(foot[0] + (knee[0] - foot[0]) * 0.2, foot[1] - 36); g.lineWidth = 62; g.strokeStyle = OUT; g.stroke(); g.lineWidth = 50; g.strokeStyle = sx < 0 ? JEANS : JEANS_D; g.stroke();
     line([knee[0] - 12, knee[1] - 10, knee[0] + 10, knee[1] + 6], 4, '#1a2a4a');
     sneaker(foot[0], foot[1], sx, o.shoes);
   }

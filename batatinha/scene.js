@@ -158,7 +158,9 @@ function van2D(t, vz, door) {
   for (const sx of [-1, 1]) { ell(sx * 75, -40, 38, 40, '#0c0c10', 0, 6); ell(sx * 75, -40, 16, 16, '#5a5e68', 0, 4); }
   rect(-105, -235, 210, 190, '#1c1e26', 18, 7);
   if (front) { rect(-95, -225, 190, 80, '#9fc4e0', 10, 6);
-    withPal(RED_PAL, () => pedro(-40, -100, { s: 0.16, armL: [-120, -470, -60, -470], armR: [120, -470, 60, -470] })); ell(-40, -100 - 760 * 0.16, 16, 19, '#121216', 0, 2);
+    g.save(); g.beginPath(); g.roundRect(-95, -225, 190, 80, 10); g.clip();   // the driver sits behind the windshield: only head and shoulders show
+    withPal(RED_PAL, () => pedro(-45, -92, { s: 0.13, armL: [-120, -470, -60, -470], armR: [120, -470, 60, -470] })); ell(-45, -92 - 760 * 0.13, 14, 16, '#121216', 0, 2);
+    g.lineWidth = 6; g.strokeStyle = '#1a1a1e'; g.beginPath(); g.ellipse(-45, -150, 26, 10, 0, Math.PI, 0); g.stroke(); g.restore();   // steering wheel
     shape('rgba(255,255,255,0.25)', () => { g.moveTo(-90, -220); g.lineTo(-40, -220); g.lineTo(-90, -160); g.closePath(); }, 0);
     for (const sx of [-1, 1]) ell(sx * 70, -95, 18, 14, '#fff4c8', 0, 4); rect(-60, -105, 120, 26, '#2a2c32', 4, 4); rect(-28, -70, 56, 16, '#e8e8e0', 3, 3); }
   else { rect(-90, -220, 180, 70, '#1e2838', 8, 6); line([0, -220, 0, -60], 5, '#0a0a0e'); for (const sx of [-1, 1]) rect(sx * 88 - 9, -130, 18, 32, '#d02020', 3, 4); rect(-28, -80, 56, 16, '#e8e8e0', 3, 3);
