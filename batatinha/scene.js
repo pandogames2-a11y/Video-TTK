@@ -24,7 +24,29 @@ function draw3D() { RENDERED = false; main.setTransform(1, 0, 0, 1, 0, 0); main.
 function render3D() { renderer.render(scene, cam3); RENDERED = true; }
 function vanOver() {}
 // 3D actors: same list format as before. item: {x, z, who: 'ped'|'back'|'girl'|'girlBack'|'extra'|'extraBack', k, o (2D-style options), lie, ry}
+const STYLE = new URLSearchParams(location.search).get('style') || '3d';   // '3d' (all 3D) | '2d' (2D people, 3D set/objects) | 'flat' (2D people + 2D objects: van, bunks, doll)
+const PALS = [{ SKIN: '#e2b08a', SKIN_D: '#c08c68', HAIR: '#6a3a1a' }, { SKIN: '#8a5a3a', SKIN_D: '#6a4228', HAIR: '#120c0a' }, { SKIN: '#f0c8a8', SKIN_D: '#d0a688', HAIR: '#c8a060' }, { SKIN: '#b07850', SKIN_D: '#8e5c3a', HAIR: '#2a1a12' }, { SKIN: '#d8a07a', SKIN_D: '#b68058', HAIR: '#3a2418' }];
+const GIRL_PAL = { ...UNIFORM, SKIN: '#e6b48e', SKIN_D: '#c49270', HAIR: '#4a2414' };
+const RED_PAL = { HOOD: '#c8203a', HOOD_D: '#a01a2e', JEANS: '#c8203a', JEANS_D: '#a01a2e', SKIN: '#d8a07a', HAIR: '#121216' };
+function people2D(list) {   // the 2D drawings (human.js), on one layer with a light rim, far ones first; facing away from the camera → back view
+  const items = list.map(p => { const [px, py, d] = proj(p.x, p.y || 0, p.z); let back = p.who === 'back' || p.who.endsWith('Back');
+    if (p.ry !== undefined && !p.lie) { const vx = cam3.position.x - p.x, vz = cam3.position.z - p.z; back = Math.sin(p.ry) * vx + Math.cos(p.ry) * vz < 0; }
+    return { ...p, px, py, d, back }; }).filter(p => p.d > 0.3 && p.d < 140).sort((a, b) => b.d - a.d);
+  characters(SCR, () => { for (const p of items) {
+    const s = 1.7 * ppm(p.d) / 900, o = { s, ...(p.o || {}) };
+    if (o.armRk === 'thumb') o.armR = [180, -540, 170, -660]; if (o.phone) { o.phone = 'R'; o.armR = [150, -480, 160, -560]; }
+    if (p.lie) o.tilt = p.lie;
+    const yy = p.py - (p.lie ? 120 * s : 0), base = p.who.replace('Back', '');
+    const draw = () => p.back ? pedroBack(p.px, yy, o) : pedro(p.px, yy, o);
+    if (base === 'ped' || base === 'back') draw();
+    else if (base === 'girl') withPal(GIRL_PAL, () => p.back ? pedroBack(p.px, yy, o) : pedro(p.px, yy, { hair: 'long', shoes: 'thin', ...o }));
+    else if (base === 'driver') { withPal(RED_PAL, draw); ell(p.px, yy + (o.sit ? -670 : -760) * s, 100 * s, 118 * s, '#121216', 0, 6 * s); }
+    else withPal({ ...UNIFORM, ...PALS[p.k % PALS.length] }, () => p.back ? pedroBack(p.px, yy, o) : pedro(p.px, yy, { hair: p.k % 3 === 1 ? 'long' : undefined, ...o }));
+  } }, 'rgba(255,255,255,0.9)', 0);
+}
 function people(list) {
+  if (STYLE === 'flat' && cam3.position.x < -200) bunks2D();
+  if (STYLE !== '3d') return people2D(list);
   for (const p of list) {
     const H = p.who === 'ped' || p.who === 'back' ? PED3 : p.who.startsWith('girl') ? GIRL3 : EX3[p.k % EX3.length];
     const o = p.o || {}, back = p.who === 'back' || p.who.endsWith('Back');
@@ -46,6 +68,10 @@ function dollTurn(t) {
 }
 const singing = t => (t > TL.sing1[0] && t < TL.sing1[1]) || (t > TL.sing2[0] && t < TL.sing2[1]);
 function drawDoll(t, o = {}) {
+  if (STYLE === 'flat') { DOLL.root.visible = false; const [px, py, d] = proj(0, 0, DOLLZ); const tr = dollTurn(t), sway = singing(t) ? Math.sin(t * 2.4) * 0.06 : 0;
+    characters(SCR, () => bigDoll(px, py, { s: 18 * ppm(d) / 2000, turn: tr, eyes: tr > 0.9 ? (o.red ? 'red' : 'scan') : null, sway }), 'rgba(255,255,255,0.8)', 0);
+    if (singing(t)) { const H = 18 * ppm(d); for (let i = 0; i < 3; i++) { const k = ((t * 0.7 + i / 3) % 1); textOut(i % 2 ? '♪' : '♫', px + (i - 1) * H * 0.18, py - H * (1.0 + k * 0.3), 70, '#ffffff', { a: Math.sin(k * Math.PI) }); } }
+    return; }
   const tr = dollTurn(t), sway = singing(t) ? Math.sin(t * 2.4) * 0.08 : 0; poseDoll(tr, o.red ? 'red' : 'scan', sway);
   if (singing(t)) { const [px, py, d] = proj(0, 18.5, DOLLZ), H = 18 * ppm(d); for (let i = 0; i < 3; i++) { const k = ((t * 0.7 + i / 3) % 1); textOut(i % 2 ? '♪' : '♫', px + (i - 1) * H * 0.12 + Math.sin(i * 2 + t * 2) * H * 0.02, py - H * k * 0.2, 70, '#ffffff', { a: Math.sin(k * Math.PI) }); } }
 }
@@ -124,6 +150,30 @@ function screenDraw(mode, t) {   // the dorm's big screen
   SCREEN_TEX.needsUpdate = true;
 }
 
+// ---------- flat style: 2D van and 2D bunk beds ----------
+function van2D(t, vz, door) {
+  if (vz > 35) return; const front = !(t < TL.van_stop - 0.1 || t > TL.door_c - 0.15);
+  const c3 = new THREE.Vector3(SX + 2.3, 0, vz + 0.6); const [px, py, d] = proj(c3.x, 0, c3.z); if (d < 0.5) return; const s = ppm(d) / 100;   // 1 unit = 1 cm
+  const pg = g; g = main; main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.translate(px, py); main.scale(s, s);
+  for (const sx of [-1, 1]) { ell(sx * 75, -40, 38, 40, '#0c0c10', 0, 6); ell(sx * 75, -40, 16, 16, '#5a5e68', 0, 4); }
+  rect(-105, -235, 210, 190, '#1c1e26', 18, 7);
+  if (front) { rect(-95, -225, 190, 80, '#9fc4e0', 10, 6);
+    withPal(RED_PAL, () => pedro(-40, -100, { s: 0.16, armL: [-120, -470, -60, -470], armR: [120, -470, 60, -470] })); ell(-40, -100 - 760 * 0.16, 16, 19, '#121216', 0, 2);
+    shape('rgba(255,255,255,0.25)', () => { g.moveTo(-90, -220); g.lineTo(-40, -220); g.lineTo(-90, -160); g.closePath(); }, 0);
+    for (const sx of [-1, 1]) ell(sx * 70, -95, 18, 14, '#fff4c8', 0, 4); rect(-60, -105, 120, 26, '#2a2c32', 4, 4); rect(-28, -70, 56, 16, '#e8e8e0', 3, 3); }
+  else { rect(-90, -220, 180, 70, '#1e2838', 8, 6); line([0, -220, 0, -60], 5, '#0a0a0e'); for (const sx of [-1, 1]) rect(sx * 88 - 9, -130, 18, 32, '#d02020', 3, 4); rect(-28, -80, 56, 16, '#e8e8e0', 3, 3);
+    if (door > 0.05) rect(104, -200, 10, 130, '#000', 2, 3); }
+  main.restore(); g = pg;
+}
+function bunks2D() {   // the bunk beds as flat drawings, far rows first
+  const L = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) { const x = DX - 8.75 + c * 2.5, z = 4 - r * 7.5 + 1.0; const v = new THREE.Vector3(x, 0, z).project(cam3); if (v.z > 1 || v.z < -1) continue; const [px, py, d] = proj(x, 0, z); if (d > 0.4) L.push([px, py, d]); }
+  L.sort((a, b) => b[2] - a[2]); const pg = g; g = main; main.save(); main.setTransform(1, 0, 0, 1, 0, 0);
+  for (const [px, py, d] of L) { const s = ppm(d) / 100; main.save(); main.translate(px, py); main.scale(s, s);
+    for (const sx of [-1, 1]) rect(sx * 95 - 5, -340, 10, 340, '#8a96a2', 2, 3);
+    for (const y of [25, 200]) { rect(-100, -y - 12, 200, 12, '#7a8894', 2, 3); rect(-95, -y - 38, 190, 26, '#d8d4c8', 6, 3); rect(-30, -y - 44, 125, 14, '#5a7ab8', 4, 3); rect(-90, -y - 52, 50, 18, '#f0ece0', 8, 3); }
+    main.restore(); }
+  main.restore(); g = pg;
+}
 // ---------- scenes ----------
 function sTitle(t) {   // Pedrinho, seen from low behind his shoulder, staring up at the giant doll
   setCam([PX + 0.7, 0.7, 3.8], [PX - 0.9, 9.0, -40], 46); scan(0); draw3D();
@@ -149,9 +199,14 @@ function sStreet(t) {   // walking home with the phone... a black van stops next
   if (t > TL.van_stop - 0.1 && t < TL.door_c - 0.15) { const vf = vz + 0.6 - 3.6; setCam([SX + 1.5, 2.0, vf - 4.6], [SX + 1.9, 1.7, vf + 1.5], 34); }   // through the windshield: the masked driver in red
   else setCam([SX - 2.2, 1.7, -3.5], [SX + 4.3, 1.1, -12]);
   draw3D();
-  DRV.pose({ x: -0.48, z: 1.55, ry: 0, sit: true, seat: 1.02, armL: 'phone', armR: 'phone', face: { mask: true } });
+  if (STYLE === '3d') DRV.pose({ x: -0.48, z: 1.55, ry: 0, sit: true, seat: 1.02, armL: 'phone', armR: 'phone', face: { mask: true } });
+  VAN.visible = STYLE !== 'flat';
   if (t < TL.door_c - 0.1) people([{ x: SX + 5.2, z: pz, ry: 0, who: 'ped', o: { walk: t < TL.van_stop ? 0.5 : 0, phase: t * 7, phone: 'R', armR: [150, -480, 160, -560], mouth: t > TL.van_stop - 0.4 ? 'o' : 'smile', look: t > TL.van_stop - 0.4 ? [-1, 0] : [0.3, -0.3], brows: t > TL.van_stop - 0.4 ? -1 : 0 } }]);
   else { const [px, py, d] = proj(SX + 5.0, 0.02, PZS); const s = ppm(d) / 200; main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.translate(px, py); main.rotate(0.4); main.fillStyle = '#1c1c22'; main.strokeStyle = '#08061a'; main.lineWidth = 3; main.beginPath(); main.roundRect(-14 * s, -8 * s, 28 * s, 16 * s, 3 * s); main.fill(); main.stroke(); main.fillStyle = `rgba(150,200,255,${0.6 + 0.4 * Math.sin(t * 6)})`; main.fillRect(-11 * s, -6 * s, 22 * s, 12 * s); main.restore(); }
+  if (STYLE === '2d' && t > TL.van_stop - 0.1 && t < TL.door_c - 0.15) { VAN.updateMatrixWorld(true); const p = new THREE.Vector3(-0.48, 0, 1.55).applyMatrix4(VAN.matrixWorld);
+    const q = [[-0.95, 1.45], [0.95, 1.45], [0.95, 2.22], [-0.95, 2.22]].map(([x, y]) => { const w2 = new THREE.Vector3(x, y, 2.5).applyMatrix4(VAN.matrixWorld); return proj(w2.x, w2.y, w2.z); });
+    main.save(); main.beginPath(); q.forEach(([x, y], i) => i ? main.lineTo(x, y) : main.moveTo(x, y)); main.closePath(); main.clip(); people2D([{ x: p.x, z: p.z, y: 0.42, who: 'driver', o: { sit: true, armL: [-120, -470, -60, -470], armR: [120, -470, 60, -470] } }]); main.restore(); }
+  if (STYLE === 'flat') van2D(t, vz, door);
   vignette(main, 0.25);
 }
 const PB = { x: DX - 1.25, z: -3.5 + 0.9 };   // Pedrinho's bunk (row 1, middle), he sits on the edge
@@ -303,6 +358,7 @@ function hook(t) {
 const SCENES = { title: sTitle, street: sStreet, dorm: sDorm, told: sTold, game1: sGame1, rule: sRule, girl: sGirl, fila: sFila, turn: sTurn, rug: sRug, finish: sFinish, lesson: sLesson, cta: sCta };
 const SHK = mk();
 function frame(t) {
+  BEDS.visible = STYLE !== 'flat'; DOLL.root.visible = STYLE !== 'flat';
   hideAll(); HEMI.intensity = 1.6; moon.intensity = 2.6; sunAt(0, -15);
   main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1; main.globalCompositeOperation = 'source-over'; main.filter = 'none';
   const sg = [...TL.segs].reverse().find(s => t >= s.start) || TL.segs[0];

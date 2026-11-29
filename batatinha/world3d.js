@@ -109,11 +109,12 @@ const DX = -300;
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(30, 40), toon('#2a2e38')); ceil.rotation.x = Math.PI / 2; ceil.position.set(DX, 9, -10); scene.add(ceil);
   for (const [w, x, z, ry] of [[40, DX - 15, -10, Math.PI / 2], [40, DX + 15, -10, -Math.PI / 2], [30, DX, 10, Math.PI], [30, DX, -30, 0]]) { const wl = box3(w, 9, 0.4, '#4a5a66', x, 4.5, z); wl.rotation.y = ry; const b = box3(w + 0.02, 1.4, 0.44, '#465458', x, 0.7, z, scene, 0.0); b.rotation.y = ry; }
   // bunk beds in rows (metal frame + 2 mattresses + pillows)
+  var BEDS = new THREE.Group(); scene.add(BEDS);
   for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) {
     const x = DX - 8.75 + c * 2.5, z = 4 - r * 7.5;
-    for (const [px, pz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box3(0.1, 3.4, 0.1, '#8a96a2', x + px * 0.95, 1.7, z + pz * 1.0, scene, 0.0);
-    for (const y of [0.25, 2.0]) { box3(2.0, 0.12, 2.1, '#7a8894', x, y, z, scene, 0.0); box3(1.9, 0.26, 2.0, '#b8b4a8', x, y + 0.19, z, scene, 0.02); box3(0.6, 0.18, 1.6, '#d0ccc0', x - 0.6, y + 0.4, z, scene, 0.02);
-      box3(1.2, 0.08, 1.98, '#5a7ab8', x + 0.3, y + 0.35, z, scene, 0.0); }   // blue blanket
+    for (const [px, pz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box3(0.1, 3.4, 0.1, '#8a96a2', x + px * 0.95, 1.7, z + pz * 1.0, BEDS, 0.0);
+    for (const y of [0.25, 2.0]) { box3(2.0, 0.12, 2.1, '#7a8894', x, y, z, BEDS, 0.0); box3(1.9, 0.26, 2.0, '#b8b4a8', x, y + 0.19, z, BEDS, 0.02); box3(0.6, 0.18, 1.6, '#d0ccc0', x - 0.6, y + 0.4, z, BEDS, 0.02);
+      box3(1.2, 0.08, 1.98, '#5a7ab8', x + 0.3, y + 0.35, z, BEDS, 0.0); }   // blue blanket
   }
   for (let i = 0; i < 4; i++) { const lp = new THREE.Mesh(new THREE.BoxGeometry(3, 0.12, 0.6), new THREE.MeshBasicMaterial({ color: '#f4f4e8' })); lp.position.set(DX, 8.9, 2 - i * 8); scene.add(lp);
     const pl = new THREE.PointLight('#e8eeff', 45, 18, 1.3); pl.position.set(DX, 8.2, 2 - i * 8); scene.add(pl); }
