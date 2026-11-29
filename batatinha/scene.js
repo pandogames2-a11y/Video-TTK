@@ -15,7 +15,7 @@ function textOut(str, x, y, size, fill, opt = {}) { main.save(); main.setTransfo
 const popS = (k, d = 0.25) => { const x = clamp(k / d); return x < 1 ? Math.max(0.01, x + Math.sin(x * Math.PI) * 0.25) : 1; };
 function fade(a, col = '0,0,0') { if (a <= 0) return; main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.fillStyle = `rgba(${col},${a})`; main.fillRect(0, 0, SW, SH); main.restore(); }
 const FILA_IMG = new Image(); FILA_IMG.src = 'tenis_fila.png'; await FILA_IMG.decode();
-const PRODUCT = { code: '2JUBS1-CKKG' };   // Mercado Livre affiliate code; the link (meli.la/2xCt7on) goes in the post description
+const PRODUCT = { code: '2JUBS1-C8CW' };   // Mercado Livre affiliate code (Nike Revolution 8); the link (meli.la/2QSsVuL) goes in the post description
 
 // ---------- 3D helpers ----------
 function setCam(pos, look, fov = 42) { cam3.fov = fov; cam3.updateProjectionMatrix(); cam3.position.set(...pos); cam3.lookAt(...look); cam3.updateMatrixWorld(); }
