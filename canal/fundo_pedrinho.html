@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../poco/art.js"></script>
+<script src="../poco/human.js"></script>
+<script>
+// Pedrinho background. ?m=v phone wallpaper 1080x1920 | ?m=w YouTube banner 2560x1440 (content inside the 1546x423 safe area)
+const MODE = new URLSearchParams(location.search).get('m') || 'v';
+const W = MODE === 'v' ? 1080 : 2560, H = MODE === 'v' ? 1920 : 1440;
+const C = document.getElementById('c'); C.width = W; C.height = H;
+const M = main, lay = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+let rs = 12345; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+// sky
+const sky = M.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#081233'); sky.addColorStop(0.55, '#1d3a86'); sky.addColorStop(1, '#3a62c4');
+M.fillStyle = sky; M.fillRect(0, 0, W, H);
+for (let i = 0; i < (MODE === 'v' ? 140 : 260); i++) { const x = rnd() * W, y = rnd() * H * 0.7, r = rnd() * 2.4 + 0.6; M.fillStyle = `rgba(255,255,255,${0.3 + rnd() * 0.6})`; M.beginPath(); M.arc(x, y, r, 0, 7); M.fill(); }
+// moon
+const mx = MODE === 'v' ? 800 : 1880, my = MODE === 'v' ? 380 : 600, mr = MODE === 'v' ? 120 : 90;
+M.save(); M.shadowColor = '#fff6c8'; M.shadowBlur = 90; M.fillStyle = '#fff3c4'; M.beginPath(); M.arc(mx, my, mr, 0, 7); M.fill(); M.restore();
+M.fillStyle = 'rgba(200,190,140,0.5)'; for (const [dx, dy, r] of [[-35, -20, 0.18], [30, 35, 0.13], [20, -40, 0.08]]) { M.beginPath(); M.arc(mx + dx * mr / 120, my + dy * mr / 120, r * mr, 0, 7); M.fill(); }
+// rays behind Pedrinho
+const px = MODE === 'v' ? 540 : 1420;
+M.save(); M.translate(px, MODE === 'v' ? 1000 : 720); M.globalAlpha = 0.07; M.fillStyle = '#fff';
+for (let i = 0; i < 18; i++) { M.rotate(Math.PI * 2 / 18); M.beginPath(); M.moveTo(0, 0); M.lineTo(-80, -1800); M.lineTo(80, -1800); M.fill(); }
+M.restore();
+// houses silhouette on a hill with lit windows
+const hillY = MODE === 'v' ? 1560 : 920;
+g = M;
+M.fillStyle = '#0e1a40'; M.beginPath(); M.moveTo(0, hillY + 40); M.quadraticCurveTo(W / 2, hillY - 60, W, hillY + 40); M.lineTo(W, H); M.lineTo(0, H); M.fill();
+const houses = MODE === 'v' ? [[90, 1.0], [300, 0.8], [800, 0.9], [990, 1.1]] : [[260, 1.0], [520, 0.8], [1760, 1.0], [2020, 0.85], [2280, 1.1]];
+for (const [x, k] of houses) {
+  const base = hillY + 40 - 100 * Math.sin(Math.PI * x / W) * 0.9 + 20, w = 170 * k, h = 130 * k;
+  M.fillStyle = '#131f4a'; M.fillRect(x - w / 2, base - h, w, h + 400);
+  M.beginPath(); M.moveTo(x - w / 2 - 20, base - h); M.lineTo(x, base - h - 90 * k); M.lineTo(x + w / 2 + 20, base - h); M.fill();
+  M.save(); M.shadowColor = '#ffc95a'; M.shadowBlur = 25; M.fillStyle = '#ffd36e';
+  M.fillRect(x - w * 0.3, base - h * 0.75, w * 0.2, h * 0.25); if (k > 0.85) M.fillRect(x + w * 0.1, base - h * 0.75, w * 0.2, h * 0.25); M.restore();
+}
+M.fillStyle = '#0a1230'; M.fillRect(0, hillY + 120, W, H);
+// sparkles
+function spark(x, y, s, a) { M.save(); M.fillStyle = `rgba(255,255,255,${a})`; M.beginPath(); M.moveTo(x, y - s); M.quadraticCurveTo(x, y, x + s, y); M.quadraticCurveTo(x, y, x, y + s); M.quadraticCurveTo(x, y, x - s, y); M.quadraticCurveTo(x, y, x, y - s); M.fill(); M.restore(); }
+const sp = MODE === 'v' ? [[180, 520, 30], [300, 330, 16], [900, 760, 22], [150, 900, 18], [640, 250, 14]] : [[860, 520, 26], [980, 400, 14], [1700, 820, 20], [800, 860, 16], [1500, 420, 12]];
+for (const [x, y, s] of sp) spark(x, y, s, 0.9);
+// Pedrinho (own layer, light rim + glow + shadow)
+const L = lay(), sil = lay(); g = L.getContext('2d');
+if (MODE === 'v') pedro(540, 1720, { s: 1.32, mouth: 'smile', brows: 0, look: [0.1, 0.05], armL: [-160, -440, -150, -340], armR: [215, -600, 235, -770] });
+else pedro(1420, 925, { s: 0.42, mouth: 'smile', brows: 0, look: [0.1, 0.05], armL: [-160, -440, -150, -340], armR: [215, -600, 235, -770] });
+g = M;
+const sc = sil.getContext('2d'); sc.drawImage(L, 0, 0); sc.globalCompositeOperation = 'source-in'; sc.fillStyle = '#cfe4ff'; sc.fillRect(0, 0, W, H);
+M.save(); M.shadowColor = 'rgba(0,0,0,0.55)'; M.shadowBlur = 50; M.shadowOffsetY = 18; M.drawImage(sil, 0, 0); M.restore();
+M.save(); M.shadowColor = '#9fd0ff'; M.shadowBlur = 45; M.drawImage(sil, 0, 0); M.restore();
+const RW = MODE === 'v' ? 9 : 6; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; M.drawImage(sil, Math.cos(a) * RW, Math.sin(a) * RW); }
+M.drawImage(L, 0, 0);
+// banner name, beside Pedrinho inside the safe area
+if (MODE === 'w') {
+  M.save(); M.font = '900 120px "Arial Black", Impact, sans-serif'; M.textAlign = 'right'; M.textBaseline = 'middle';
+  M.lineJoin = 'round'; M.lineWidth = 22; M.strokeStyle = '#0a1230'; M.strokeText('PEDRINHO', 1290, 720);
+  M.shadowColor = '#ffcf4a'; M.shadowBlur = 30; M.fillStyle = '#ffd23f'; M.fillText('PEDRINHO', 1290, 720); M.restore();
+}
+window.READY = true;
+</script></body></html>
