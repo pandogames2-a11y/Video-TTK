@@ -146,4 +146,5 @@ Quadros: 1280×720, 30 fps. Use o scratchpad para quadros e arquivos temporário
 - Sem acesso ao HuggingFace; a voz Piper vem do GitHub (sherpa-onnx releases) via `setup.sh`.
 
 ## Arquivos do canal
+- **Foto de perfil do Pedrinho 2D (humano)** (29/11/2026): `canal/perfil_2d.html` (`node canal/perfil_2d_shots.js`) → `canal/foto_perfil_pedrinho_2d_a.png` (noite azul + lua) e `_b.png` (verde-água), 1080×1080, acenando, com contorno claro.
 - `canal/foto_perfil_protagonista.png` (1024×1024) e `canal/banner_canal.png` (2560×1440). Gerados por `renderPortrait()` / `renderBanner()` em `tsunami/scene.js` (`index.html?portrait=1`).
