@@ -258,8 +258,8 @@ def happy_track(a, b, amp=1.0):   # bright C major, 126 bpm: four-on-the-floor k
         put(mus, f32(toy(midi(hook[i % len(hook)] + 12), 0.5, 0.035 * amp * fade)), t)
         t += beat; i += 1
 bell(0.02, 147, 0.16)
-game_theme(0.0, T0('fila') + 0.2)
-happy_track(T0('fila') + 0.1, TOTAL)
+if not os.environ.get('NOMUSIC'):   # NOMUSIC=1: no background tracks (the user adds the official sound in the TikTok app)
+    game_theme(0.0, T0('fila') + 0.2); happy_track(T0('fila') + 0.1, TOTAL)
 # street: his footsteps, the van arriving fast, brakes, sliding door, door slam, van leaving
 walk_steps(T0('street'), wT('quando', 'street') + 0.6, 0.5, 0.05, True)
 VAN_IN = wT('quando', 'street') - 0.4; VAN_STOP = wT('sequestrado', 'street') - 0.15
