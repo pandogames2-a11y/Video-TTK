@@ -211,8 +211,55 @@ def crowd(a, b, amp=0.02):   # people murmuring
     n = int((b - a) * SR); q = np.arange(n) / SR; x = band(rng.standard_normal(n), 300, 1800) * (0.7 + 0.3 * np.sin(2 * np.pi * 1.7 * q) * np.sin(2 * np.pi * 0.6 * q))
     put(fx, f32(x * amp * np.minimum(1, q / 0.5) * np.minimum(1, (b - a - q) / 0.5)), a)
 
+
+# ---- music: an ORIGINAL "children's game" march for the opening (recorder-like flute + toy piano + snare), then an upbeat happy track from the sneaker on ----
+def midi(n): return 440 * 2 ** ((n - 69) / 12)
+def flute(f, d, amp):
+    q = np.arange(int(d * SR)) / SR; vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * q) * np.minimum(1, q / 0.25)
+    ph = 2 * np.pi * np.cumsum(f * vib) / SR; env = np.minimum(1, q / 0.035) * np.minimum(1, (d - q) / 0.06)
+    x = np.sin(ph) + 0.22 * np.sin(2 * ph) + 0.08 * np.sin(3 * ph) + band(rng.standard_normal(len(q)), 1500, 5000) * 0.04
+    return x * env * amp
+def toy(f, d, amp):
+    q = np.arange(int(d * SR)) / SR; return (np.sin(2 * np.pi * f * q) + 0.5 * np.sin(2 * np.pi * f * 3.9 * q) * np.exp(-q * 18)) * np.exp(-q * 6) * amp
+def pluck_bass(f, d, amp):
+    q = np.arange(int(d * SR)) / SR; tri = 2 * np.abs(2 * ((q * f) % 1) - 1) - 1; return lowp(tri, 900) * np.exp(-q * 5) * amp
+def snare(at, amp=0.05):
+    m = int(0.14 * SR); q = np.arange(m) / SR; put(mus, f32(band(rng.standard_normal(m), 1500, 7000) * np.exp(-q * 30) * amp + np.sin(2 * np.pi * 190 * q) * np.exp(-q * 40) * amp * 0.6), at)
+def kick(at, amp=0.12):
+    m = int(0.25 * SR); q = np.arange(m) / SR; put(mus, f32(np.sin(2 * np.pi * (55 + 90 * np.exp(-q * 30)) * q) * np.exp(-q * 12) * amp), at)
+def clap(at, amp=0.05):
+    for j in range(3): m = int(0.05 * SR); q = np.arange(m) / SR; put(mus, f32(band(rng.standard_normal(m), 900, 3500) * np.exp(-q * 60) * amp), at + j * 0.011)
+def game_theme(a, b, amp=1.0):   # D minor march, 104 bpm; melody written for this video
+    beat = 60 / 104
+    A = [74, 77, 76, 74, 69, 0, 72, 74, 76, 77, 76, 72, 74, 0, 0, 0]
+    B = [77, 79, 81, 77, 76, 74, 72, 69, 70, 72, 74, 76, 74, 0, 0, 0]
+    mel = A + B + A + [77, 76, 74, 72, 70, 69, 70, 72, 74, 0, 74, 0, 62, 0, 0, 0]
+    bass = [50, 57, 50, 57, 46, 53, 45, 52]   # D A | Bb F | A E…
+    t, i = a, 0
+    while t < b - beat:
+        n = mel[i % len(mel)]
+        if n: put(mus, f32(flute(midi(n), beat * 0.92, 0.055 * amp)), t)
+        if i % 2 == 0: put(mus, f32(pluck_bass(midi(bass[(i // 4) % len(bass)]), beat * 1.6, 0.07 * amp)), t)
+        if i % 4 in (1, 3): snare(t, 0.035 * amp)
+        if i % 8 == 7: snare(t + beat / 2, 0.025 * amp)
+        if i % 2 == 1:
+            for k, nn in enumerate((62, 65, 69)): put(mus, f32(toy(midi(nn + 12), 0.4, 0.012 * amp)), t + beat / 2 + k * 0.01)
+        t += beat; i += 1
+def happy_track(a, b, amp=1.0):   # bright C major, 126 bpm: four-on-the-floor kick, claps, bouncy bass, glockenspiel hook (original)
+    beat = 60 / 126; chords = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 67])]
+    hook = [72, 76, 79, 76, 77, 76, 74, 72, 69, 72, 74, 76, 74, 72, 71, 72]
+    t, i = a, 0
+    while t < b - beat * 0.5:
+        root, ch = chords[(i // 4) % 4]; fade = min(1, (t - a) / 0.6) * min(1, (b - t) / 1.0)
+        kick(t, 0.11 * amp * fade)
+        if i % 2 == 1: clap(t, 0.05 * amp * fade)
+        put(mus, f32(pluck_bass(midi(root), beat * 0.5, 0.08 * amp * fade)), t); put(mus, f32(pluck_bass(midi(root + 12), beat * 0.45, 0.05 * amp * fade)), t + beat / 2)
+        for k, nn in enumerate(ch): put(mus, f32(toy(midi(nn + 12), 0.3, 0.014 * amp * fade)), t + beat / 2 + k * 0.008)
+        put(mus, f32(toy(midi(hook[i % len(hook)] + 12), 0.5, 0.035 * amp * fade)), t)
+        t += beat; i += 1
 bell(0.02, 147, 0.16)
-suspense(0.0, T0('dorm') + 0.4)
+game_theme(0.0, T0('fila') + 0.2)
+happy_track(T0('fila') + 0.1, TOTAL)
 # street: his footsteps, the van arriving fast, brakes, sliding door, door slam, van leaving
 walk_steps(T0('street'), wT('quando', 'street') + 0.6, 0.5, 0.05, True)
 VAN_IN = wT('quando', 'street') - 0.4; VAN_STOP = wT('sequestrado', 'street') - 0.15
@@ -227,7 +274,7 @@ sting(wT('vencer', 'told'), 0.12)
 # game 1: card whoosh + bell, the doll turns away on "batatinha"
 whoosh(T0('game1') + 0.1, 0.4, 0.1); bell(T0('game1') + 0.35, 196, 0.12)
 TURN_AWAY1 = wT('batatinha', 'game1'); creak_turn(TURN_AWAY1)
-SING1 = (T0('rule') + 0.2, wT('virou', 'turn')); music_box(*SING1)
+SING1 = (T0('rule') + 0.2, wT('virou', 'turn')); music_box(SING1[0], T0('fila'), 0.04)
 RUN1 = T0('rule') + 0.6
 SLIP = wT('escorregou', 'girl'); squeak(SLIP - 0.1, 0.07); whoosh(SLIP, 0.35, 0.08); thud(SLIP + 0.45, 0.28)
 put(fx, f32(tone(1568, 0.3, 0.04, 8)), wT('nike', 'fila') + 0.1); put(fx, f32(tone(2093, 0.4, 0.04, 6)), wT('nike', 'fila') + 0.2)
@@ -236,7 +283,7 @@ TURN = wT('virou', 'turn'); creak_turn(TURN - 0.1); thud(TURN + 0.25, 0.18)
 OK1 = wT('milímetro', 'turn'); plim(OK1); scanner(TURN + 0.5, TE('rug') - TURN - 0.6, 0.035)
 put(fx, f32(np.concatenate([tone(196, 0.35, 0.05, 2), tone(185, 0.35, 0.05, 2), tone(175, 0.8, 0.05, 1.5)])), wT('estatelada', 'rug') + 0.2)   # sad trombone-ish
 TURN_AWAY2 = T0('finish') + 0.1; creak_turn(TURN_AWAY2)
-SING2 = (T0('finish') + 0.6, TE('finish') - 0.2); music_box(*SING2, 0.06)
+SING2 = (T0('finish') + 0.6, TE('finish') - 0.2); music_box(*SING2, 0.035)
 CROSS = wT('cruzou', 'finish')
 OK2 = wT('passou', 'finish'); plim(OK2)
 for j, f in enumerate([523, 659, 784, 1047]): put(fx, f32(tone(f, 0.45 if j < 3 else 0.9, 0.06, 3)), CROSS + 0.1 + j * 0.12)
