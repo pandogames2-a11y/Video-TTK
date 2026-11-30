@@ -331,10 +331,25 @@ function sLesson(t) {   // past the line: thumbs up; the two "rules"
   tag('1. NÃO SE MEXA', 540, 330, (t - m + 0.1) / 0.3, '#d8262c'); tag('2. TÊNIS QUE NÃO ESCORREGA', 540, 440, (t - te + 0.1) / 0.3, '#1fae5a');
   vignette(main, 0.25);
 }
+const CTA = new URLSearchParams(location.search).get('cta') || 'yt';
+function euQuero(t, t0, cy = 1040) {   // big "COMENTA EU QUERO" speech-bubble card with a pulsing comment icon
+  const k = popS(t - t0, 0.3), pulse = 1 + 0.04 * Math.sin(t * 7); main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.translate(540, cy); main.scale(k * pulse, k * pulse); main.rotate(-0.03);
+  main.fillStyle = '#ffffff'; main.strokeStyle = '#08061a'; main.lineWidth = 9; main.beginPath(); main.roundRect(-420, -120, 840, 240, 50); main.fill(); main.stroke();
+  main.beginPath(); main.moveTo(-250, 118); main.lineTo(-300, 190); main.lineTo(-170, 118); main.closePath(); main.fill(); main.stroke(); main.fillStyle = '#ffffff'; main.fillRect(-262, 108, 96, 16);
+  main.textAlign = 'center'; main.textBaseline = 'middle'; main.fillStyle = '#1b1430'; main.font = '900 58px "Inter Display", Inter'; main.fillText('COMENTA', 0, -50);
+  main.fillStyle = '#e0245e'; main.font = '900 96px "Inter Display", Inter'; main.fillText('"EU QUERO"', 0, 30);
+  main.fillStyle = '#5a5070'; main.font = '800 30px "Inter Display", Inter'; main.fillText('que eu te mando o link no direct', 0, 96); main.restore();
+}
 function sCta(t) {
   scan(0); setCam([0.6, 4, 8], [0, 2, -30]); draw3D(); drawDoll(t); fade(0.55, '6,8,24');
   const c0 = T0('cta'), Q = W0('qual', 'cta') - 0.6;
   shoeShowcase(t, clamp((t - c0) / 0.3) * (1 - ss(Q - 0.2, Q + 0.1, t)), 540, 560, 820);
+  if (CTA === 'ig') {   // Instagram/Facebook: "comenta EU QUERO" → the automation sends the link in a DM
+    const tc = W0('comenta', 'cta'); if (t > tc - 0.2 && t < Q) euQuero(t, tc - 0.2);
+    const td = W0('descrição', 'cta'); if (t > td - 0.3 && t < Q) tag('OU O LINK TÁ NA DESCRIÇÃO ↓', 540, 1260, (t - td + 0.3) / 0.3, '#2d3277');
+    if (t < tc - 0.2) codeCard(1000, 1, popS(t - c0, 0.3));
+    if (t > Q) { euQuero(t, Q, 1150); textOut('QUAL É O PRÓXIMO JOGO?', 540, 520, 80, '#ffd23f', { s: popS(t - Q, 0.3) }); }
+    return; }
   codeCard(t < Q ? 1000 : 1240, 1, popS(t - c0, 0.3));
   if (t > Q) { textOut('QUAL É O PRÓXIMO JOGO?', 540, 520, 80, '#ffd23f', { s: popS(t - Q, 0.3) });
     const tc = W0('comenta', 'cta'); if (t > tc - 0.2) textOut('COMENTA AÍ! ↓', 540, 760, 84, '#ffffff', { a: ss(tc - 0.2, tc, t), s: popS(t - tc + 0.2, 0.3) }); }

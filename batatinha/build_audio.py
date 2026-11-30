@@ -8,7 +8,7 @@ from scipy.signal import lfilter, butter
 SR = 44100
 D = '../tts/vits-piper-pt_BR-faber-medium/pt_BR-faber-medium'
 os.makedirs('audio', exist_ok=True)
-S = json.load(open('script.json'))
+S = json.load(open(os.environ.get('SCRIPT', 'script.json')))   # SCRIPT=script_ig.json: Instagram/Facebook version ("comenta EU QUERO" at the end)
 rng = np.random.default_rng(5)
 
 def readwav(f):
