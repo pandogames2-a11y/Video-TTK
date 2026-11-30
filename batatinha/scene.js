@@ -40,11 +40,14 @@ function people2D(list) {   // the 2D drawings (human.js), on one layer with a l
     const draw = () => p.back ? pedroBack(p.px, yy, o) : pedro(p.px, yy, o);
     if (base === 'ped' || base === 'back') draw();
     else if (base === 'girl') withPal(GIRL_PAL, () => p.back ? pedroBack(p.px, yy, o) : pedro(p.px, yy, { hair: 'long', shoes: 'thin', ...o }));
+    else if (base === 'guard') { withPal(RED_PAL, () => pedro(p.px, yy, { ...o, armL: [-120, -470, -40, -440], armR: [120, -470, 60, -420] })); ell(p.px, yy - 760 * s, 100 * s, 118 * s, '#121216', 0, 6 * s);
+      g.save(); g.translate(p.px, yy - 430 * s); g.rotate(-0.5); rect(-150 * s, -14 * s, 300 * s, 28 * s, '#1a1a1e', 6 * s, 4 * s); rect(-40 * s, 0, 30 * s, 60 * s, '#1a1a1e', 4 * s, 4 * s); g.restore(); }
     else if (base === 'driver') { withPal(RED_PAL, draw); ell(p.px, yy + (o.sit ? -670 : -760) * s, 100 * s, 118 * s, '#121216', 0, 6 * s); }
     else withPal({ ...UNIFORM, ...PALS[p.k % PALS.length] }, () => p.back ? pedroBack(p.px, yy, o) : pedro(p.px, yy, { hair: p.k % 3 === 1 ? 'long' : undefined, ...o }));
   } }, 'rgba(255,255,255,0.9)', 0);
 }
 function people(list) {
+  if (STYLE === '3d') list = list.filter(p => p.who !== 'guard');
   if (STYLE === 'flat' && cam3.position.x < -200) bunks2D();
   if (STYLE !== '3d') return people2D(list);
   for (const p of list) {
@@ -87,13 +90,19 @@ const V2 = (ZT + 31.5) / Math.max(0.6, TL.cross + 0.4 - TL.sing2[0]);   // the l
 function pedZ(t) { let z = zRun(t); if (t > TL.sing2[0]) z = ZT - V2 * Math.min(t - TL.sing2[0], TL.cross + 0.4 - TL.sing2[0]) - Math.max(0, Math.min(1.0, (t - TL.cross - 0.4) * 2)); return z; }
 const running = t => (t > TL.run1 && t < RUN1_END) || (t > TL.sing2[0] && t < TL.cross + 1.0);
 const GX = -1.7, PX = 0.9;
+const GUARDS = [[-13.1, -3], [-13.1, -11], [-13.1, -19], [-13.1, -27], [13.1, -6], [13.1, -14], [13.1, -22], [13.1, -30]];   // guards in red with plain black masks, against the walls
 const GSLIDE = (t) => clamp((t - TL.slip) / 0.7);
 function girlZ(t) { return t < TL.slip ? zRun(t) : zRun(TL.slip) - 1.6 * ease(GSLIDE(t)); }
 const EXTRAS = [[-6.2, 0.86], [-4.4, 0.78], [-2.9, 1.04], [2.4, 0.92], [3.9, 0.82], [5.5, 0.97], [7.2, 0.74], [-8.2, 0.9], [-5.3, 0.7], [-3.6, 0.95], [3.1, 0.76], [4.7, 1.02], [6.4, 0.84], [8.4, 0.8], [-7.1, 0.93], [9.3, 0.88]].map(([x, sp], k) => ({ x, sp, k }));
-function extraZ(e, t) { let z = zRun(t, e.sp); if (t > TL.sing2[0]) z = zRun(RUN1_END, e.sp) - V2 * e.sp * 0.8 * clamp(t - TL.sing2[0], 0, 4); return Math.max(z, -34); }
+const Z0 = k => 0.4 + ((k * 7919) % 13) / 13 * 3.2;   // players don't start in one straight row: 0.4–3.6 m behind the line
+const VICT = { 3: 0, 10: 1 };   // extras eliminated after the doll turns (they kept moving): k → index in TL.shots
+function extraZ(e, t) { let z = Z0(e.k) - e.sp * V1 * clamp(t - TL.run1, 0, RUN1_END - TL.run1); if (e.k in VICT) return z; if (t > TL.sing2[0]) z = zRun(RUN1_END, e.sp) - V2 * e.sp * 0.8 * clamp(t - TL.sing2[0], 0, 4); return Math.max(z, -34); }
 function fieldCrowd(t, opt = {}) {   // the extras + the girl + Pedrinho, front-facing, running/frozen
   const run = running(t), ph = t * 11;
-  const L = EXTRAS.map(e => ({ x: e.x, z: extraZ(e, t), ry: Math.PI, who: 'extra', k: e.k, o: { walk: run ? 0.9 : 0, phase: ph + e.k, mouth: run ? 'o' : 'flat', armL: run ? [-170, -470 + Math.sin(ph + e.k) * 40, -150, -380] : undefined } }));
+  const L = EXTRAS.map(e => { const v = e.k in VICT ? TL.shots[VICT[e.k]] : null, mov = run || (v && t > TL.run1 && t < v - 0.25);
+    if (v && t > v) { const k = clamp((t - v) / 0.35); return { x: e.x, z: extraZ(e, t), ry: Math.PI, who: 'extra', k: e.k, lie: -Math.PI / 2 * ease(k), o: { mouth: 'o', blink: 1, brows: -1 } }; }
+    return { x: e.x, z: extraZ(e, t), ry: Math.PI, who: 'extra', k: e.k, o: { walk: mov ? 0.9 : 0, phase: ph + e.k, mouth: mov ? 'o' : 'flat', sweat: !!v && t > TL.turn, armL: mov ? [-170, -470 + Math.sin(ph + e.k) * 40, -150, -380] : undefined } }; });
+  L.push(...GUARDS.map(([x, z]) => ({ x, z, who: 'guard', ry: x > 0 ? -Math.PI / 2 : Math.PI / 2 })));
   if (!opt.noGirl) L.push(girlActor(t));
   if (!opt.noPed) L.push({ x: PX, z: pedZ(t), ry: Math.PI, who: 'ped', o: pedPose(t) });
   return L;
@@ -249,7 +258,7 @@ function sTold(t) {   // the big screen turns on and tells them: survive the gam
   }
   vignette(main, 0.25);
 }
-function lineUp(t) { return [...EXTRAS.map(e => ({ x: e.x, z: 0.3, who: 'extraBack', k: e.k })), { x: GX, z: 0.35, who: 'girlBack' }, { x: PX, z: 0.4, who: 'back', o: { shoes: 'fila' } }]; }
+function lineUp(t) { return [...GUARDS.map(([x, z]) => ({ x, z, who: 'guard' })), ...EXTRAS.map(e => ({ x: e.x, z: Z0(e.k), who: 'extraBack', k: e.k })), { x: GX, z: 0.35, who: 'girlBack' }, { x: PX, z: 0.4, who: 'back', o: { shoes: 'fila' } }]; }
 function sGame1(t) {   // first game: card; the doll faces them, then turns to the tree on "batatinha"
   scan(dollTurn(t) > 0.9 ? 0.5 : 0, Math.sin(t * 1.4) * 5, -2);
   const k = ease(clamp((t - T0('game1')) / (TE('game1') - T0('game1'))));
@@ -259,17 +268,14 @@ function sGame1(t) {   // first game: card; the doll faces them, then turns to t
   if (t < out + 0.3) { const a = 1 - ss(out, out + 0.3, t); textOut('1º JOGO', 540, 300, 120, '#ffffff', { s: popS(kc, 0.3), a }); }
   if (t > out - 0.1) textOut('BATATINHA FRITA 1, 2, 3', 540, 300, 74, '#ffd23f', { s: popS(t - out + 0.1, 0.3), a: 1 - ss(TE('game1') - 0.3, TE('game1'), t) });
 }
-function sRule(t) {   // they run toward the camera while she counts; then the finish line
-  scan(0); const ch = W0('chegar', 'rule');
-  if (t < ch - 0.1) {
-    const pz = pedZ(t); setCam([0.3, 1.8, pz - 7.5], [0, 1.0, pz + 1]); draw3D();
-    people(fieldCrowd(t));
-    const co = W0('contando', 'rule'); if (t > co - 0.1) tag('BONECA CONTANDO = CORRE!', 540, 330, (t - co + 0.1) / 0.3, '#1fae5a');
-  } else {   // the finish line, the doll singing behind it
-    const k = ease(clamp((t - ch) / 2)); setCam([1.5, lerp(1.3, 2.0, k), -5], [0, lerp(6, 7.5, k), DOLLZ]); draw3D();
-    const [lx, ly] = proj(0, 0, FINISH); main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalCompositeOperation = 'screen'; const gr = main.createRadialGradient(lx, ly, 10, lx, ly, 500); gr.addColorStop(0, `rgba(255,80,80,${0.5 + 0.3 * Math.sin(t * 8)})`); gr.addColorStop(1, 'rgba(255,80,80,0)'); main.fillStyle = gr; main.fillRect(0, 0, SW, SH); main.restore();
-    drawDoll(t); tag('LINHA DE CHEGADA', 540, ly - 140, (t - ch) / 0.3, '#d8262c');
-  }
+function sRule(t) {   // one continuous side shot: the camera travels along the side of the field, from the start line (runners leaving) to the finish line and the doll
+  scan(0); const r0 = T0('rule'), r1 = TE('rule'), k = ease(clamp((t - r0 - 0.2) / (r1 - r0 - 0.6)));
+  setCam([12.4, 5.2, lerp(7, -17, k)], [0, lerp(0.8, 8.5, k), lerp(-7, DOLLZ, k)], lerp(46, 62, ease(clamp((k - 0.6) / 0.4)))); draw3D();   // from the side of the field: pans from the start line to the finish line and the doll
+  people(fieldCrowd(t)); drawDoll(t);
+  const co = W0('contando', 'rule'); if (t > co - 0.1) tag('BONECA CONTANDO = CORRE!', 540, 330, (t - co + 0.1) / 0.3, '#1fae5a');
+  const ch = W0('chegar', 'rule');
+  if (t > ch - 0.2) { const [lx, ly2] = proj(7, 0, FINISH); main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalCompositeOperation = 'screen'; const gr = main.createRadialGradient(lx, ly2, 10, lx, ly2, 420); gr.addColorStop(0, `rgba(255,80,80,${0.45 + 0.25 * Math.sin(t * 8)})`); gr.addColorStop(1, 'rgba(255,80,80,0)'); main.fillStyle = gr; main.fillRect(0, 0, SW, SH); main.restore();
+    tag('LINHA DE CHEGADA', Math.max(260, Math.min(820, lx)), Math.min(1320, ly2 - 90), (t - ch + 0.2) / 0.3, '#d8262c'); }
   vignette(main, 0.25);
 }
 function sGirl(t) {   // side by side; she slips (thin sole) and falls flat
@@ -310,13 +316,13 @@ function sTurn(t) {   // she turns (eyes glowing), he freezes mid-stride, firm
   const pa = W0('parou', 'turn');
   if (t < pa - 0.05) { setCam([0.6, 1.4, DOLLZ + 34], [0, 10, DOLLZ]); scan(dollTurn(t) > 0.9 ? 1 : 0, 0, -18); draw3D(); drawDoll(t); vignette(main, 0.25); return; }
   const pz = pedZ(t); scan(1, PX + Math.sin(t * 1.6) * 3, pz);
-  setCam([PX - 0.2, 1.5, pz - 3.6], [PX, 1.05, pz + 1]); draw3D();
-  people(fieldCrowd(t)); scanSweep(t, 1); vignette(main, 0.25);
+  setCam([PX - 0.2, 1.6, pz - 5.2], [PX + 0.6, 1.1, pz + 1]); draw3D();
+  people(fieldCrowd(t)); shotsFX(t); scanSweep(t, 1); vignette(main, 0.25);
 }
 function sRug(t) {   // the girl, flat on the ground, totally still: it counts
   const gz = girlZ(t); scan(1, GX + Math.sin(t * 1.3) * 2.5, gz);
   setCam([GX + 1.0, 2.4, gz - 4.4], [GX + 0.8, 0.3, gz]); draw3D();
-  people(fieldCrowd(t)); scanSweep(t + 1, 0.8); vignette(main, 0.25);
+  people(fieldCrowd(t)); shotsFX(t); scanSweep(t + 1, 0.8); vignette(main, 0.25);
 }
 function sFinish(t) {   // the doll turns away, the last count: he runs and crosses the finish line
   scan(0);
@@ -353,6 +359,19 @@ function sCta(t) {
   codeCard(t < Q ? 1000 : 1240, 1, popS(t - c0, 0.3));
   if (t > Q) { textOut('QUAL É O PRÓXIMO JOGO?', 540, 520, 80, '#ffd23f', { s: popS(t - Q, 0.3) });
     const tc = W0('comenta', 'cta'); if (t > tc - 0.2) textOut('COMENTA AÍ! ↓', 540, 760, 84, '#ffffff', { a: ss(tc - 0.2, tc, t), s: popS(t - tc + 0.2, 0.3) }); }
+}
+// ---------- shots: a red laser from the nearest guard, then a flash (cartoon, no blood) ----------
+function shotTargets(t) { return [[EXTRAS.find(e => e.k === 3), 0], [EXTRAS.find(e => e.k === 10), 1], ['girl', 2]].map(([e, i]) => { const ts = TL.shots[i]; return e === 'girl' ? { ts, x: GX + 1.0, z: girlZ(t), y: 0.25 } : { ts, x: e.x, z: extraZ(e, t), y: 1.1 }; }); }
+function shotsFX(t) {
+  for (const s of shotTargets(t)) {
+    if (t < s.ts - 0.6 || t > s.ts + 0.25) continue;
+    const gd = GUARDS.reduce((b, g2) => Math.hypot(g2[0] - s.x, g2[1] - s.z) < Math.hypot(b[0] - s.x, b[1] - s.z) ? g2 : b);
+    const [ax, ay] = proj(gd[0], 1.35, gd[1]), [bx, by, d] = proj(s.x, s.y, s.z); if (d < 0.3) continue;
+    main.save(); main.setTransform(1, 0, 0, 1, 0, 0);
+    if (t < s.ts) { main.strokeStyle = 'rgba(255,40,40,0.75)'; main.lineWidth = 3; main.beginPath(); main.moveTo(ax, ay); main.lineTo(bx, by); main.stroke(); main.fillStyle = '#ff2020'; main.beginPath(); main.arc(bx, by, 9, 0, 7); main.fill(); }
+    else { const k = (t - s.ts) / 0.25; main.globalAlpha = 1 - k; main.fillStyle = '#fff6c0'; main.beginPath(); main.arc(ax, ay, 40 * (1 - k) + 10, 0, 7); main.fill(); main.fillStyle = '#ffffff'; main.beginPath(); main.arc(bx, by, 60 * (1 - k) + 8, 0, 7); main.fill(); }
+    main.restore(); if (t >= s.ts && t < s.ts + 0.08) fade(0.25, '255,255,255');
+  }
 }
 // ---------- the ACERTOU! stamps ----------
 const STAMPS = [[TL.ok[0], 'ACERTO Nº 1'], [TL.ok[1], 'ACERTO Nº 2']];

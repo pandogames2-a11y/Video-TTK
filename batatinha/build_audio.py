@@ -282,7 +282,12 @@ put(fx, f32(tone(1568, 0.3, 0.04, 8)), wT('nike', 'fila') + 0.1); put(fx, f32(to
 for w in ('borracha', 'firme', 'espuma', 'amortece'): put(fx, f32(tone(1175, 0.18, 0.04, 10)), wT(w, 'fila'))
 TURN = wT('virou', 'turn'); creak_turn(TURN - 0.1); thud(TURN + 0.25, 0.18)
 OK1 = wT('milímetro', 'turn'); plim(OK1); scanner(TURN + 0.5, TE('rug') - TURN - 0.6, 0.035)
-put(fx, f32(np.concatenate([tone(196, 0.35, 0.05, 2), tone(185, 0.35, 0.05, 2), tone(175, 0.8, 0.05, 1.5)])), wT('estatelada', 'rug') + 0.2)   # sad trombone-ish
+def gunshot(at, amp=0.35):   # a sharp crack + low boom + short echo
+    m = int(0.5 * SR); q = np.arange(m) / SR
+    x = band(rng.standard_normal(m), 800, 7000) * np.exp(-q * 45) * 1.2 + np.sin(2 * np.pi * (70 + 60 * np.exp(-q * 20)) * q) * np.exp(-q * 9) * 0.9
+    put(fx, f32(x * amp), at); put(fx, f32(x * amp * 0.25), at + 0.18)
+SHOTS = [wT('firme', 'turn') - 0.05, wT('escorregar', 'turn'), wT('sorte', 'rug') + 0.25]
+for at in SHOTS: gunshot(at)
 TURN_AWAY2 = T0('finish') + 0.1; creak_turn(TURN_AWAY2)
 SING2 = (T0('finish') + 0.6, TE('finish') - 0.2); music_box(*SING2, 0.035)
 CROSS = wT('cruzou', 'finish')
@@ -293,7 +298,7 @@ put(fx, f32(tone(1568, 0.5, 0.05, 5)), wT('tênis', 'lesson'))
 for i in range(3): whoosh(T0('cta') + 0.25 + i * 0.12, 0.2, 0.05)
 MARKS = {'van_in': round(VAN_IN, 3), 'van_stop': round(VAN_STOP, 3), 'door_o': round(DOOR_O, 3), 'door_c': round(DOOR_C, 3), 'van_out': round(VAN_OUT, 3),
          'away1': round(TURN_AWAY1, 3), 'run1': round(RUN1, 3), 'sing1': [round(x, 3) for x in SING1], 'slip': round(SLIP, 3), 'turn': round(TURN, 3), 'ok': [round(OK1, 3), round(OK2, 3)],
-         'away2': round(TURN_AWAY2, 3), 'sing2': [round(x, 3) for x in SING2], 'cross': round(CROSS, 3)}
+         'away2': round(TURN_AWAY2, 3), 'sing2': [round(x, 3) for x in SING2], 'cross': round(CROSS, 3), 'shots': [round(x, 3) for x in SHOTS]}
 # ---- mix (narration ducks the bed) ----
 duck = np.ones(N, np.float32); env = np.convolve(np.abs(voc), np.ones(4410) / 4410, 'same'); duck -= np.clip(env * 6, 0, 0.5)
 mix = voc * 1.0 + fx + mus * duck

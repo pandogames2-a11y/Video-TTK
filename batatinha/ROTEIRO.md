@@ -19,7 +19,7 @@
 
 ### Resto escrito por mim (o usuário pediu; esperando aprovação)
 9. Quando a boneca virou, Pedrinho parou na hora. Firme. Sem escorregar nem um milímetro. → ACERTOU!
-10. Já a menina ficou estatelada no chão… o que, tecnicamente, também conta como ficar parada.
+10. ~~Já a menina ficou estatelada no chão…~~ → "Já a menina da sola fina não teve a mesma sorte." (30/11: o usuário pediu que a menina e alguns jogadores levem tiro; guardas de vermelho nos muros)
 11. Na última contagem, Pedrinho correu, cruzou a linha de chegada e passou do primeiro jogo. → ACERTOU!
 12. Então já sabe: pra sobreviver à batatinha frita, é só não se mexer… e ter um tênis que não te deixa escorregar.
 13. O código do tênis tá na tela e o link na descrição. E aí, qual jogo o Pedrinho enfrenta agora? Comenta aí.

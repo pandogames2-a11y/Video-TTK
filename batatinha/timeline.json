@@ -1,5 +1,5 @@
 {
- "total": 83.178,
+ "total": 80.341,
  "fps": 30,
  "segs": [
   {
@@ -70,40 +70,40 @@
    "scene": "turn",
    "voice": "narr",
    "start": 48.889,
-   "dur": 7.877,
+   "dur": 8.189,
    "vstart": 49.089,
-   "vdur": 6.677
+   "vdur": 6.989
   },
   {
    "scene": "rug",
    "voice": "narr",
-   "start": 56.766,
-   "dur": 5.618,
-   "vstart": 56.966,
-   "vdur": 4.818
+   "start": 57.078,
+   "dur": 3.344,
+   "vstart": 57.278,
+   "vdur": 2.544
   },
   {
    "scene": "finish",
    "voice": "narr",
-   "start": 62.384,
-   "dur": 5.972,
-   "vstart": 62.584,
-   "vdur": 4.972
+   "start": 60.422,
+   "dur": 5.096,
+   "vstart": 60.622,
+   "vdur": 4.096
   },
   {
    "scene": "lesson",
    "voice": "narr",
-   "start": 68.355,
+   "start": 65.518,
    "dur": 7.109,
-   "vstart": 68.555,
+   "vstart": 65.718,
    "vdur": 6.409
   },
   {
    "scene": "cta",
    "voice": "narr",
-   "start": 75.465,
+   "start": 72.627,
    "dur": 7.714,
-   "vstart": 75.665,
+   "vstart": 72.827,
    "vdur": 6.314
   }
  ],
@@ -116,18 +116,23 @@
  "run1": 25.137,
  "sing1": [
   24.737,
-  49.694
+  49.671
  ],
  "slip": 33.873,
- "turn": 49.694,
+ "turn": 49.671,
  "ok": [
-  54.541,
-  66.32
+  54.81,
+  63.662
  ],
- "away2": 62.484,
+ "away2": 60.522,
  "sing2": [
-  62.984,
-  68.156
+  61.022,
+  65.318
  ],
- "cross": 64.705
+ "cross": 62.441,
+ "shots": [
+  52.337,
+  53.79,
+  59.644
+ ]
 }
