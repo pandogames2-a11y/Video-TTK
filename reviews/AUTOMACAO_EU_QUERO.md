@@ -38,3 +38,36 @@ Peça para um amigo comentar "eu quero" no Reels (o seu próprio comentário nã
 - Plano grátis do ManyChat: até ~1.000 contatos; depois disso é pago.
 - Para cada vídeo novo, crie uma automação nova (ou edite o link da existente).
 - Alternativas parecidas: LinkDM, Inrō.
+
+---
+
+# Facebook (mesma ideia, mesmo ManyChat)
+
+## 1. Antes
+- Precisa ser uma **Página do Facebook** (não perfil pessoal). Se ainda não tem: facebook.com/pages/create.
+- Você precisa ser administrador da página.
+
+## 2. Ligar o Facebook no ManyChat
+1. No ManyChat: **Settings** (engrenagem) → **Channels** → **Facebook Messenger** → **Connect**.
+2. Faça login no Facebook, escolha a **Página** e aceite as permissões.
+   (A mesma conta do ManyChat fica com Instagram e Facebook juntos.)
+
+## 3. Criar a automação
+1. **Automation** → **+ New Automation** → gatilho **"Facebook Comments"** (comentário em post da Página).
+2. Escolha o post/vídeo (ou todos) e as palavras: `eu quero`, `quero` (contém).
+3. Ative a resposta pública no comentário ("Te mandei no Messenger! 📩").
+4. Mensagem no Messenger com o link + botão (igual ao do Instagram).
+5. **Set Live**.
+
+## Modelo de mensagem do EP13 (tênis Nike Revolution 8)
+```
+Opa! Aqui está o link do tênis do Pedrinho 👟
+
+🔗 https://meli.la/2QSsVuL
+
+Ou cole este código no buscador do Mercado Livre: 2JUBS1-C8CW
+```
+
+## Observações
+- No Facebook a resposta automática no Messenger só pode ser **uma mensagem** por comentário; se a pessoa responder, a conversa pode continuar.
+- Alternativa sem ManyChat: **Meta Business Suite** → Caixa de entrada → **Automações** (tem respostas automáticas para Messenger e Instagram; a opção de responder comentário com mensagem pode aparecer como "Respostas a comentários" — depende da conta).
