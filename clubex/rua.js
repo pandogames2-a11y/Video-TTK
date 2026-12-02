@@ -4,6 +4,8 @@ const RQ = (x, y, z) => { const p = proj(x, y, z); return [p[0], p[1]]; };
 // parede paralela à rua (fachada de casa vista de lado), no plano x, de z0 a z1, alturas y0..y1
 function side(x, z0, z1, y0, y1, fill, lw) { wpoly([[x, y0, z0], [x, y0, z1], [x, y1, z1], [x, y1, z0]], fill, lw); }
 const G = (x, z) => [x, 0, z];
+let Q = [];
+const q = (x, z, f) => Q.push({ d: Math.hypot(x - CAM.x, z - CAM.z), f });
 const LW = z => Math.max(2, Math.min(6, 150 / Math.max(1, z - CAM.z)));
 function blobCloud(pts, fill, glow) {
   X.beginPath(); for (const [x, y, r] of pts) { X.moveTo(x + r, y); X.arc(x, y, r, 0, 7); }
@@ -69,8 +71,7 @@ const COR = ['#cfeaf2', '#f3c3c3', '#f5f1e6', '#f2d48f', '#d9e7c8', '#ffffff', '
 function fileira(sd, x, zs, seed) {
   const rows = []; let z = zs[0], i = 0;
   while (z < zs[1]) { const len = 5 + rnd(seed + i) * 6, h = 3.4 + rnd(seed + i * 3) * 3.2; rows.push({ z0: z, z1: z + len, h, c: COR[(seed + i) % COR.length], roof: rnd(seed + i * 5) > .45 }); z += len; i++; }
-  rows.reverse();
-  for (const r of rows) {
+  for (const r of rows) q(x + sd * 3.5, (r.z0 + r.z1) / 2, () => {
     const z0 = r.z0, lw = LW(r.z0);
     // parede da ponta (aparece porque as casas têm alturas diferentes)
     side(x, z0, r.z1, 0, r.h, r.c, lw);
@@ -80,11 +81,11 @@ function fileira(sd, x, zs, seed) {
       wpoly([[x - sd * .3, r.h, z0 - .05], [x + sd * 7.3, r.h, z0 - .05], [x + sd * 7.3, r.h + .35, z0 - .05], [x - sd * .3, r.h + .35, z0 - .05]], '#a65a34', lw); }
     if (r.roof) wpoly([[x, r.h, z0], [x, r.h, r.z1], [x - sd * .9, r.h - .5, r.z1], [x - sd * .9, r.h - .5, z0]], '#a65a34', lw);
     // porta e janelas
-    const zm = (r.z0 + r.z1) / 2; if (zm - CAM.z < 2) continue;
+    const zm = (r.z0 + r.z1) / 2; if (zm - CAM.z < 2) return;
     side(x - sd * .02, zm - 1.6, zm - .6, 0, 2.1, '#6b4b3a', lw);
     side(x - sd * .02, zm + .3, zm + 1.6, 1, 2.1, '#d8ecf2', lw);
     if (r.h > 5.4) side(x - sd * .02, zm - 1, zm + .8, 3.4, 4.6, '#d8ecf2', lw);
-  }
+  });
 }
 function poste(x, z, h = 9) {
   const b = RQ(x, 0, z), tp = RQ(x, h, z), k = proj(x, 0, z)[2], w = Math.max(2, .13 * k);
@@ -114,7 +115,7 @@ function rua(t) {
   sunsetSky(t); ruaHills(); morroCasas(); igreja();
   const g0 = proj(0, 0, 300)[1];
   X.fillStyle = '#a9b86e'; X.fillRect(0, g0, W, H - g0);
-  const zn = CAM.z - 6, zf = 200;
+  const zn = CAM.z - 6, zf = 152;
   wpoly([G(4.2, zn), G(5, zn), G(5, zf), G(4.2, zf)], '#cdbda3', 0);           // calçada direita
   wpoly([G(-12, zn), G(-4.2, zn), G(-4.2, zf), G(-12, zf)], '#9cc25e', 0);      // gramado esquerdo
   wpoly([G(-3.6, zn), G(3.6, zn), G(3.6, zf), G(-3.6, zf)], '#5d6170', 6);       // asfalto
@@ -126,33 +127,34 @@ function rua(t) {
     wpoly([G(-4.2, z0), G(-3.6, z0), G(-3.6, z + 1.4), G(-4.2, z + 1.4)], '#f7f7f7', LW(z) * .5);
   }
   // casario: direita colado na calçada; esquerda mais recuada, atrás do gramado
-  fileira(-1, -5.2, [62, 190], 11);
-  fileira(1, 5, [15, 190], 3);
+  Q = [];
+  fileira(-1, -5.2, [62, 146], 11);
+  fileira(1, 5, [15, 146], 3);
+  // fim da rua: casas atravessadas fechando a rua (a rua termina numa esquina)
+  for (let i = 0, x = -34; x < 34; i++) { const w = 6 + rnd(i + 120) * 4, h = 4 + rnd(i + 130) * 3.5; const x0 = x; q(x0 + w / 2, 156, () => casaFrente(x0, x0 + w, 154, h, COR[(i + 2) % COR.length], i)); x += w + .3; }
   // loja amarela à esquerda (de frente pra rua, recuada)
+  q(-11, 40, () => {
   side(-11, 34, 46, 0, 5.2, '#f2c14e', LW(34));
   wpoly([[-11, 5.2, 34], [-11, 5.2, 46], [-9.6, 4.4, 46], [-9.6, 4.4, 34]], '#8a4b2a', LW(34));
   side(-10.98, 37, 43, 3.6, 4.6, '#fff3c4', LW(34));
   { const p = RQ(-10.97, 4.1, 40), k = proj(-11, 0, 40)[2]; X.save(); X.font = `900 ${.55 * k}px Arial Black, Arial`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#8a3b10'; X.fillText('MERCADINHO', p[0], p[1]); X.restore(); }
   side(-10.98, 36, 38, 0, 2.3, '#6b4b3a', LW(34)); side(-10.98, 41, 44, 0, 2.3, '#6b4b3a', LW(34));
+  });
   // árvores
-  copa(-8.5, 56, 2, '#4f9a45'); copa(-7, 30, 2.4, '#3f8a3a'); copa(-10, 24, 2.6, '#357a33');
-  copa(8.5, 46, 2.6, '#3a8a3e'); copa(6.8, 70, 2, '#4f9a45');
+  for (const [x, z, s, c] of [[-8.5, 56, 2, '#4f9a45'], [-7, 30, 2.4, '#3f8a3a'], [-10, 24, 2.6, '#357a33'], [8.5, 46, 2.6, '#3a8a3e'], [6.8, 70, 2, '#4f9a45'], [16, 22, 2.2, '#3f8a3a'], [30, 24, 2.6, '#4a9a44'], [21, 12, 2, '#357a33'], [22, 22, 1.8, '#4f9a45']]) q(x, z, () => copa(x, z, s, c));
   // postes e fios
-  const pr = [80, 52, 30, 17].map(z => poste(4.4, z, 9.5)), pl = [96, 62, 38].map(z => poste(-4.5, z, 9));
-  luminaria(-4.3, 24, 1);
-  X.lineWidth = 2.5; X.strokeStyle = 'rgba(25,20,30,.85)';
-  for (const P of [pr, pl]) for (const off of [-.7, 0, .7]) {
-    X.beginPath(); P.forEach(([x, y, k], i) => { const xx = x + off * k; if (!i) { X.moveTo(xx, y); return; } const [px, py, pk] = P[i - 1]; const ppx = px + off * pk; X.quadraticCurveTo((ppx + xx) / 2, (py + y) / 2 + 26, xx, y); });
-    X.stroke();
-  }
+  const pr = [], pl = [];
+  [80, 52, 30, 17].forEach((z, i) => q(4.4, z, () => { pr[i] = poste(4.4, z, 9.5); })); [96, 62, 38].forEach((z, i) => q(-4.5, z, () => { pl[i] = poste(-4.5, z, 9); }));
+  q(-4.3, 24, () => luminaria(-4.3, 24, 1));
   // lado direito (visto quando a câmera gira): rua transversal com casas de frente
   const CF = ['#f3c3c3', '#cfeaf2', '#f2d48f', '#ffffff', '#d9e7c8', '#f6d1b0', '#bfe0ea'];
-  for (let i = 0, x = 12; x < 70; i++) { const w = 6 + rnd(i + 40) * 4, h = 3.6 + rnd(i + 50) * 2.8, z = 30 + rnd(i + 60) * 3; casaFrente(x, x + w, z, h, CF[i % CF.length], i); x += w + .4; }
-  for (let i = 0, z = 2; z < 26; i++) { const w = 6 + rnd(i + 70) * 3, h = 3.6 + rnd(i + 80) * 2.4; casaLado(26 + rnd(i + 90) * 2, z, z + w, h, CF[(i + 3) % CF.length], i); z += w + .4; }
-  copa(16, 22, 2.2, '#3f8a3a'); copa(30, 24, 2.6, '#4a9a44'); copa(21, 12, 2, '#357a33'); copa(22, 22, 1.8, '#4f9a45');
+  for (let i = 0, x = 12; x < 70; i++) { const w = 6 + rnd(i + 40) * 4, h = 3.6 + rnd(i + 50) * 2.8, z = 30 + rnd(i + 60) * 3, x0 = x; q(x0 + w / 2, z + 3, () => casaFrente(x0, x0 + w, z, h, CF[i % CF.length], i)); x += w + .4; }
+  for (let i = 0, z = 2; z < 26; i++) { const w = 6 + rnd(i + 70) * 3, h = 3.6 + rnd(i + 80) * 2.4, xx = 26 + rnd(i + 90) * 2, z0 = z; q(xx + 3, z0 + w / 2, () => casaLado(xx, z0, z0 + w, h, CF[(i + 3) % CF.length], i)); z += w + .4; }
   // motos estacionadas e motoqueiros na rua
-  moto(4.7, 22, '#2d4f7c'); moto(4.8, 25.5); moto(1.6, 64, '#333'); moto(-1.4, 96, '#8a2c2c'); moto(1.2, 120, '#333');
-  placaRua(t);
+  for (const [x, z, c] of [[4.7, 22, '#2d4f7c'], [4.8, 25.5, '#c0392b'], [1.6, 64, '#333'], [-1.4, 96, '#8a2c2c'], [1.2, 120, '#333']]) q(x, z, () => moto(x, z, c));
+  q(PR.x, PR.z, () => placaRua(t));
+  Q.sort((a, b) => b.d - a.d); for (const o of Q) o.f();
+  drawWires(pr, pl);
   // luz quente do fim de tarde
   X.save(); X.globalCompositeOperation = 'soft-light'; X.fillStyle = 'rgba(255,165,70,.5)'; X.fillRect(0, 0, W, H); X.restore();
 }
@@ -197,4 +199,12 @@ function casaLado(x, z0, z1, h, cor, i) {
   const m = (z0 + z1) / 2;
   wpoly([[x - .02, 0, m - 2], [x - .02, 0, m - 1], [x - .02, 2.1, m - 1], [x - .02, 2.1, m - 2]], '#6b4b3a', lw);
   wpoly([[x - .02, 1, m + .2], [x - .02, 1, m + 1.6], [x - .02, 2.1, m + 1.6], [x - .02, 2.1, m + .2]], '#d8ecf2', lw);
+}
+
+function drawWires(pr, pl) {
+  X.lineWidth = 2.5; X.strokeStyle = 'rgba(25,20,30,.85)';
+  for (const P of [pr.filter(Boolean), pl.filter(Boolean)]) for (const off of [-.7, 0, .7]) {
+    X.beginPath(); P.forEach(([x, y, k], i) => { const xx = x + off * k; if (!i) { X.moveTo(xx, y); return; } const [px, py, pk] = P[i - 1]; const ppx = px + off * pk; X.quadraticCurveTo((ppx + xx) / 2, (py + y) / 2 + 26, xx, y); });
+    X.stroke();
+  }
 }
