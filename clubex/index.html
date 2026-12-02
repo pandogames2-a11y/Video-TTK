@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Natal no Clubex</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// "Nessa cidade…" — estilo palito: traço grosso tremidinho, cores chapadas, textura de papel.
+// Cenário com perspectiva simples: chão em y=0, câmera a 1,6 m; proj(X,Z) → tela.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1080, H = 1920, INK = '#17131f';
+let TL = null, WORDS = [];
+window.FPS = 30;
+const rnd = s => { s = Math.sin(s * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const lerp = (a, b, k) => a + (b - a) * k;
+let BOIL = 0;
+const jt = k => (rnd(k * 13.7 + BOIL * 7.1) - 0.5) * 3;
+
+// ---------- câmera ----------
+const CAM = { x: 0, z: 0, h: 1.6, hor: 900, F: 1000 };
+function proj(x, y, z) { const d = Math.max(0.3, z - CAM.z); const k = CAM.F / d; return [540 + (x - CAM.x) * k, CAM.hor + (CAM.h - y) * k, k]; }
+
+// ---------- traço ----------
+function path(pts, close) { X.beginPath(); pts.forEach(([x, y], i) => { const px = x + jt(i + x * .01), py = y + jt(i + 3 + y * .013); i ? X.lineTo(px, py) : X.moveTo(px, py); }); if (close) X.closePath(); }
+function poly(pts, fill, lw = 7) { path(pts, true); if (fill) { X.fillStyle = fill; X.fill(); } if (lw) { X.lineWidth = lw; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke(); } }
+function stroke(pts, lw, col) { path(pts); X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = lw; X.strokeStyle = col || INK; X.stroke(); }
+// caixa vertical no mundo (frente plana virada para a câmera), x0..x1, altura h, na profundidade z
+function wbox(x0, x1, z, h, fill, lw) { const a = proj(x0, 0, z), b = proj(x1, h, z); poly([[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]]], fill, lw); return [a, b]; }
+
+// ---------- céu, morros ----------
+function sky(t) {
+  const g = X.createLinearGradient(0, 0, 0, CAM.hor + 40); g.addColorStop(0, '#2f9bff'); g.addColorStop(0.65, '#7cc8ff'); g.addColorStop(1, '#c9ecff');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // sol
+  // nuvens (bem longe: quase não mudam com a câmera)
+  for (let k = 0; k < 5; k++) {
+    const cx = ((k * 290 + t * 10) % 1400) - 160 - CAM.x * 2, cy = 170 + (k * 137) % 330;
+    X.beginPath(); for (const [dx, dy, r] of [[0, 0, 55], [55, -22, 64], [115, 4, 50]]) { X.moveTo(cx + dx + r, cy + dy); X.arc(cx + dx + jt(k + dx) * .5, cy + dy, r, 0, 7); }
+    X.fillStyle = '#fff'; X.lineWidth = 6; X.strokeStyle = INK; X.stroke(); X.fill();
+  }
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + t * .2; stroke([[170 + Math.cos(a) * 92, 210 + Math.sin(a) * 92], [170 + Math.cos(a) * 122, 210 + Math.sin(a) * 122]], 9, '#ffd60a'); }
+  X.fillStyle = '#ffe45c'; X.beginPath(); X.arc(170, 210, 72, 0, 7); X.fill(); X.lineWidth = 6; X.strokeStyle = INK; X.stroke();
+}
+function hills() {
+  const z = 400; const pts = [];
+  for (let x = -260; x <= 260; x += 20) pts.push(proj(x, 22 + Math.sin(x * .03) * 12 + Math.sin(x * .011 + 1) * 18, z));
+  pts.push(proj(260, 0, z)); pts.push(proj(-260, 0, z));
+  poly(pts.map(p => [p[0], p[1]]), '#7dbf7a', 6);
+}
+// ---------- chão: grama + estrada até a cidade ----------
+function ground() {
+  const g0 = proj(0, 0, 400)[1];
+  X.fillStyle = '#8fd16b'; X.fillRect(0, g0, W, H - g0);
+  // faixas de grama mais escura (dão noção de distância)
+  for (let z = 6; z < 140; z += 9) { const a = proj(-200, 0, z), b = proj(200, 0, z + 3.5); X.fillStyle = '#84c862'; X.fillRect(0, a[1], W, b[1] - a[1]); }
+  // estrada
+  const R = (x, z) => { const p = proj(x, 0, z); return [p[0], p[1]]; };
+  poly([R(-2.5 + 1.6, CAM.z + 0.5), R(2.5 + 1.6, CAM.z + 0.5), R(2.5 + 1.6, 44), R(-2.5 + 1.6, 44)], '#6b6f80', 6);
+  for (let z = Math.ceil(CAM.z) + 1; z < 42; z += 4) poly([R(1.53, z), R(1.67, z), R(1.67, z + 1.8), R(1.53, z + 1.8)], '#ffe27a', 0);
+}
+// ---------- cidade (prédios e casinhas, decoração de Natal) ----------
+const TOWN = [];
+(() => {
+  const cols = ['#ffb4a2', '#ffd166', '#9be7b0', '#c3a6ff', '#ff8fab', '#8ecae6', '#f4a261', '#e9c46a'];
+  let k = 0;
+  for (let x = -34; x < 36; x += 0) {
+    const w = 4.5 + rnd(k) * 4, c = Math.abs(x + w / 2 - 1.6), tall = c < 3.5 ? 9 : c < 22 ? 16 + ((k * 7) % 5) * 4.5 + rnd(k + 9) * 4 : 7 + rnd(k + 9) * 8;
+    TOWN.push({ x0: x, x1: x + w, z: 44 + rnd(k + 4) * 7, h: tall, c: cols[k % cols.length], roof: tall < 12 });
+    x += w + 0.6; k++;
+  }
+  TOWN.sort((a, b) => b.z - a.z);
+})();
+function town(t) {
+  for (const b of TOWN) {
+    const [a, c] = wbox(b.x0, b.x1, b.z, b.h, b.c, 5);
+    if (b.roof) { const m = proj((b.x0 + b.x1) / 2, b.h + 4, b.z); poly([[a[0] - 4, c[1]], [c[0] + 4, c[1]], [m[0], m[1]]], '#e63946', 5); }
+    // janelas
+    const k = a[2];
+    for (let y = 2.2; y < b.h - 1.5; y += 3.2) for (let x = b.x0 + 1.2; x < b.x1 - 1.6; x += 2.6) {
+      const p = proj(x, y, b.z); X.fillStyle = '#eaf6ff'; X.fillRect(p[0], p[1] - 1.6 * k, 1.3 * k, 1.6 * k); X.lineWidth = 2.5; X.strokeStyle = INK; X.strokeRect(p[0], p[1] - 1.6 * k, 1.3 * k, 1.6 * k);
+    }
+    // pisca-pisca no topo
+    const n = Math.max(3, Math.floor((b.x1 - b.x0) / 1.2));
+    for (let i = 0; i <= n; i++) {
+      const p = proj(lerp(b.x0, b.x1, i / n), b.h - 0.3 - Math.sin(i / n * Math.PI) * .6, b.z);
+      const on = (i + Math.floor(t * 3)) % 3;
+      X.fillStyle = ['#ff3b3b', '#ffd60a', '#3bd16f'][on]; X.beginPath(); X.arc(p[0], p[1], 0.32 * k + 1, 0, 7); X.fill();
+    }
+  }
+  // árvore de Natal gigante na praça, no meio da cidade
+  const z = 42, base = proj(1.6, 0, z), k = base[2];
+  for (let i = 0; i < 4; i++) {
+    const y0 = 1.5 + i * 3.2, wv = 6 - i * 1.3;
+    const L = proj(1.6 - wv / 2, y0, z), Rr = proj(1.6 + wv / 2, y0, z), T = proj(1.6, y0 + 4.6, z);
+    poly([[L[0], L[1]], [Rr[0], Rr[1]], [T[0], T[1]]], '#1f9e4a', 5);
+  }
+  wbox(1.2, 2.0, z, 1.6, '#8a5a2b', 4);
+  const s = proj(1.6, 15.8, z); star(s[0], s[1], 1.6 * k, '#ffd60a');
+  for (let i = 0; i < 14; i++) { const p = proj(1.6 + (rnd(i) - .5) * (4.6 - i * .3), 2.2 + i * 1.0, z); X.fillStyle = ['#ff3b3b', '#ffd60a', '#4cc9f0'][(i + Math.floor(t * 2)) % 3]; X.beginPath(); X.arc(p[0], p[1], .45 * k + 1, 0, 7); X.fill(); }
+}
+function star(x, y, r, c) { const pts = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } poly(pts, c, 4); }
+// ---------- árvores à beira da estrada ----------
+function tree(x, z) {
+  const b = proj(x, 0, z), k = b[2];
+  stroke([[b[0], b[1]], [b[0], b[1] - 2.2 * k]], Math.max(3, .45 * k), '#6b4226');
+  X.beginPath(); X.arc(b[0] + jt(x), b[1] - 3.2 * k, 1.6 * k, 0, 7); X.fillStyle = '#3aa655'; X.fill(); X.lineWidth = Math.max(3, Math.min(7, k * .12)); X.strokeStyle = INK; X.stroke();
+}
+// ---------- placa RESENHALÂNDIA ----------
+const SIGN = { x: -2.6, z: 12, w: 6.2, h: 2.7, y: 1.6 };
+function sign(t) {
+  const S = SIGN, k = proj(S.x, 0, S.z)[2];
+  for (const px of [S.x - S.w * .36, S.x + S.w * .36]) { const a = proj(px, 0, S.z), b = proj(px, S.y + .2, S.z); poly([[a[0] - .14 * k, a[1]], [a[0] + .14 * k, a[1]], [b[0] + .14 * k, b[1]], [b[0] - .14 * k, b[1]]], '#8a5a2b', 6); }
+  const a = proj(S.x - S.w / 2, S.y, S.z), b = proj(S.x + S.w / 2, S.y + S.h, S.z);
+  const cx = (a[0] + b[0]) / 2, bw = b[0] - a[0], bh = a[1] - b[1];
+  X.save(); X.translate(cx, (a[1] + b[1]) / 2); X.rotate(-0.012);
+  poly([[-bw / 2, -bh / 2], [bw / 2, -bh / 2], [bw / 2, bh / 2], [-bw / 2, bh / 2]], '#1d8a4e', Math.max(6, k * .09));
+  poly([[-bw / 2 + .12 * k, -bh / 2 + .12 * k], [bw / 2 - .12 * k, -bh / 2 + .12 * k], [bw / 2 - .12 * k, bh / 2 - .12 * k], [-bw / 2 + .12 * k, bh / 2 - .12 * k]], null, Math.max(2, k * .03));
+  X.strokeStyle = '#fff'; X.lineWidth = Math.max(2, k * .03); X.stroke();
+  X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#fff';
+  X.font = `900 ${.36 * k}px Arial Black, Arial`; X.fillText('BEM-VINDO A', jt(1), -bh * .27 + jt(2));
+  X.font = `900 ${.6 * k}px Arial Black, Arial`; X.lineJoin = 'round'; X.lineWidth = .14 * k; X.strokeStyle = INK;
+  X.strokeText('RESENHALÂNDIA', jt(3), bh * .1 + jt(4)); X.fillStyle = '#ffd60a'; X.fillText('RESENHALÂNDIA', jt(3), bh * .1 + jt(4));
+  // guirlanda de Natal em cima da placa
+  for (let i = 0; i <= 16; i++) {
+    const px = -bw / 2 + bw * i / 16, py = -bh / 2 + Math.sin(i / 16 * Math.PI * 4) ** 2 * .18 * k;
+    X.fillStyle = '#2d6a4f'; X.beginPath(); X.arc(px, py, .14 * k, 0, 7); X.fill();
+    if (i % 2 == 0) { X.fillStyle = ['#ff3b3b', '#ffd60a', '#4cc9f0'][(i / 2 + Math.floor(t * 3)) % 3]; X.beginPath(); X.arc(px, py + .12 * k, .08 * k, 0, 7); X.fill(); }
+  }
+  X.restore();
+}
+// ---------- legendas: uma palavra por vez ----------
+function caption(t) {
+  const w = WORDS.find(w => t >= w.t0 - .04 && t < Math.max(w.t1 + .06, w.t0 + .22)); if (!w) return;
+  const txt = w.w.replace(/[.,!?…]/g, '').toUpperCase(), p = (t - w.t0 + .04) / .12, a = Math.min(1, ease(p));
+  X.save(); X.globalAlpha = a; X.translate(540, 1520); X.scale(.9 + .1 * a, .9 + .1 * a); X.filter = `blur(${(1 - a) * 4}px)`;
+  X.font = '900 120px Arial Black, Arial'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineJoin = 'round';
+  X.lineWidth = 22; X.strokeStyle = INK; X.strokeText(txt, 0, 0); X.fillStyle = '#fff'; X.fillText(txt, 0, 0); X.restore();
+}
+
+window.renderFrame = function (t) {
+  BOIL = Math.floor(t * 10);
+  X.setTransform(1, 0, 0, 1, 0, 0); X.filter = 'none';
+  // câmera: segura o plano aberto, depois se aproxima da placa e mira um pouco nela
+  const k = ease((t - 0.9) / 3.6);
+  CAM.z = lerp(0, 5.6, k); CAM.x = lerp(-0.8, -2.5, k); CAM.hor = lerp(1120, 1080, k);
+  sky(t); hills(); ground(); town(t);
+  for (let z = 38; z > 16; z -= 7) { tree(8 + rnd(z) * 4, z); tree(-8 - rnd(z + 1) * 4, z + 3); }
+  sign(t);
+  caption(t);
+  X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1;
+};
+const GRAIN = document.createElement('canvas'); GRAIN.width = W; GRAIN.height = H;
+(() => { const g = GRAIN.getContext('2d'), d = g.createImageData(W, H); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); })();
+(async () => {
+  TL = await (await fetch('timeline.json')).json(); WORDS = await (await fetch('audio/words.json')).json();
+  window.TOTAL = TL.total; renderFrame(0); window.READY = true;
+})();
+</script></body></html>
