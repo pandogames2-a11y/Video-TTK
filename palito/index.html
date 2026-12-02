@@ -1,0 +1,173 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Palito — teste de estilo</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Estilo "palito com cabeça de foto": bonecos de palito com a cabeça recortada de uma foto,
+// queixo de marionete (dois cortes verticais nos cantos da boca; o bloco do queixo desce quando fala).
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1080, H = 1920, INK = '#17131f';
+let TL = null; const IMG = {}, META = {};
+window.FPS = 30;
+
+// ---------- utilidades ----------
+function rnd(s) { s = Math.sin(s * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+let BOIL = 0; // "tremidinha" do traço a 10 quadros por segundo (marca do estilo)
+function j(k) { return (rnd(k * 13.7 + BOIL * 7.1) - 0.5) * 3.2; }
+function line(pts, w, col) {
+  X.save(); X.lineCap = 'round'; X.lineJoin = 'round';
+  for (const [lw, c] of [[w + 14, '#fff'], [w, col || INK]]) {
+    X.beginPath(); pts.forEach(([x, y], i) => { const px = x + j(i + x * .01), py = y + j(i + 5 + y * .01); i ? X.lineTo(px, py) : X.moveTo(px, py); });
+    X.lineWidth = lw; X.strokeStyle = c; X.stroke();
+  }
+  X.restore();
+}
+function poly(pts, fill, lw = 7) {
+  X.beginPath(); pts.forEach(([x, y], i) => { const px = x + j(i + x * .013), py = y + j(i + 3 + y * .017); i ? X.lineTo(px, py) : X.moveTo(px, py); });
+  X.closePath(); X.fillStyle = fill; X.fill(); X.lineWidth = lw; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke();
+}
+const rect = (x, y, w, h, f, lw) => poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], f, lw);
+
+// ---------- cenário: cidadezinha de dia, cores chapadas ----------
+function city(t) {
+  const g = X.createLinearGradient(0, 0, 0, 1300); g.addColorStop(0, '#5ec8ff'); g.addColorStop(1, '#bfeaff');
+  X.fillStyle = g; X.fillRect(-400, -400, W + 800, H + 800);
+  // nuvens
+  for (let k = 0; k < 4; k++) {
+    const cx = ((k * 330 + t * 14) % 1500) - 200, cy = 180 + k * 90 % 260;
+    X.fillStyle = '#fff'; X.strokeStyle = INK; X.lineWidth = 6;
+    X.beginPath(); for (const [dx, dy, r] of [[0, 0, 60], [60, -25, 70], [125, 5, 55]]) { X.moveTo(cx + dx + r, cy + dy); X.arc(cx + dx, cy + dy, r, 0, 7); }
+    X.stroke(); X.fill();
+  }
+  // prédios do fundo
+  const B = [[-120, 560, 300, '#ffb4a2'], [170, 470, 260, '#ffd166'], [420, 610, 230, '#9be7b0'], [640, 420, 300, '#c3a6ff'], [930, 540, 320, '#ff8fab']];
+  for (const [x, y, w, c] of B) {
+    rect(x, y, w, 1260 - y, c);
+    for (let yy = y + 50; yy < 1150; yy += 120) for (let xx = x + 40; xx < x + w - 60; xx += 90) rect(xx, yy, 50, 66, '#e9f7ff', 5);
+  }
+  // prefeitura com a placa da lei
+  rect(250, 840, 580, 420, '#f4f1e8');
+  poly([[220, 840], [540, 690], [860, 840]], '#e63946');
+  for (let k = 0; k < 5; k++) rect(290 + k * 112, 960, 34, 300, '#fff', 6);
+  rect(470, 1110, 140, 150, '#6b4226');
+  rect(300, 880, 480, 70, '#1d3557', 6);
+  X.fillStyle = '#ffd166'; X.font = '900 44px Arial Black, Arial'; X.textAlign = 'center'; X.fillText('PREFEITURA', 540 + j(1), 932 + j(2));
+  // calçada e rua
+  rect(-50, 1260, W + 100, 300, '#d9d4c7');
+  for (let x = -40; x < W; x += 180) line([[x, 1262], [x + 40, 1556]], 0.1, INK);
+  rect(-50, 1556, W + 100, 500, '#4a4e69');
+  for (let x = 0; x < W; x += 260) rect(x + 40, 1720, 140, 26, '#fff', 4);
+  // placa da regra
+  line([[880, 1480], [880, 1180]], 10);
+  X.save(); X.translate(880, 1120); X.rotate(-0.04 + Math.sin(t * 2) * 0.01);
+  rect(-150, -95, 300, 170, '#fff3b0', 8);
+  X.fillStyle = '#c1121f'; X.font = '900 34px Arial Black, Arial'; X.textAlign = 'center';
+  X.fillText('PROIBIDO', 0, -40); X.fillStyle = INK; X.font = '900 25px Arial Black, Arial';
+  X.fillText('CANTAR OUTRA', 0, 2); X.fillText('MÚSICA ♪', 0, 40);
+  X.restore();
+}
+
+// ---------- cabeça de foto com queixo de marionete ----------
+function head(id, x, y, hh, open, tilt) {
+  const im = IMG[id], m = META[id], s = hh / m.h;
+  const mx = m.mouthX, my = m.mouthY, jw = m.mouthW, drop = open * m.h * 0.085;
+  X.save(); X.translate(x, y); X.rotate(tilt); X.scale(s, s); X.translate(-m.mouthX, -m.neckY);
+  // sombra suave
+  X.save(); X.globalAlpha = .18; X.filter = 'blur(6px)'; X.drawImage(im, 10, 14); X.restore();
+  // rosto sem o bloco do queixo
+  X.save(); X.beginPath(); X.rect(0, 0, m.w, m.h); X.rect(mx + jw, my, -2 * jw, m.h); X.clip('evenodd'); X.drawImage(im, 0, 0); X.restore();
+  // buraco da boca (aparece quando o queixo desce)
+  if (drop > 0.5) {
+    X.fillStyle = '#2b0a12'; X.fillRect(mx - jw, my - 1, 2 * jw, drop + 3);
+    const g = X.createLinearGradient(0, my, 0, my + drop); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(120,20,40,.0)');
+    X.fillStyle = g; X.fillRect(mx - jw, my, 2 * jw, drop);
+    X.fillStyle = '#e8506a'; X.beginPath(); X.ellipse(mx, my + drop * .9, jw * .55, drop * .35, 0, Math.PI, 0); X.fill(); // língua
+  }
+  // bloco do queixo
+  X.save(); X.translate(0, drop); X.beginPath(); X.rect(mx - jw, my, 2 * jw, m.h - my); X.clip(); X.drawImage(im, 0, 0); X.restore();
+  // risquinhos da marionete nos cantos da boca
+  X.strokeStyle = 'rgba(20,10,10,.55)'; X.lineWidth = 3 / s * 1.4;
+  for (const sx of [-1, 1]) { X.beginPath(); X.moveTo(mx + sx * jw, my); X.lineTo(mx + sx * jw, my + (m.h - my) * .55 + drop); X.stroke(); }
+  X.restore();
+}
+
+// ---------- boneco de palito ----------
+// x = pés no chão (centro); o = {talk, walk, phase, armL:[ângulo ombro, cotovelo], armR, lean, face}
+function stick(id, x, ground, o) {
+  const leg = 250, torso = 260, s = 1;
+  const ph = o.phase || 0, wk = o.walk || 0, bob = Math.abs(Math.sin(ph)) * 10 * wk;
+  const hip = [x + (o.lean || 0) * 30, ground - leg + bob];
+  const neck = [hip[0] + (o.lean || 0) * 60, hip[1] - torso];
+  // pernas
+  for (const sg of [-1, 1]) {
+    const a = Math.sin(ph) * 0.45 * wk * sg;
+    const knee = [hip[0] + Math.sin(a + sg * .08) * leg * .5, hip[1] + Math.cos(a) * leg * .5];
+    const foot = [knee[0] + Math.sin(a * 1.4 + sg * .1) * leg * .5, ground - (a * sg > 0 ? 14 * wk : 0)];
+    line([hip, knee, foot, [foot[0] + 34 * (o.face || 1), foot[1]]], 16);
+  }
+  line([hip, neck], 16);
+  // braços (ângulos em rad a partir de "para baixo")
+  const sh = [neck[0], neck[1] + 30];
+  for (const [side, arm] of [[-1, o.armL || [0.25, 0.2]], [1, o.armR || [0.25, 0.2]]]) {
+    const a1 = arm[0], a2 = arm[0] + arm[1];
+    const el = [sh[0] + side * Math.sin(a1) * 120, sh[1] + Math.cos(a1) * 120];
+    const hd = [el[0] + side * Math.sin(a2) * 115, el[1] + Math.cos(a2) * 115];
+    line([sh, el, hd], 16);
+    X.fillStyle = '#fff'; X.beginPath(); X.arc(hd[0], hd[1], 19, 0, 7); X.fill();
+    X.fillStyle = INK; X.beginPath(); X.arc(hd[0] + j(9), hd[1] + j(8), 13, 0, 7); X.fill();
+  }
+  line([neck, [neck[0], neck[1] - 26]], 16);
+  head(id, neck[0], neck[1] - 10, 470, o.talk || 0, (o.tilt || 0) + (o.talk || 0) * 0.05 * Math.sin(o.tt * 9));
+}
+
+// ---------- balão de fala com notinhas ----------
+function notes(x, y, t, a) {
+  if (a <= 0) return;
+  X.save(); X.globalAlpha = a; X.fillStyle = INK; X.font = '900 70px Arial';
+  for (let k = 0; k < 3; k++) { const p = (t * .8 + k / 3) % 1; X.fillText(k % 2 ? '♪' : '♫', x + Math.sin(p * 6 + k) * 40 + k * 50, y - p * 160); }
+  X.restore();
+}
+
+function mouthAt(who, t) {
+  const m = TL.mouth[who], f = t * TL.fps, i = Math.floor(f), k = f - i;
+  const v = (m[i] || 0) * (1 - k) + (m[i + 1] || 0) * k;
+  return v < 0.08 ? 0 : Math.min(1, v * 1.2);
+}
+
+window.renderFrame = function (t) {
+  BOIL = Math.floor(t * 10);
+  const la = TL.lines[0], lb = TL.lines[1];
+  const speakingB = t > lb.t0 - .2;
+  // câmera: começa aberta, puxa devagar para quem fala
+  const z = 1.12 + ease((t - 0.2) / 2) * 0.12 + ease((t - lb.t0 + .4) / .5) * 0.06;
+  const fx = speakingB ? 650 : 430;
+  const cx = 540 + (fx - 540) * ease((t - .3) / 1.5) * .6;
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.save(); X.translate(540, 1250); X.scale(z, z); X.translate(-cx, -1150);
+  city(t);
+  // A entra andando e para; B já está parada
+  const ax = 140 + 220 * ease(t / 0.9), walkA = t < 0.9 ? 1 : 0;
+  const ta = mouthAt('a', t), tb = mouthAt('b', t);
+  const gestA = t > la.t0 && t < la.t1 ? Math.sin(t * 5) * .25 : 0;
+  stick('a', ax, 1470, { walk: walkA, phase: t * 9, talk: ta, tt: t, face: 1, armL: [0.3, 0.3], armR: [1.2 + gestA, 1.1 - gestA], tilt: .04 });
+  const shrug = ease((t - lb.t0) / .3) * (1 - ease((t - lb.t1 - .2) / .4));
+  stick('b', 740, 1470, { talk: tb, tt: t, face: -1, armL: [0.3 + shrug * 1.0, 0.4 + shrug * 1.3], armR: [0.3 + shrug * 1.0, 0.4 + shrug * 1.3], tilt: -.05 + shrug * .08 });
+  notes(470, 650, t, ease((t - 2.6) / .3) * (1 - ease((t - la.t1) / .3)));
+  X.restore();
+  // grão de papel por cima (textura própria)
+  X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1;
+};
+
+const GRAIN = document.createElement('canvas'); GRAIN.width = W; GRAIN.height = H;
+(() => { const g = GRAIN.getContext('2d'), d = g.createImageData(W, H); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); })();
+
+(async () => {
+  TL = await (await fetch('timeline.json')).json();
+  for (const id of ['a', 'b']) {
+    META[id] = await (await fetch(`faces/teste_${id}.json`)).json();
+    IMG[id] = new Image(); IMG[id].src = `faces/teste_${id}.png`; await IMG[id].decode();
+  }
+  window.TOTAL = TL.total; renderFrame(1.5); window.READY = true;
+})();
+</script></body></html>
