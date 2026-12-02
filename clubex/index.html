@@ -8,6 +8,7 @@
 const C = document.getElementById('c'), X = C.getContext('2d');
 const W = 1080, H = 1920, INK = '#17131f';
 let TL = null, WORDS = [];
+const SCENE = new URLSearchParams(location.search).get('scene') || '';
 window.FPS = 30;
 const rnd = s => { s = Math.sin(s * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
@@ -139,6 +140,7 @@ function caption(t) {
 window.renderFrame = function (t) {
   BOIL = Math.floor(t * 10);
   X.setTransform(1, 0, 0, 1, 0, 0); X.filter = 'none';
+  if (SCENE === 'rua') { CAM.z = t * .8; CAM.hor = 1120; rua(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
   // câmera: segura o plano aberto, depois se aproxima da placa e mira um pouco nela
   const k = ease((t - 0.9) / 3.6);
   CAM.z = lerp(0, 5.6, k); CAM.x = lerp(-0.8, -2.5, k); CAM.hor = lerp(1120, 1080, k);
@@ -154,4 +156,5 @@ const GRAIN = document.createElement('canvas'); GRAIN.width = W; GRAIN.height = 
   TL = await (await fetch('timeline.json')).json(); WORDS = await (await fetch('audio/words.json')).json();
   window.TOTAL = TL.total; renderFrame(0); window.READY = true;
 })();
-</script></body></html>
+</script>
+<script src="rua.js"></script></body></html>
