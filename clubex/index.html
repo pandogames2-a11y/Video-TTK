@@ -17,8 +17,21 @@ let BOIL = 0;
 const jt = k => (rnd(k * 13.7 + BOIL * 7.1) - 0.5) * 3;
 
 // ---------- câmera ----------
-const CAM = { x: 0, z: 0, h: 1.6, hor: 900, F: 1000 };
-function proj(x, y, z) { const d = Math.max(0.3, z - CAM.z); const k = CAM.F / d; return [540 + (x - CAM.x) * k, CAM.hor + (CAM.h - y) * k, k]; }
+const CAM = { x: 0, z: 0, h: 1.6, hor: 900, F: 1000, yaw: 0 };
+// câmera pode girar para os lados (yaw, em radianos; positivo = direita)
+function cam3(x, y, z) { const dx = x - CAM.x, dz = z - CAM.z, c = Math.cos(CAM.yaw), s = Math.sin(CAM.yaw); return [dx * c - dz * s, y, dx * s + dz * c]; }
+function proj(x, y, z) { const [cx, cy, cz] = cam3(x, y, z); const d = Math.max(0.3, cz); const k = CAM.F / d; return [540 + cx * k, CAM.hor + (CAM.h - y) * k, k, cz]; }
+// polígono no mundo (pontos [x,y,z]) recortado na frente da câmera
+function wpoly(pts, fill, lw) {
+  const N = 0.35, cp = pts.map(p => cam3(...p)), out = [];
+  for (let i = 0; i < cp.length; i++) {
+    const a = cp[i], b = cp[(i + 1) % cp.length];
+    if (a[2] >= N) out.push(a);
+    if ((a[2] >= N) != (b[2] >= N)) { const k = (N - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, N]); }
+  }
+  if (out.length < 3) return;
+  poly(out.map(([x, y, z]) => [540 + x * CAM.F / z, CAM.hor + (CAM.h - y) * CAM.F / z]), fill, lw);
+}
 
 // ---------- traço ----------
 function path(pts, close) { X.beginPath(); pts.forEach(([x, y], i) => { const px = x + jt(i + x * .01), py = y + jt(i + 3 + y * .013); i ? X.lineTo(px, py) : X.moveTo(px, py); }); if (close) X.closePath(); }
@@ -140,7 +153,7 @@ function caption(t) {
 window.renderFrame = function (t) {
   BOIL = Math.floor(t * 10);
   X.setTransform(1, 0, 0, 1, 0, 0); X.filter = 'none';
-  if (SCENE === 'rua') { CAM.z = t * .8; CAM.hor = 1120; rua(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
+  if (SCENE === 'rua') { CAM.z = .5 + ease(t / 2) * 1.2; CAM.yaw = ease((t - 1.3) / 2.2) * 1.0; CAM.hor = 1120; rua(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
   // câmera: segura o plano aberto, depois se aproxima da placa e mira um pouco nela
   const k = ease((t - 0.9) / 3.6);
   CAM.z = lerp(0, 5.6, k); CAM.x = lerp(-0.8, -2.5, k); CAM.hor = lerp(1120, 1080, k);
