@@ -363,7 +363,7 @@ function direct(t) {
   }
 
   if (n === 'lake' || n === 'car' || n === 'inside') {
-    const tc = n === 'lake' ? 1e9 : wt('homem', 'car'), ten = wt('Entra', 'car'), tin = SC('inside').t0, tPaulo = wt('Paulo', 'inside');
+    const tc = n === 'lake' ? 1e9 : wt('homem', 'car'), ten = wt('chamou', 'car'), tin = SC('inside').t0, tPaulo = wt('Paulo', 'inside');
     const carIn = ease((t - tc) / 1.6), carOut = ease((t - (SC('inside').t1 - .9)) / .9);
     const carX = t < tc ? -900 : lerp(-700, 150, carIn) + carOut * 1600;
     const startle = t > tc + .4;
@@ -372,9 +372,9 @@ function direct(t) {
     const camK = n === 'lake' ? ease(u / 5) : 1;
     let cam = { cx: lerp(560, 450, camK) + (n === 'inside' ? carOut * 500 : 0), zoom: lerp(1.6, 1.8, camK), ay: 1350, sy: 1330 };
     if (n === 'lake') cam = blendCam(cam, { cx: 600, zoom: 3.6, sy: 1430 }, closeOn('ciclope'));
-    if (n === 'inside') cam = blendCam(cam, { cx: carX + 20, zoom: 3.0, sy: 1450 }, closeOn('paulo'));
+    if (n === 'inside' || n === 'car') cam = blendCam(cam, { cx: carX + 110, zoom: 3.6, sy: 1520 }, closeOn('paulo'));
     lakeSet(t, cam, () => {
-      const riders = [{ id: 'paulo', at: 'front', outfit: OUT.paulo, talk: t > ten && t < SC('car').say1 ? talk(t) : 0, arm: t > ten && t < SC('car').say1 ? [1.9, .3] : [.3, .3] }];
+      const calling = t > ten && t < SC('car').say1, riders = [{ id: 'paulo', at: 'front', outfit: OUT.paulo, arm: calling ? [1.9 + Math.sin(t * 9) * .35, .3] : [.3, .3] }];
       if (t > tin + 1) riders.push({ id: 'ciclope', at: 'back', outfit: OUT.ciclope });
       car2d(carX, 1350, '#2b6cb0', { riders, wheel: carX / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 20)) * 3 * (carIn < 1 || carOut > 0 ? 1 : 0) });
       if (t < tin + 1) {

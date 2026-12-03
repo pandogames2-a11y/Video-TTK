@@ -216,9 +216,25 @@
  {
   "scene": "car",
   "voice": "narr",
-  "text": "Até que, de repente, um homem surgiu com um carro e disse ao Ciclope: \"Entra rápido, você corre perigo!\"",
   "lead": 0.2,
-  "tail": 0.4
+  "tail": 0.4,
+  "parts": [
+   {
+    "text": "Até que, de repente, um homem surgiu com um carro e chamou ele para dentro do carro."
+   },
+   {
+    "clip": "eu_vo_grita",
+    "who": "paulo",
+    "cut": [
+     [
+      1.5,
+      5.2
+     ]
+    ],
+    "text": "\"Eu vou gritar. Eu não quero nem saber, eu não tô nem aí.\"",
+    "gap": 0.25
+   }
+  ]
  },
  {
   "scene": "inside",
