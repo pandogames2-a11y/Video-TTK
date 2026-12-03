@@ -1,3 +1,20 @@
 [
-  {"scene": "open", "voice": "narr", "text": "Nessa cidade, sempre que chegava o Natal, as pessoas tinham que ir resenhar no clubex.", "lead": 0.5, "tail": 0.6}
+  {"scene": "open", "voice": "narr", "text": "Nessa cidade, sempre que chegava o Natal, as pessoas tinham que ir resenhar no clubex.", "lead": 0.5, "tail": 0.4},
+  {"scene": "rule", "voice": "narr", "text": "Quem não fosse resenhar no clubex sofria uma punição secreta do mago Jones.", "lead": 0.2, "tail": 0.4},
+  {"scene": "never", "voice": "narr", "text": "Ninguém nunca desobedeceu essa regra.", "lead": 0.2, "tail": 0.3},
+  {"scene": "parents", "voice": "narr", "text": "Os pais sempre ensinavam aos filhos que, sempre que chegava o Natal, todos deviam ir resenhar no clubex.", "lead": 0.2, "tail": 0.3},
+  {"scene": "years", "voice": "narr", "text": "E assim foi se passando os anos.", "lead": 0.2, "tail": 0.5},
+  {"scene": "ciclope", "voice": "narr", "text": "67 anos após essa regra, um jovem chamado Ciclope decidiu dar um fim nisso.", "say": "Sessenta e sete anos após essa regra, um jovem chamado Ciclope decidiu dar um fim nisso.", "lead": 0.2, "tail": 0.3},
+  {"scene": "says", "voice": "narr", "text": "Ele dizia que era impossível acontecer alguma coisa só por não resenhar no clubex ao Natal.", "lead": 0.2, "tail": 0.4},
+  {"scene": "midnight", "voice": "narr", "text": "E assim foi feito. Quando o relógio bateu meia-noite do dia 25, estavam todos no clubex, menos o Ciclope.", "say": "E assim foi feito. Quando o relógio bateu meia-noite do dia vinte e cinco, estavam todos no clubex, menos o Ciclope.", "lead": 0.2, "tail": 0.4},
+  {"scene": "sirens", "voice": "narr", "text": "Na mesma hora, sirenes apitaram por toda a cidade, e os servos do mago Jones foram atrás do Ciclope.", "lead": 0.3, "tail": 0.4},
+  {"scene": "lake", "voice": "narr", "text": "O jovem estava escondido atrás de sua casa, onde havia um lago para ele admirar a beleza da vida.", "lead": 0.2, "tail": 0.5},
+  {"scene": "car", "voice": "narr", "text": "Até que, de repente, um homem surgiu com um carro e disse ao Ciclope: \"Entra rápido, você corre perigo!\"", "lead": 0.2, "tail": 0.4},
+  {"scene": "inside", "voice": "narr", "text": "Ciclope assim fez. O homem era o Paulo.", "lead": 0.2, "tail": 0.3},
+  {"scene": "explain", "voice": "narr", "text": "Ele disse que o mago Jones estava atrás do Ciclope, e que, se o encontrasse, sofreria uma terrível punição, pois o mago Jones era apenas um peão do verdadeiro rei da cidade.", "lead": 0.2, "tail": 0.4},
+  {"scene": "chase", "voice": "narr", "text": "Enquanto eles fugiam, dois carros apareceram atrás deles e começaram a disparar tiros contra eles.", "lead": 0.2, "tail": 0.3},
+  {"scene": "jl", "voice": "narr", "text": "Eram o Jason e a Lúcia, enviados pelo mago Jones novamente.", "say": "Eram o Djêisson e a Lúcia, enviados pelo mago Jones novamente.", "lead": 0.2, "tail": 0.3},
+  {"scene": "maneuver", "voice": "narr", "text": "Paulo fez uma manobra arriscada e acionou o seu primo Omarzinho.", "lead": 0.2, "tail": 0.4},
+  {"scene": "safe", "voice": "narr", "text": "Assim, eles conseguiram fugir para um lugar seguro, onde o Paulo ia contar toda a verdade para o Ciclope.", "lead": 0.2, "tail": 0.6},
+  {"scene": "part2", "voice": "none", "text": "", "lead": 0, "tail": 2.2}
 ]

@@ -1,5 +1,23 @@
 // Rua no pôr do sol em 2D chapado (vista de lado, como desenho animado), com camadas em paralaxe.
 // A câmera desliza para a direita e para na placa RESENHALÂNDIA. Usa poly/stroke/path/jt/INK/W/H do index.html.
+let LIGHTS = [];
+// céu de noite (tela), com lua e estrelas
+function nightSky(t, px = 0) {
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1030'); g.addColorStop(.55, '#1b2a63'); g.addColorStop(1, '#30408a');
+  X.fillStyle = g; X.fillRect(-400, -400, W + 800, H + 800);
+  for (let i = 0; i < 90; i++) { const x = (rnd(i) * 1500 - px * .05) % 1300 - 100, y = rnd(i + 50) * 1100, a = .5 + .5 * Math.sin(t * 3 + i); X.fillStyle = `rgba(255,255,235,${.35 + .6 * a})`; X.fillRect(x, y, 4, 4); }
+  const mx = 800 - px * .04; X.save(); X.shadowColor = 'rgba(255,250,210,.9)'; X.shadowBlur = 80; X.fillStyle = '#fff6cf'; X.beginPath(); X.arc(mx, 300, 75, 0, 7); X.fill(); X.restore();
+  X.lineWidth = 6; X.strokeStyle = INK; X.beginPath(); X.arc(mx, 300, 75, 0, 7); X.stroke();
+  X.fillStyle = 'rgba(200,190,150,.5)'; for (const [dx, dy, r] of [[-20, -15, 14], [22, 18, 10], [10, -30, 7]]) { X.beginPath(); X.arc(mx + dx, 300 + dy, r, 0, 7); X.fill(); }
+}
+// luzes (janelas acesas) e escurecer à noite: chame dentro da transformação do mundo
+function nightize(k, extra) {
+  X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'multiply'; X.globalAlpha = k; X.fillStyle = '#3c4a96'; X.fillRect(0, 0, W, H); X.restore();
+  X.save(); X.globalAlpha = k;
+  for (const [x, y, w, h] of LIGHTS) { X.fillStyle = '#ffd98a'; X.fillRect(x + 4, y + 4, w - 8, h - 8); X.globalCompositeOperation = 'lighter'; const g = X.createRadialGradient(x + w / 2, y + h / 2, 10, x + w / 2, y + h / 2, w * 1.3); g.addColorStop(0, 'rgba(255,190,90,.35)'); g.addColorStop(1, 'rgba(255,190,90,0)'); X.fillStyle = g; X.fillRect(x - w, y - h, w * 3, h * 3); X.globalCompositeOperation = 'source-over'; }
+  if (extra) extra();
+  X.restore();
+}
 const R2 = { ground: 1330, curb: 1360, road: 1400 };
 function r2Sky(t, px) {
   const g = X.createLinearGradient(0, 0, 0, 1250);
@@ -34,8 +52,8 @@ function r2Casa(x, w, h, c, o = {}) {
   const dx = x + w * (o.door ?? .2);
   poly([[dx, y], [dx + 70, y], [dx + 70, y - 150], [dx, y - 150]], o.dc || '#6b4b3a', 6);
   X.fillStyle = INK; X.beginPath(); X.arc(dx + 56, y - 75, 6, 0, 7); X.fill();
-  for (const wx of o.win || [.62]) { const xx = x + w * wx; poly([[xx, y - 80], [xx + 90, y - 80], [xx + 90, y - 160], [xx, y - 160]], '#d8ecf2', 6); stroke([[xx + 45, y - 80], [xx + 45, y - 160]], 4); }
-  if (o.up) for (const wx of o.win || [.62]) { const xx = x + w * wx; poly([[xx, y - 250], [xx + 90, y - 250], [xx + 90, y - 330], [xx, y - 330]], '#d8ecf2', 6); for (let i = 1; i < 5; i++) stroke([[xx + i * 18, y - 250], [xx + i * 18, y - 330]], 3, '#5c6b73'); }
+  for (const wx of o.win || [.62]) { const xx = x + w * wx; LIGHTS.push([xx, y - 160, 90, 80]); poly([[xx, y - 80], [xx + 90, y - 80], [xx + 90, y - 160], [xx, y - 160]], '#d8ecf2', 6); stroke([[xx + 45, y - 80], [xx + 45, y - 160]], 4); }
+  if (o.up) for (const wx of o.win || [.62]) { const xx = x + w * wx; LIGHTS.push([xx, y - 330, 90, 80]); poly([[xx, y - 250], [xx + 90, y - 250], [xx + 90, y - 330], [xx, y - 330]], '#d8ecf2', 6); for (let i = 1; i < 5; i++) stroke([[xx + i * 18, y - 250], [xx + i * 18, y - 330]], 3, '#5c6b73'); }
   if (o.sign) { poly([[x + 30, y - h + 20], [x + w - 30, y - h + 20], [x + w - 30, y - h + 80], [x + 30, y - h + 80]], '#fff3c4', 5);
     X.save(); X.font = '900 42px Arial Black, Arial'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#8a3b10'; X.fillText(o.sign, x + w / 2 + jt(1), y - h + 52 + jt(2)); X.restore(); }
 }
@@ -78,8 +96,10 @@ function rua2d(t, cam, actors) {
   if (!cam) { const px = ease((t - 0.8) / 3.6) * 2060; cam = { cx: 540 + px, zoom: 1.28, ay: 1330, sy: 1330 }; }
   const px = cam.cx - 540, Z = cam.zoom, zb = 1 + (Z - 1.28) * .25 + .28;
   // céu e morros (camadas de fundo, com menos zoom e paralaxe)
+  LIGHTS = []; const nk = cam.night || 0;
   X.save(); X.translate(540, cam.sy); X.scale(zb, zb); X.translate(-540, -1330);
-  r2Sky(t, px); r2Hills(px);
+  if (nk >= 1) nightSky(t, px); else { r2Sky(t, px); if (nk > 0) { X.save(); X.globalAlpha = nk; nightSky(t, px); X.restore(); } }
+  r2Hills(px);
   X.restore();
   // mundo da rua
   X.save(); X.translate(540, cam.sy); X.scale(Z, Z); X.translate(-cam.cx, -cam.ay);
@@ -105,8 +125,11 @@ function rua2d(t, cam, actors) {
   poly([[L, R2.road], [Rr, R2.road], [Rr, 2600], [L, 2600]], '#5d6170', 7);
   X.fillStyle = '#ffc61a'; X.fillRect(L, 1640, Rr - L, 14); X.fillRect(L, 1666, Rr - L, 14);
   X.fillStyle = '#f4f1ea'; X.fillRect(L, 1880, Rr - L, 12);
-  r2Moto(1040, '#2d4f7c'); r2Moto(1160, '#c0392b');
+  if (!actors) { r2Moto(1040, '#2d4f7c'); r2Moto(1160, '#c0392b'); }
+  if (cam.world) cam.world();
+  if (nk > 0) nightize(nk, cam.lights);
   if (actors) actors();                               // personagens, na mesma escala do cenário
   X.restore();
-  X.save(); X.globalCompositeOperation = 'soft-light'; X.fillStyle = 'rgba(255,165,70,.45)'; X.fillRect(0, 0, W, H); X.restore();
+  if (nk > 0) { X.save(); X.globalCompositeOperation = 'multiply'; X.fillStyle = `rgba(150,165,235,${.45 * nk})`; X.fillRect(0, 0, W, H); X.restore(); }
+  if (nk < 1) { X.save(); X.globalCompositeOperation = 'soft-light'; X.fillStyle = `rgba(255,165,70,${.45 * (1 - nk)})`; X.fillRect(0, 0, W, H); X.restore(); }
 }

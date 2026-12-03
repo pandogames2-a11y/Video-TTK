@@ -31,8 +31,21 @@ def tts(text):
     if cur: words.append([cur, st / SPEED, t1p / SPEED])
     return x, words
 t = 0; parts = []; W = []; TL = {'scenes': []}
+def remap(text, words):
+    # legenda usa o texto escrito; quando o falado (say) é diferente, distribui pelas palavras faladas
+    tw = text.split()
+    if len(tw) == len(words): return [[w, a, b] for w, (_, a, b) in zip(tw, words)]
+    n, m = len(tw), len(words); out = []
+    for i, w in enumerate(tw):
+        j0 = int(i * m / n); j1 = max(j0, int((i + 1) * m / n) - 1)
+        out.append([w, words[j0][1], words[j1][2]])
+    return out
 for s in S:
-    x, words = tts(s['text']); t0 = t + s.get('lead', 0.3)
+    t0 = t + s.get('lead', 0.3)
+    if s.get('voice') == 'none' or not s['text']:
+        t = t0 + s.get('tail', 1); TL['scenes'].append({'scene': s['scene'], 't0': t0 - s.get('lead', 0), 'say0': t0, 'say1': t0, 't1': t}); continue
+    x, words = tts(s.get('say', s['text']))
+    if 'say' in s: words = remap(s['text'], words)
     parts.append((x, t0)); W += [{'w': w, 't0': a + t0, 't1': b + t0} for w, a, b in words]
     t = t0 + len(x) / SR + s.get('tail', 0.3)
     TL['scenes'].append({'scene': s['scene'], 't0': t0 - s.get('lead', 0.3), 'say0': t0, 'say1': t0 + len(x) / SR, 't1': t})
@@ -45,7 +58,101 @@ for k, f in enumerate([1318.5, 1568, 2093]):
     i = int((0.15 + k * 0.18) * SR); e = np.exp(-tt * 3) * 0.12
     seg = e * np.sin(2 * np.pi * f * tt) + e * 0.3 * np.sin(2 * np.pi * f * 2.76 * tt)
     mix[i:i + len(seg)] += seg[:len(mix) - i]
-mix = mix / max(1e-6, np.abs(mix).max()) * 0.9
+
+VP = np.abs(mix).max()
+# ---------- efeitos sonoros ----------
+import unicodedata
+def nrm(w): return ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if unicodedata.category(c) != 'Mn' and (c.isalnum() or c == '-'))
+SCN = {s['scene']: s for s in TL['scenes']}
+def wt(word, scene, nth=0):
+    s = SCN[scene]; n = 0
+    for w in W:
+        if s['t0'] - .01 <= w['t0'] <= s['t1'] and nrm(w['w']).startswith(nrm(word)):
+            if n == nth: return w['t0']
+            n += 1
+    return s['say0']
+rng = np.random.default_rng(7)
+def add(sig, t0, g=1.0):
+    i = int(t0 * SR)
+    if i < 0: sig = sig[-i:]; i = 0
+    n = min(len(sig), len(mix) - i)
+    if n > 0: mix[i:i + n] += sig[:n] * g
+def T(d): return np.arange(int(d * SR)) / SR
+def env(d, a=.005, r=None):
+    t = T(d); e = np.minimum(1, t / a); return e * (np.exp(-t * (r or 6)))
+def tone(f, d, r=6, h=()):
+    t = T(d); x = np.sin(2 * np.pi * f * t) + sum(k * np.sin(2 * np.pi * f * m * t) for m, k in h); return x * env(d, r=r)
+def noise(d): return rng.standard_normal(int(d * SR))
+def lp(x, a):  # filtro passa-baixa simples
+    y = np.zeros_like(x); acc = 0.0
+    for i in range(0, len(x)): acc += a * (x[i] - acc); y[i] = acc
+    return y
+def lpf(x, a):
+    from scipy.signal import lfilter
+    return lfilter([a], [1, a - 1], x)
+try: import scipy; LP = lpf
+except Exception: LP = lp
+def chime(t0):
+    for k, f in enumerate([1568, 1976, 2349, 2637, 3136]): add(tone(f, .9, 5, ((2.76, .3),)), t0 + k * .05, .07)
+def thud(t0, g=.5):
+    t = T(.35); add(np.sin(2 * np.pi * (90 - 50 * t) * t) * np.exp(-t * 14) + LP(noise(.35), .05) * np.exp(-t * 20) * .6, t0, g)
+def whoosh(t0, d=.6, g=.25):
+    t = T(d); x = LP(noise(d), .08) * np.sin(np.pi * t / d) ** 2; add(x, t0, g * 3)
+def bell(t0, g=.5):
+    add(tone(196, 4, 1.2, ((2.0, .6), (2.76, .35), (5.4, .15))), t0, g)
+def tick(t0): add(LP(noise(.03), .5) * np.exp(-T(.03) * 120), t0, .25)
+def siren(t0, d, g=.12):
+    t = T(d); f = 650 + 280 * np.sin(2 * np.pi * .45 * t); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(ph) + .3 * np.sin(2 * ph)) * np.minimum(1, t / .4) * np.minimum(1, (d - t) / .8); add(x, t0, g)
+def crickets(t0, d, g=.04):
+    t = T(d); x = np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 28 * t) > .3) * (np.sin(2 * np.pi * 1.1 * t) > 0) * np.minimum(1, t / .5) * np.minimum(1, (d - t) / .5); add(x, t0, g)
+def engine(t0, d, f=55, g=.12, fade=.4):
+    t = T(d); ff = f * (1 + .05 * np.sin(2 * np.pi * .7 * t)); ph = 2 * np.pi * np.cumsum(ff) / SR
+    x = np.sign(np.sin(ph)) * .5 + np.sin(2 * ph) * .5; x = LP(x, .05) * np.minimum(1, t / fade) * np.minimum(1, (d - t) / fade); add(x, t0, g * 3)
+def screech(t0, d=.8, g=.08):
+    t = T(d); x = np.sin(2 * np.pi * (2400 + 300 * np.sin(2 * np.pi * 9 * t)) * t) * np.sin(np.pi * t / d); add(x, t0, g)
+def shot(t0, g=.25):
+    t = T(.25); add(noise(.25) * np.exp(-t * 30) + np.sin(2 * np.pi * 120 * t) * np.exp(-t * 25), t0, g)
+def boom(t0, g=.5):
+    t = T(1.2); add(LP(noise(1.2), .03) * np.exp(-t * 4) * 4 + np.sin(2 * np.pi * (70 - 30 * t) * t) * np.exp(-t * 5), t0, g)
+def ring(t0, n=2):
+    for k in range(n): t = T(.8); add((np.sin(2 * np.pi * 1300 * t) + np.sin(2 * np.pi * 1600 * t)) * (np.sin(2 * np.pi * 20 * t) > 0) * .5 * np.minimum(1, (.8 - t) / .05), t0 + k * 1.1, .05)
+def party(t0, d, g=.1):
+    t = T(d); beat = (t * 2.2) % 1; x = np.sin(2 * np.pi * 55 * t) * np.exp(-beat * 12) * 1.5
+    notes = [261.6, 329.6, 392, 523.3]; mel = np.sin(2 * np.pi * np.array(notes)[((t * 4.4).astype(int)) % 4] * t) * .3
+    x = LP(x + mel, .1) * np.minimum(1, t / .2) * np.minimum(1, (d - t) / .2); add(x, t0, g * 2)
+def drone(t0, d, g=.06):
+    t = T(d); x = (np.sin(2 * np.pi * 73.4 * t) + .6 * np.sin(2 * np.pi * 110 * t + np.sin(t))) * np.minimum(1, t / 1.5) * np.minimum(1, (d - t) / 1.5); add(x, t0, g)
+
+chime(wt('mago', 'rule') - .1); whoosh(SCN['rule']['t0'] + .2); thud(wt('punição', 'rule'), .6)
+whoosh(SCN['years']['t0'], 2.2, .15)
+for k in range(12): tick(SCN['years']['t0'] + k * .2)
+whoosh(SCN['ciclope']['t0'] + .1, .5); thud(wt('fim', 'ciclope'), .5)
+tb = wt('bateu', 'midnight'); te = wt('estavam', 'midnight'); tme = wt('menos', 'midnight')
+for k in range(int((tb - SCN['midnight']['t0']) / .5) + 1): tick(SCN['midnight']['t0'] + k * .5)
+bell(tb, .55); party(te, tme - te, .12); crickets(tme, SCN['midnight']['t1'] - tme)
+siren(SCN['sirens']['t0'] + .1, SCN['lake']['t0'] - SCN['sirens']['t0'] + 1.5, .1)
+drone(SCN['sirens']['t0'], SCN['car']['t0'] - SCN['sirens']['t0'] + 1, .05)
+crickets(SCN['lake']['t0'], SCN['inside']['t1'] - SCN['lake']['t0'], .035)
+tc = wt('homem', 'car'); engine(tc - .3, 2.2, 50, .1); screech(tc + 1.2, .5, .05)
+tin = SCN['inside']['t0']; thud(tin + 1.0, .35); engine(SCN['inside']['t1'] - 1.0, 1.2, 60, .1)
+engine(SCN['explain']['t0'], SCN['maneuver']['t1'] - SCN['explain']['t0'], 58, .07, .8)
+tdis = wt('disparar', 'chase')
+for seed in (0, .5):
+    k = 1
+    while True:
+        tt = tdis + (k - seed) / 2.2
+        if tt > SCN['chase']['t1']: break
+        shot(tt, .18); k += 1
+jl0, jl1 = SCN['jl']['t0'], SCN['jl']['t1']; k = int(jl0 * 2.5) + 1
+while k / 2.5 < jl1: shot(k / 2.5, .14); k += 1
+m0 = SCN['maneuver']['t0']; ta = wt('acionou', 'maneuver')
+screech(m0 + .5, 1.0, .09); thud(m0 + 1.5, .5); ring(ta)
+engine(ta + .4, 1.4, 40, .12)
+boom(ta + 2.26, .5); boom(ta + 2.46, .4)
+drone(wt('lugar', 'safe') - .2, SCN['part2']['t1'] - wt('lugar', 'safe') + .2, .07)
+p2 = SCN['part2']['t0']; whoosh(p2, .5); thud(p2 + .4, .6)
+mix = np.tanh(mix / VP * 0.85 * 1.2) / 1.2
 w = wave.open('audio/mix.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
 json.dump(W, open('audio/words.json', 'w'), ensure_ascii=False); json.dump(TL, open('timeline.json', 'w'))
 print('total', round(t, 2), [x['w'] for x in W])
