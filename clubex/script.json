@@ -140,6 +140,18 @@
    },
    {
     "clip": "davy_jones",
+    "cut": [
+     [
+      33.38,
+      35.8
+     ]
+    ],
+    "text": "\"No finalzinho vem um negocinho.\"",
+    "fx": "megafone",
+    "gap": 0.3
+   },
+   {
+    "clip": "davy_jones",
     "who": "davy2",
     "cut": [
      [
@@ -148,7 +160,7 @@
      ]
     ],
     "text": "\"Cara, o que—\"",
-    "gap": 0.2
+    "gap": 0.35
    },
    {
     "clip": "davy_jones",
@@ -337,9 +349,13 @@
  },
  {
   "scene": "part2",
-  "voice": "none",
-  "text": "",
-  "lead": 0,
-  "tail": 2.2
+  "voice": "narr",
+  "lead": 0.6,
+  "tail": 1.6,
+  "parts": [
+   {
+    "text": "E aí? Quem deve aparecer na parte 2?"
+   }
+  ]
  }
 ]

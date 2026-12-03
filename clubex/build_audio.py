@@ -55,6 +55,14 @@ def clip(p):
         segs.append(seg); off += bb - a
     x = np.concatenate(segs); f = np.minimum(1, np.arange(len(x)) / (.02 * sr)); x *= f * f[::-1]
     if sr != SR: x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x).astype(np.float32)
+    if p.get('fx') == 'megafone':
+        # alto-falante de poste: só os médios, saturado, com eco dos outros postes da cidade
+        from scipy.signal import butter, sosfilt
+        x = sosfilt(butter(4, [450, 3200], 'bandpass', fs=SR, output='sos'), x).astype(np.float32)
+        x = np.tanh(x / (np.abs(x).max() + 1e-9) * 3.2) * .5
+        y2 = np.zeros(len(x) + int(.6 * SR), np.float32); y2[:len(x)] += x
+        for d, g in ((.17, .45), (.36, .28), (.55, .15)): y2[int(d * SR):int(d * SR) + len(x)] += x * g
+        x = y2
     return x, words
 for s in S:
     t0 = t + s.get('lead', 0.3)
@@ -73,11 +81,12 @@ for s in S:
         last = tc
         if 'clip' in p:
             x, words = clip(p); words = remap(p['text'], words); kind = 'clip'
-            hop = SR // 30; MOUTH.append({'who': p['who'], 't0': tc, 'env': [float(np.sqrt((x[j:j + hop] ** 2).mean())) for j in range(0, len(x), hop)]})
+            hop = SR // 30
+            if p.get('who'): MOUTH.append({'who': p['who'], 't0': tc, 'env': [float(np.sqrt((x[j:j + hop] ** 2).mean())) for j in range(0, len(x), hop)]})
         else:
             x, words = tts(p.get('say', p['text'])); kind = 'narr'
             if 'say' in p: words = remap(p['text'], words)
-        parts.append((x, tc, kind)); W += [{'w': w, 't0': a + tc, 't1': bb + tc, **({'who': p['who']} if kind == 'clip' else {})} for w, a, bb in words]
+        parts.append((x, tc, kind)); W += [{'w': w, 't0': a + tc, 't1': bb + tc, **({'who': p['who']} if kind == 'clip' and p.get('who') else {})} for w, a, bb in words]
         tc += len(x) / SR; say1 = tc
     t = say1 + s.get('tail', 0.3)
     TL['scenes'].append({'scene': s['scene'], 't0': t0 - s.get('lead', 0.3), 'say0': t0, 'say1': say1, 't1': t})
