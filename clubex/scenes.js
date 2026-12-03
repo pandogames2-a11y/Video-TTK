@@ -331,13 +331,17 @@ function direct(t) {
   }
 
   if (n === 'sirens') {
-    const ts = wt('servos', 'sirens'), cx = lerp(1050, 1350, ease(u / 6.5));
+    const ts = wt('servos', 'sirens'), sx0 = (i) => 500 + (t - ts + .3) * 420 - i * 170, kz = ease((t - ts) / .8);
+    const cx = lerp(lerp(1050, 1350, ease(u / 6.5)), sx0(1) + 40, kz);
     const red = .5 + .5 * Math.sin(t * 9);
-    rua2d(t, { cx, zoom: 1.7, ay: 1350, sy: 1330, night: 1, world: () => {
+    rua2d(t, { cx, zoom: lerp(1.7, 2.7, kz), ay: 1350, sy: 1330, night: 1, world: () => {
       for (const px of [578, 1290, 2140]) { poly([[px - 70, 760], [px + 10, 740], [px + 10, 800], [px - 70, 790]], '#9aa0ad', 5); poly([[px + 10, 740], [px + 60, 715], [px + 60, 825], [px + 10, 800]], '#c5cad6', 5); }
     }, lights: () => { for (const px of [578, 1290, 2140]) { X.globalCompositeOperation = 'lighter'; const g = X.createRadialGradient(px + 60, 770, 10, px + 60, 770, 260); g.addColorStop(0, `rgba(255,40,40,${.9 * red})`); g.addColorStop(1, 'rgba(255,40,40,0)'); X.fillStyle = g; X.fillRect(px - 260, 500, 640, 540); X.globalCompositeOperation = 'source-over'; } } }, () => {
-      if (t > ts - .3) for (let i = 0; i < 4; i++) { const x = 500 + (t - ts + .3) * 420 - i * 170; const h = boneco(i % 2 ? 's2' : 's1', x, 1350, { scale: S, outfit: OUT.servo, hat: 'servo', walk: 1.5, phase: t * 13 + i, tt: t, face: 1, armR: [1.6, -.2], armL: [.5 + Math.sin(t * 13 + i) * .4, .3] });
-        const hx = x + (h[1][0] - x) * S, hy = 1350 + (h[1][1] - 1350) * S; X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = 'rgba(255,250,200,.35)'; X.beginPath(); X.moveTo(hx, hy); X.lineTo(hx + 420, hy - 70); X.lineTo(hx + 420, hy + 110); X.closePath(); X.fill(); X.restore(); }
+      if (t > ts - .3) {
+        // primeiro as luzes das lanternas, depois os capangas (a luz não cobre o rosto de quem vem na frente)
+        for (let i = 0; i < 4; i++) { const hx = sx0(i) + 52, hy = 1350 - 78; X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = 'rgba(255,250,200,.22)'; X.beginPath(); X.moveTo(hx, hy); X.lineTo(hx + 420, hy - 70); X.lineTo(hx + 420, hy + 110); X.closePath(); X.fill(); X.restore(); }
+        for (let i = 3; i >= 0; i--) boneco(i % 2 ? 'davy3' : 'davy2', sx0(i), 1350, { scale: S, outfit: OUT.servo, hat: 'servo', walk: 1.5, phase: t * 13 + i, tt: t, face: 1, armR: [1.6, -.2], armL: [.5 + Math.sin(t * 13 + i) * .4, .3] });
+      }
     });
     X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = `rgba(255,0,0,${.18 * red})`; X.fillRect(0, 0, W, H); X.restore();
     // ondas do som das sirenes
