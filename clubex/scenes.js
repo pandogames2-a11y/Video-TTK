@@ -445,9 +445,9 @@ function direct(t) {
 
   if (n === 'safe') {
     const tl = wt('lugar', 'safe') - .2, v = t - tl, tc = wt('contar', 'safe');
-    garageSet(t, { cx: 640, zoom: lerp(3.0, 3.4, ease(v / 4)), ay: 1350, sy: 1330 }, () => {
+    garageSet(t, blendCam({ cx: 640, zoom: lerp(3.0, 3.4, ease(v / 4)), ay: 1350, sy: 1330 }, { cx: 650, zoom: 4.0, sy: 1450 }, closeOn('paulo')), () => {
       car2d(220, 1350, '#2b6cb0', { tt: t });
-      boneco('paulo', 590, 1350, { scale: S, outfit: OUT.paulo, talk: t > tc ? talk(t) : 0, tt: t, face: 1, armR: t > tc ? [2.5, .2] : [.3, .2], armL: [.3, .2] });
+      boneco('paulo', 590, 1350, { scale: S, outfit: OUT.paulo, talk: t > tc && !speaking('paulo') ? talk(t) : 0, tt: t, face: 1, armR: speaking('paulo') ? [2.3 + Math.sin(t * 8) * .3, .2] : t > tc ? [2.5, .2] : [.3, .2], armL: [.3, .2] });
       boneco('ciclope', 740, 1350, { scale: S, outfit: OUT.ciclope, tt: t, face: -1, armL: [.3, .2], armR: [.3, .2], tilt: -.05 });
     });
     if (v < .35) { X.fillStyle = `rgba(0,0,0,${1 - v / .35})`; X.fillRect(0, 0, W, H); }

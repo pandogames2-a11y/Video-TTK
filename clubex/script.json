@@ -223,15 +223,15 @@
     "text": "Até que, de repente, um homem surgiu com um carro e chamou ele para dentro do carro."
    },
    {
-    "clip": "eu_vo_grita",
+    "clip": "paulo2",
     "who": "paulo",
     "cut": [
      [
-      1.5,
-      5.2
+      23.5,
+      27.4
      ]
     ],
-    "text": "\"Eu vou gritar. Eu não quero nem saber, eu não tô nem aí.\"",
+    "text": "\"Eu sou Paulinho o Louco e o resto é sucesso, vem!\"",
     "gap": 0.25
    }
   ]
@@ -315,9 +315,25 @@
  {
   "scene": "safe",
   "voice": "narr",
-  "text": "Assim, eles conseguiram fugir para um lugar seguro, onde o Paulo ia contar toda a verdade para o Ciclope.",
   "lead": 0.2,
-  "tail": 0.6
+  "tail": 0.6,
+  "parts": [
+   {
+    "text": "Assim, eles conseguiram fugir para um lugar seguro, onde o Paulo ia contar toda a verdade para o Ciclope."
+   },
+   {
+    "clip": "paulo2",
+    "who": "paulo",
+    "cut": [
+     [
+      31.28,
+      34.35
+     ]
+    ],
+    "text": "\"Sabe o que ela quer? Tchais, ela quer tchais.\"",
+    "gap": 0.3
+   }
+  ]
  },
  {
   "scene": "part2",
