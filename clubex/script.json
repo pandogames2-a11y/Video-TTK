@@ -133,7 +133,7 @@
   "scene": "sirens",
   "voice": "narr",
   "lead": 0.3,
-  "tail": 0.4,
+  "tail": 1.6,
   "parts": [
    {
     "text": "Na mesma hora, sirenes apitaram por toda a cidade, e os servos do mago Jones foram atrás do Ciclope."
@@ -148,45 +148,8 @@
     ],
     "text": "\"No finalzinho vem um negocinho.\"",
     "fx": "megafone",
-    "gap": 0.3
-   },
-   {
-    "clip": "davy_jones",
-    "who": "davy2",
-    "cut": [
-     [
-      1.55,
-      3.4
-     ]
-    ],
-    "text": "\"Cara, o que—\"",
-    "gap": 0.35
-   },
-   {
-    "clip": "davy_jones",
-    "who": "davy3",
-    "cut": [
-     [
-      1.55,
-      3.4
-     ]
-    ],
-    "over": true,
-    "delay": 0.35,
-    "gain": 0.75
-   },
-   {
-    "clip": "davy_jones",
-    "who": "davy2",
-    "cut": [
-     [
-      1.55,
-      3.4
-     ]
-    ],
-    "over": true,
-    "delay": 0.7,
-    "gain": 0.55
+    "gap": 0.5,
+    "who": "davy_sirene"
    }
   ]
  },

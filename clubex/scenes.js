@@ -347,7 +347,10 @@ function direct(t) {
     const ts = wt('servos', 'sirens'), sx0 = (i) => 500 + (t - ts + .3) * 420 - i * 170, kz = ease((t - ts) / .8);
     const cx = lerp(lerp(1050, 1350, ease(u / 6.5)), sx0(1) + 40, kz);
     const red = .5 + .5 * Math.sin(t * 9);
-    rua2d(t, { cx, zoom: lerp(1.7, 2.7, kz), ay: 1350, sy: 1330, night: 1, world: () => {
+    // Mago Jones falando pelo alto-falante: a câmera fecha na sirene do poste do meio
+    const mk = closeOn('davy_sirene');
+    const scam = blendCam({ cx, zoom: lerp(1.7, 2.7, kz), ay: 1350, sy: 1330 }, { cx: 1262, zoom: 2.2, sy: 2276 }, mk);
+    rua2d(t, { ...scam, night: 1, world: () => {
       for (const px of [578, 1290, 2140]) { poly([[px - 70, 760], [px + 10, 740], [px + 10, 800], [px - 70, 790]], '#9aa0ad', 5); poly([[px + 10, 740], [px + 60, 715], [px + 60, 825], [px + 10, 800]], '#c5cad6', 5); }
     }, lights: () => { for (const px of [578, 1290, 2140]) { X.globalCompositeOperation = 'lighter'; const g = X.createRadialGradient(px + 60, 770, 10, px + 60, 770, 260); g.addColorStop(0, `rgba(255,40,40,${.9 * red})`); g.addColorStop(1, 'rgba(255,40,40,0)'); X.fillStyle = g; X.fillRect(px - 260, 500, 640, 540); X.globalCompositeOperation = 'source-over'; } } }, () => {
       if (t > ts - .3) {
@@ -359,6 +362,21 @@ function direct(t) {
     X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = `rgba(255,0,0,${.18 * red})`; X.fillRect(0, 0, W, H); X.restore();
     // ondas do som das sirenes
     for (let i = 0; i < 3; i++) { const k = (t * 1.5 + i / 3) % 1; X.beginPath(); X.arc(540, 400, 60 + k * 500, Math.PI * 1.15, Math.PI * 1.85); X.lineWidth = 10; X.strokeStyle = `rgba(255,80,80,${.5 * (1 - k)})`; X.stroke(); }
+    if (mk > .02) {
+      // rosto do Mago num balão ligado à sirene (é ele que está falando pelo alto-falante)
+      const sp = [(1335 - scam.cx) * scam.zoom + 540, (770 - 1350) * scam.zoom + scam.sy], k = spring(mk), fx = 290, fy = 560;
+      X.save(); X.globalAlpha = Math.min(1, mk * 1.5);
+      for (let i = 0; i < 3; i++) { const q = (t * 2.2 + i / 3) % 1; X.beginPath(); X.arc(sp[0], sp[1], 40 + q * 220, -Math.PI * .95, -Math.PI * .55); X.lineWidth = 12; X.strokeStyle = `rgba(255,214,10,${.8 * (1 - q)})`; X.stroke(); }
+      const ax = fx + 150 * k, ay2 = fy + 150 * k, bx = sp[0] - 70, by = sp[1] - 50;
+      inkLine([[ax, ay2], [bx, by]], 16, '#ffd60a');
+      X.save(); X.translate(bx, by); X.rotate(Math.atan2(by - ay2, bx - ax)); poly([[22, 0], [-40, -32], [-40, 32]], '#ffd60a', 7); X.restore();
+      X.translate(fx, fy); X.scale(k, k);
+      X.beginPath(); X.arc(0, 0, 210, 0, Math.PI * 2); X.fillStyle = '#fff'; X.fill(); X.lineWidth = 12; X.strokeStyle = INK; X.stroke();
+      X.beginPath(); X.arc(0, 0, 190, 0, Math.PI * 2); X.fillStyle = '#2a3f9e'; X.fill();
+      X.save(); X.beginPath(); X.arc(0, 0, 190, 0, Math.PI * 2); X.clip();
+      head('davy', 0, 230, 420, sayAmp('davy_sirene'), Math.sin(t * 3) * .04); X.restore();
+      X.restore();
+    }
     return;
   }
 
