@@ -264,7 +264,7 @@ function direct(t) {
 
   if (n === 'rule') {
     const tm = wt('mago', 'rule'), tp = wt('punição', 'rule'), k = ease(u / 4);
-    const cam = { cx: lerp(730, 715, k), zoom: lerp(2.6, 2.85, k), ay: 1350, sy: 1330 };
+    const cd = closeOn('davy'), cam = blendCam({ cx: lerp(730, 715, k), zoom: lerp(2.6, 2.85, k), ay: 1350, sy: 1330 }, { cx: 705, zoom: 3.7, sy: 1500 }, cd);
     rua2d(0, cam, () => {
       if (t >= tm - .1) boneco('davy', 700, 1350, { scale: S * 1.25, outfit: 'mago', tt: t, face: 1, tilt: .03, wand: 1, armL: [.35, .3], armR: [2.0 + Math.sin(t * 4) * .2, .5], jump: -Math.max(0, 1 - (t - tm + .1) / .3) * 80 });
       // moradores ao lado: o Mago é maior que todo mundo (autoridade)
@@ -272,8 +272,8 @@ function direct(t) {
       sparkles(700, 1220, 14, (t - tm + .1) / .7, 160, '#fff');
       puff(700, 1330, (t - tm + .1) / .6, 60, 'rgba(160,190,255,');
     });
-    card(['REGRA DE NATAL:', 'TODOS NO CLUBEX!'], (u - .2) / .5, 230, { cols: [INK, '#7b2cbf'] });
-    stamp('PUNIÇÃO SECRETA', (t - tp) / .35, 540, 420, '#d62828', -.08, 70);
+    if (cd < .3) card(['REGRA DE NATAL:', 'TODOS NO CLUBEX!'], (u - .2) / .5, 230, { cols: [INK, '#7b2cbf'] });
+    if (cd < .3) stamp('PUNIÇÃO SECRETA', (t - tp) / .35, 540, 420, '#d62828', -.08, 70);
     return;
   }
 
@@ -413,7 +413,7 @@ function direct(t) {
     }
     // close no carro de trás atirando (outra foto do Davy Jones)
     const cx = c1;
-    roadSet(t, { cx: cx + 40, zoom: 2.2, ay: 1350, sy: 1330 }, D, () => {
+    roadSet(t, blendCam({ cx: cx + 40, zoom: 2.2, ay: 1350, sy: 1330 }, { cx: cx + 40, zoom: 3.6, sy: 1480 }, closeOn('davy2')), D, () => {
       car2d(cx, 1350, '#3b3b3b', { riders: [{ id: 'davy2', at: 'front', outfit: OUT.davy2, arm: [1.7, .2] }], wheel: cx / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 19)) * 3 });
       const p = (t * 2.5) % 1; flash(cx + 140, 1205, p * 2.5, 40);
     });

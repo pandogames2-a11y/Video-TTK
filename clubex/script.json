@@ -9,9 +9,25 @@
  {
   "scene": "rule",
   "voice": "narr",
-  "text": "Quem não fosse resenhar no clubex sofria uma punição secreta do mago Jones.",
   "lead": 0.2,
-  "tail": 0.4
+  "tail": 0.4,
+  "parts": [
+   {
+    "text": "Quem não fosse resenhar no clubex sofria uma punição secreta do mago Jones."
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy",
+    "cut": [
+     [
+      18.85,
+      21.6
+     ]
+    ],
+    "text": "\"Aí é interessante, ele tem oito gramas de proteína.\"",
+    "gap": 0.3
+   }
+  ]
  },
  {
   "scene": "never",
@@ -116,9 +132,51 @@
  {
   "scene": "sirens",
   "voice": "narr",
-  "text": "Na mesma hora, sirenes apitaram por toda a cidade, e os servos do mago Jones foram atrás do Ciclope.",
   "lead": 0.3,
-  "tail": 0.4
+  "tail": 0.4,
+  "parts": [
+   {
+    "text": "Na mesma hora, sirenes apitaram por toda a cidade, e os servos do mago Jones foram atrás do Ciclope."
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy2",
+    "cut": [
+     [
+      1.55,
+      3.4
+     ]
+    ],
+    "text": "\"Cara, o que—\"",
+    "gap": 0.2
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy3",
+    "cut": [
+     [
+      1.55,
+      3.4
+     ]
+    ],
+    "over": true,
+    "delay": 0.35,
+    "gain": 0.75
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy2",
+    "cut": [
+     [
+      1.55,
+      3.4
+     ]
+    ],
+    "over": true,
+    "delay": 0.7,
+    "gain": 0.55
+   }
+  ]
  },
  {
   "scene": "lake",
@@ -195,9 +253,25 @@
  {
   "scene": "chase",
   "voice": "narr",
-  "text": "Enquanto eles fugiam, dois carros apareceram atrás deles e começaram a disparar tiros contra eles.",
   "lead": 0.2,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Enquanto eles fugiam, dois carros apareceram atrás deles e começaram a disparar tiros contra eles."
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy2",
+    "cut": [
+     [
+      24.35,
+      27.2
+     ]
+    ],
+    "text": "\"É porque o… cara quer que o Crocodilo— não, pra mim não funciona.\"",
+    "gap": 0.2
+   }
+  ]
  },
  {
   "scene": "maneuver",

@@ -62,8 +62,15 @@ for s in S:
     if not parts_s:
         t = t0 + s.get('tail', 1); TL['scenes'].append({'scene': s['scene'], 't0': t0 - s.get('lead', 0), 'say0': t0, 'say1': t0, 't1': t}); continue
     tc = t0; say1 = t0
+    last = t0
     for k, p in enumerate(parts_s):
+        if p.get('over'):
+            # outra voz por cima (ex.: capangas falando juntos): não empurra o tempo e não vira legenda
+            x, _ = clip(p); ts = last + p.get('delay', .3); hop = SR // 30
+            MOUTH.append({'who': p['who'], 't0': ts, 'env': [float(np.sqrt((x[j:j + hop] ** 2).mean())) for j in range(0, len(x), hop)]})
+            parts.append((x * p.get('gain', 1), ts, 'clip')); continue
         if k: tc += p.get('gap', .25)
+        last = tc
         if 'clip' in p:
             x, words = clip(p); words = remap(p['text'], words); kind = 'clip'
             hop = SR // 30; MOUTH.append({'who': p['who'], 't0': tc, 'env': [float(np.sqrt((x[j:j + hop] ** 2).mean())) for j in range(0, len(x), hop)]})
