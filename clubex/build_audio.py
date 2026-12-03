@@ -202,6 +202,19 @@ engine(ta + .4, 1.4, 40, .12)
 boom(ta + 2.26, .5); boom(ta + 2.46, .4)
 drone(wt('lugar', 'safe') - .2, SCN['part2']['t1'] - wt('lugar', 'safe') + .2, .07)
 p2 = SCN['part2']['t0']; whoosh(p2, .5); thud(p2 + .4, .6)
+# música de fundo (5ª música do áudio que o usuário pôs no Drive), bem baixinha; dentro do carro soa como rádio abafado
+import subprocess
+from scipy.signal import butter, sosfilt
+mus = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'musica/musica5.m4a', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
+xf = int(2 * SR); ramp = np.linspace(0, 1, xf, dtype=np.float32); bg = mus.copy()
+while len(bg) < len(mix):
+    bg = np.concatenate([bg[:-xf], bg[-xf:] * ramp[::-1] + mus[:xf] * ramp, mus[xf:]])
+bg = bg[:len(mix)]; bg /= np.sqrt((bg ** 2).mean()) + 1e-9
+radio = sosfilt(butter(3, [280, 2300], 'bandpass', fs=SR, output='sos'), bg).astype(np.float32); radio /= np.sqrt((radio ** 2).mean()) + 1e-9
+tt = np.arange(len(mix)) / SR; r0, r1 = SCN['inside']['t0'], SCN['safe']['t0']
+k = np.clip(np.minimum((tt - r0) / .6, (r1 - tt) / .6), 0, 1).astype(np.float32)
+end = SCN['part2']['t1']; fade = np.clip((end - tt) / 2.5, 0, 1).astype(np.float32)
+mix += (bg * (1 - k) + radio * k * 1.3) * fade * np.minimum(1, tt / 1.5).astype(np.float32) * .022 * VP
 mix = np.tanh(mix / VP * 0.85 * 1.2) / 1.2
 w = wave.open('audio/mix.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
 json.dump(W, open('audio/words.json', 'w'), ensure_ascii=False); json.dump(TL, open('timeline.json', 'w'))
