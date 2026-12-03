@@ -40,18 +40,51 @@ def remap(text, words):
         j0 = int(i * m / n); j1 = max(j0, int((i + 1) * m / n) - 1)
         out.append([w, words[j0][1], words[j1][2]])
     return out
+from scipy.io import wavfile
+MOUTH = []
+def clip(p):
+    # trecho do áudio real que o usuário mandou (falas/src → falas/wav), com os tempos das palavras do falas/stt
+    sr, y = wavfile.read(f"falas/wav/{p['clip']}.wav"); y = y.astype(np.float32) / 32768
+    if y.ndim > 1: y = y.mean(1)
+    stt = [w for w in json.load(open(f"falas/stt/{p['clip']}.json"))['words'] if w['type'] == 'word']
+    segs = []; words = []; off = 0
+    for a, bb in p['cut']:
+        seg = y[int(a * sr):int(bb * sr)]
+        if segs: seg = np.concatenate([np.zeros(int(.12 * sr), np.float32), seg]); off += .12
+        words += [[w['text'], w['start'] - a + off, w['end'] - a + off] for w in stt if a <= w['start'] < bb]
+        segs.append(seg); off += bb - a
+    x = np.concatenate(segs); f = np.minimum(1, np.arange(len(x)) / (.02 * sr)); x *= f * f[::-1]
+    if sr != SR: x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x).astype(np.float32)
+    return x, words
 for s in S:
     t0 = t + s.get('lead', 0.3)
-    if s.get('voice') == 'none' or not s['text']:
+    parts_s = s.get('parts') or ([{'text': s['text'], **({'say': s['say']} if 'say' in s else {})}] if s.get('text') and s.get('voice') != 'none' else [])
+    if not parts_s:
         t = t0 + s.get('tail', 1); TL['scenes'].append({'scene': s['scene'], 't0': t0 - s.get('lead', 0), 'say0': t0, 'say1': t0, 't1': t}); continue
-    x, words = tts(s.get('say', s['text']))
-    if 'say' in s: words = remap(s['text'], words)
-    parts.append((x, t0)); W += [{'w': w, 't0': a + t0, 't1': b + t0} for w, a, b in words]
-    t = t0 + len(x) / SR + s.get('tail', 0.3)
-    TL['scenes'].append({'scene': s['scene'], 't0': t0 - s.get('lead', 0.3), 'say0': t0, 'say1': t0 + len(x) / SR, 't1': t})
+    tc = t0; say1 = t0
+    for k, p in enumerate(parts_s):
+        if k: tc += p.get('gap', .25)
+        if 'clip' in p:
+            x, words = clip(p); words = remap(p['text'], words); kind = 'clip'
+            hop = SR // 30; MOUTH.append({'who': p['who'], 't0': tc, 'env': [float(np.sqrt((x[j:j + hop] ** 2).mean())) for j in range(0, len(x), hop)]})
+        else:
+            x, words = tts(p.get('say', p['text'])); kind = 'narr'
+            if 'say' in p: words = remap(p['text'], words)
+        parts.append((x, tc, kind)); W += [{'w': w, 't0': a + tc, 't1': bb + tc, **({'who': p['who']} if kind == 'clip' else {})} for w, a, bb in words]
+        tc += len(x) / SR; say1 = tc
+    t = say1 + s.get('tail', 0.3)
+    TL['scenes'].append({'scene': s['scene'], 't0': t0 - s.get('lead', 0.3), 'say0': t0, 'say1': say1, 't1': t})
+# boca: normaliza o volume de cada personagem (0..1)
+for m in MOUTH:
+    e = np.array(m['env']); p = np.percentile(e, 90) or 1; m['env'] = [round(float(v), 3) for v in np.clip((e / p - .12) / .88, 0, 1)]
+TL['mouth'] = MOUTH
 TL['total'] = t
 mix = np.zeros(int(t * SR) + SR, np.float32)
-for x, t0 in parts: i = int(t0 * SR); mix[i:i + len(x)] += x
+nar = np.concatenate([x for x, _, k in parts if k == 'narr']); nrms = np.sqrt((nar[np.abs(nar) > .02] ** 2).mean())
+for x, t0, k in parts:
+    if k == 'clip':
+        v = x[np.abs(x) > np.abs(x).max() * .1]; x = x * min(nrms / (np.sqrt((v ** 2).mean()) + 1e-6), .95 / (np.abs(x).max() + 1e-6))
+    i = int(t0 * SR); mix[i:i + len(x)] += x
 # sino de Natal bem suave na abertura
 tt = np.arange(int(2.5 * SR)) / SR
 for k, f in enumerate([1318.5, 1568, 2093]):

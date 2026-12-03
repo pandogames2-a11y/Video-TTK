@@ -10,6 +10,16 @@ function wt(word, scene, nth = 0) {
 }
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const spring = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.cos(k * 8) * Math.exp(-k * 6);
+let NOW = 0;
+// boca de marionete pelo volume do áudio real do personagem (falas que o usuário mandou)
+function sayAmp(id, t = NOW) {
+  for (const m of (TL && TL.mouth) || []) { if (m.who !== id) continue; const i = Math.floor((t - m.t0) * 30); if (i >= 0 && i < m.env.length) return m.env[i]; }
+  return 0;
+}
+function speaking(id, t = NOW) { for (const m of (TL && TL.mouth) || []) if (m.who === id && t >= m.t0 - .1 && t < m.t0 + m.env.length / 30 + .1) return true; return false; }
+// 0..1: câmera fechando no personagem enquanto toca a fala real dele
+function closeOn(id, t = NOW) { let c = 0; for (const m of (TL && TL.mouth) || []) { if (m.who !== id) continue; const e = m.t0 + m.env.length / 30; c = Math.max(c, Math.min(ease((t - m.t0 + .15) / .35), 1 - ease((t - e - .25) / .4))); } return c; }
+function blendCam(a, b, k) { return { ...a, cx: lerp(a.cx, b.cx, k), zoom: lerp(a.zoom, b.zoom, k), sy: lerp(a.sy, b.sy, k) }; }
 function talk(t, on = 1) { return on * Math.max(0, Math.sin(t * 13) * .5 + Math.sin(t * 7.3) * .5); }
 function withCam(cam, fn) { X.save(); X.translate(540, cam.sy); X.scale(cam.zoom, cam.zoom); X.translate(-cam.cx, -cam.ay); fn(); X.restore(); }
 let SHK = 0;
@@ -293,15 +303,18 @@ function direct(t) {
 
   if (n === 'ciclope') {
     const tf = wt('fim', 'ciclope'), arrive = ease((u - 1.2) / 1.4);
-    const cam = { cx: 1560, zoom: lerp(3.0, 3.5, ease(u / 5)), ay: 1350, sy: 1330 };
+    // enquanto ele fala (áudio real), a câmera fecha no rosto dele
+    const M = (TL.mouth || []).filter(m => m.who === 'ciclope' && m.t0 < sc.t1 && m.t0 >= sc.t0);
+    let close = 0; for (const m of M) { const e = m.t0 + m.env.length / 30; close = Math.max(close, Math.min(ease((t - m.t0 + .15) / .35), 1 - ease((t - e - .25) / .4))); }
+    const cam = { cx: lerp(1560, 1545, close), zoom: lerp(3.0, 3.5, ease(u / 5)) + close * 1.3, ay: 1350, sy: lerp(1330, 1420, close) };
     rua2d(0, cam, () => {
       // cartaz do Natal no Clubex na parede da casa dele
       const px = 1670, py = 1150; poly([[px - 55, py - 70], [px + 55, py - 70], [px + 55, py + 70], [px - 55, py + 70]], '#ffe8f6', 5);
       X.save(); X.font = '900 22px Arial Black, Arial'; X.textAlign = 'center'; X.fillStyle = '#7b2cbf'; X.fillText('NATAL', px, py - 30); X.fillText('NO', px, py); X.fillText('CLUBEX', px, py + 30); X.restore();
       if (t > tf) { const k = clamp((t - tf) / .25); X.lineCap = 'round'; X.lineWidth = 14; X.strokeStyle = '#d62828'; X.beginPath(); X.moveTo(px - 60, py - 75); X.lineTo(px - 60 + 120 * k, py - 75 + 150 * k); X.moveTo(px + 60, py - 75); X.lineTo(px + 60 - 120 * k, py - 75 + 150 * k); X.stroke(); }
       const walking = arrive < 1, x = lerp(1250, 1540, arrive);
-      const fist = t > tf - .1;
-      boneco('ciclope', x, 1350, { scale: S, outfit: OUT.ciclope, walk: walking ? 1 : 0, phase: t * 9, tt: t, face: 1, armL: fist ? [.4, 2.3] : [.3, .2], armR: fist ? [2.9 + Math.sin(t * 20) * .05, .1] : walking ? [.3, .2] : [.5, 2.2], jump: fist ? -Math.max(0, Math.sin(clamp((t - tf) / .4) * Math.PI)) * 30 : 0 });
+      const fist = t > tf - .1, sp = speaking('ciclope'), g = sp ? Math.sin(t * 5) * .25 : 0;
+      boneco('ciclope', x, 1350, { scale: S, outfit: OUT.ciclope, walk: walking ? 1 : 0, phase: t * 9, tt: t, face: 1, armL: fist ? [.4, 2.3] : [.3, .2], armR: fist ? [2.9 + Math.sin(t * 20) * .05, .1] : sp ? [1.7 + g, -.4] : walking ? [.3, .2] : [.5, 2.2], jump: fist ? -Math.max(0, Math.sin(clamp((t - tf) / .4) * Math.PI)) * 30 : 0 });
     });
     card(['67 ANOS DEPOIS…'], u < 2.2 ? (u - .1) / .4 : 1 - (u - 2.2) / .25, 300, { size: 80 });
     return;
@@ -324,7 +337,7 @@ function direct(t) {
     if (t < te) { clockShot(t, clamp((t - sc.t0) / (tb - sc.t0)), t >= tb ? t - tb : 0); return; }
     if (t < tme) { clubexSet(t, { cx: 600, zoom: lerp(1.05, 1.2, ease((t - te) / 2)), ay: 1350, sy: 1330 }, () => { for (let i = 0; i < 3; i++) folk(i + 1, 260 + i * 70 + (t - te) * 60, 1350, { walk: 1, phase: t * 8 + i, tt: t, scale: S * 1.4 * .75 }); }); return; }
     const k = ease((t - tme) / 2);
-    rua2d(0, { cx: 1540, zoom: lerp(2.6, 3.1, k), ay: 1350, sy: 1330, night: 1 }, () => {
+    rua2d(0, { ...blendCam({ cx: 1540, zoom: lerp(2.6, 3.1, k), ay: 1350, sy: 1330 }, { cx: 1530, zoom: 4.2, sy: 1440 }, closeOn('ciclope')), night: 1 }, () => {
       boneco('ciclope', 1530, 1350, { scale: S, outfit: OUT.ciclope, tt: t, face: 1, armL: [.5, 2.2], armR: [.5, 2.2], tilt: -.04 });
     });
     return;
@@ -357,7 +370,9 @@ function direct(t) {
     // Ciclope: sentado olhando o lago → levanta assustado → corre para o carro
     const toCar = ease((t - tin - .1) / .9);
     const camK = n === 'lake' ? ease(u / 5) : 1;
-    const cam = { cx: lerp(560, 450, camK) + (n === 'inside' ? carOut * 500 : 0), zoom: lerp(1.6, 1.8, camK), ay: 1350, sy: 1330 };
+    let cam = { cx: lerp(560, 450, camK) + (n === 'inside' ? carOut * 500 : 0), zoom: lerp(1.6, 1.8, camK), ay: 1350, sy: 1330 };
+    if (n === 'lake') cam = blendCam(cam, { cx: 600, zoom: 3.6, sy: 1430 }, closeOn('ciclope'));
+    if (n === 'inside') cam = blendCam(cam, { cx: carX + 20, zoom: 3.0, sy: 1450 }, closeOn('paulo'));
     lakeSet(t, cam, () => {
       const riders = [{ id: 'paulo', at: 'front', outfit: OUT.paulo, talk: t > ten && t < SC('car').say1 ? talk(t) : 0, arm: t > ten && t < SC('car').say1 ? [1.9, .3] : [.3, .3] }];
       if (t > tin + 1) riders.push({ id: 'ciclope', at: 'back', outfit: OUT.ciclope });
@@ -411,8 +426,8 @@ function direct(t) {
     const pX = 100 + v * 720, spin = clamp((v - .5) / 1.0), air = Math.sin(spin * Math.PI) * 260;
     const truckK = ease((v - ta - .4) / 1.0), crash = v - (ta + 2.26);
     const cX = (i) => Math.min(-900 + (v - (ta + .9) - i * .25) * 1400, 1000 - i * 480);
-    roadSet(t, { cx: lerp(1000, 1200, ease((v - ta) / 1.5)), zoom: 1.0, ay: 1350, sy: 1280 }, 0, () => {
-      if (truckK > 0) X.save(), X.translate(0, lerp(-110, 0, truckK)), X.scale(1, 1), truck2d(lerp(2300, 1550, truckK), 1350, { tt: t, talk: crash > 0 ? 0 : talk(t), arm: crash > 0 ? [2.6 + Math.sin(t * 12) * .2, .3] : [.3, .3] }), X.restore();
+    roadSet(t, blendCam({ cx: lerp(1000, 1200, ease((v - ta) / 1.5)), zoom: 1.0, ay: 1350, sy: 1280 }, { cx: 1345, zoom: 2.8, sy: 1500 }, n === 'maneuver' ? closeOn('omar') : 0), 0, () => {
+      if (truckK > 0) X.save(), X.translate(0, lerp(-110, 0, truckK)), X.scale(1, 1), truck2d(lerp(2300, 1550, truckK), 1350, { tt: t, talk: 0, arm: crash > 0 ? [2.6 + Math.sin(t * 12) * .2, .3] : [.3, .3] }), X.restore();
       for (let i = 0; i < 2; i++) { const x = cX(i), hit = crash > i * .2; car2d(x, 1350, i ? '#c1121f' : '#3b3b3b', { riders: [{ id: i ? 'davy3' : 'davy2', at: 'front', outfit: i ? OUT.davy3 : OUT.davy2 }], wheel: x / 46, light: !hit, tt: t, rot: hit ? -.08 * Math.max(0, 1 - (crash - i * .2) * 2) : 0 });
         if (hit) { puff(x + 230, 1240, (crash - i * .2) / 1.2, 70); for (let s = 0; s < 4; s++) starAt(x + 30 + Math.cos(t * 6 + s * 1.6) * 90, 1110 + Math.sin(t * 6 + s * 1.6) * 25, 18, '#ffd60a'); } }
       if (pX < 3200) {
@@ -422,7 +437,7 @@ function direct(t) {
     });
     if (n === 'maneuver') { const k = (v - ta + .1) / .4; if (k > 0) { const kk = v > ta + 1.4 ? 1 - (v - ta - 1.4) / .3 : k; X.save(); X.translate(540, 360); X.scale(spring(clamp(kk)), spring(clamp(kk)));
       poly([[-200, -230], [200, -230], [200, 230], [-200, 230]], '#1d1a26', 12); poly([[-170, -190], [170, -190], [170, 190], [-170, 190]], '#2a9d8f', 0);
-      head('omar', 0, 70, 220, talk(t) * .4, 0);
+      head('omar', 0, 70, 220, sayAmp('omar'), 0);
       X.font = '900 34px Arial Black, Arial'; X.textAlign = 'center'; X.fillStyle = '#fff'; X.fillText('LIGANDO…', 0, -140); X.fillText('PRIMO OMARZINHO', 0, 150);
       X.restore(); } }
     return;

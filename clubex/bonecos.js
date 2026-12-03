@@ -149,7 +149,7 @@ function _boneco(id, x, ground, o) {
   inkLine([neck, [neck[0], neck[1] - 26]], 16);
   const tilt = (o.tilt || 0) + (o.talk || 0) * 0.05 * Math.sin((o.tt || 0) * 9);
   const hy = neck[1] - 10;
-  head(id, neck[0], hy, hh, o.talk || 0, tilt);
+  head(id, neck[0], hy, hh, Math.max(o.talk || 0, typeof sayAmp === 'function' ? sayAmp(id) : 0), tilt);
   const hat = o.hat || (o.outfit === 'mago' ? 'mago' : null);
   if (hat) {
     const m = META[id], s = hh / m.h, faceTop = (m.top - m.neckY) * s, faceW = 2 * m.rx * s;

@@ -37,10 +37,46 @@
  {
   "scene": "ciclope",
   "voice": "narr",
-  "text": "67 anos após essa regra, um jovem chamado Ciclope decidiu dar um fim nisso.",
-  "say": "Sessenta e sete anos após essa regra, um jovem chamado Ciclope decidiu dar um fim nisso.",
   "lead": 0.2,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "67 anos após essa regra, um jovem ogro…",
+    "say": "Sessenta e sete anos após essa regra, um jovem ogro..."
+   },
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      12.42,
+      14.85
+     ]
+    ],
+    "text": "\"Eu não ogro, eu ciclope.\"",
+    "gap": 0.25
+   },
+   {
+    "text": "Mas é tudo a mesma coisa. Não tem diferença.",
+    "gap": 0.2
+   },
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      16.8,
+      22.65
+     ]
+    ],
+    "text": "\"Não, importa sim. Pra baralho. Ogro ter dois olhos, ciclope um.\"",
+    "gap": 0.2
+   },
+   {
+    "text": "Esse jovem decidiu dar um fim nisso.",
+    "gap": 0.35
+   }
+  ]
  },
  {
   "scene": "says",
@@ -52,10 +88,30 @@
  {
   "scene": "midnight",
   "voice": "narr",
-  "text": "E assim foi feito. Quando o relógio bateu meia-noite do dia 25, estavam todos no clubex, menos o Ciclope.",
-  "say": "E assim foi feito. Quando o relógio bateu meia-noite do dia vinte e cinco, estavam todos no clubex, menos o Ciclope.",
   "lead": 0.2,
-  "tail": 0.4
+  "tail": 0.4,
+  "parts": [
+   {
+    "text": "E assim foi feito. Quando o relógio bateu meia-noite do dia 25, estavam todos no clubex, menos o Ciclope.",
+    "say": "E assim foi feito. Quando o relógio bateu meia-noite do dia vinte e cinco, estavam todos no clubex, menos o Ciclope."
+   },
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      36.8,
+      39.0
+     ],
+     [
+      40.6,
+      41.78
+     ]
+    ],
+    "text": "\"Eu gostar só de andar. Olhar em volta.\"",
+    "gap": 0.3
+   }
+  ]
  },
  {
   "scene": "sirens",
@@ -67,9 +123,37 @@
  {
   "scene": "lake",
   "voice": "narr",
-  "text": "O jovem estava escondido atrás de sua casa, onde havia um lago para ele admirar a beleza da vida.",
   "lead": 0.2,
-  "tail": 0.5
+  "tail": 0.5,
+  "parts": [
+   {
+    "text": "O jovem estava escondido atrás de sua casa, onde havia um lago para ele admirar a beleza da vida."
+   },
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      43.45,
+      44.35
+     ],
+     [
+      46.35,
+      47.22
+     ],
+     [
+      48.7,
+      49.86
+     ],
+     [
+      53.1,
+      56.05
+     ]
+    ],
+    "text": "\"A árvore. A pedra. A montanha. Toda a beleza pro olho ver.\"",
+    "gap": 0.3
+   }
+  ]
  },
  {
   "scene": "car",
@@ -81,9 +165,25 @@
  {
   "scene": "inside",
   "voice": "narr",
-  "text": "Ciclope assim fez. O homem era o Paulo.",
   "lead": 0.2,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Ciclope assim fez. O homem era o Paulo."
+   },
+   {
+    "clip": "aqui_e_o_paulo",
+    "who": "paulo",
+    "cut": [
+     [
+      1.5,
+      4.7
+     ]
+    ],
+    "text": "\"Aqui é o Paulo, sua polícia!\"",
+    "gap": 0.2
+   }
+  ]
  },
  {
   "scene": "explain",
@@ -102,9 +202,25 @@
  {
   "scene": "maneuver",
   "voice": "narr",
-  "text": "Paulo fez uma manobra arriscada e acionou o seu primo Omarzinho.",
   "lead": 0.2,
-  "tail": 0.4
+  "tail": 0.4,
+  "parts": [
+   {
+    "text": "Paulo fez uma manobra arriscada e acionou o seu primo Omarzinho."
+   },
+   {
+    "clip": "omar",
+    "who": "omar",
+    "cut": [
+     [
+      1.3,
+      5.4
+     ]
+    ],
+    "text": "\"Isso é pra tu aprender que não mexe com o Omarzinho.\"",
+    "gap": 0.9
+   }
+  ]
  },
  {
   "scene": "safe",

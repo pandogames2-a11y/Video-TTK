@@ -166,6 +166,7 @@ function cutIn(k) {
   X.globalAlpha = Math.pow(1 - e, 2) * .85; X.fillStyle = '#fff'; X.fillRect(0, 0, W, H); X.globalAlpha = 1;
 }
 window.renderFrame = function (t) {
+  NOW = t;
   BOIL = Math.floor(t * 10);
   X.setTransform(1, 0, 0, 1, 0, 0); X.filter = 'none';
   if (SCENE === 'mago') {
