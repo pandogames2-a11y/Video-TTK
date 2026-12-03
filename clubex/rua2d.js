@@ -71,14 +71,20 @@ function r2Placa(x, t) {
     X.fillStyle = '#2d6a4f'; X.beginPath(); X.arc(px, py, 15, 0, 7); X.fill();
     if (i % 2 == 0) { X.fillStyle = ['#ff3b3b', '#ffd60a', '#4cc9f0'][(i / 2 + Math.floor(t * 3)) % 3]; X.beginPath(); X.arc(px, py + 14, 9, 0, 7); X.fill(); } }
 }
-function rua2d(t) {
-  const px = ease((t - 0.8) / 3.6) * 2060;            // câmera desliza para a direita até a placa
-  X.save(); X.translate(540, 1330); X.scale(1.28, 1.28); X.translate(-540, -1330); // enquadramento mais fechado
+// escala dos personagens no mundo da rua: boneco inteiro (~940 de altura no desenho) ≈ 85% da altura da porta (150)
+const CHAR_S = 0.12;
+// cam = { cx: x do mundo no centro da tela, zoom, ay: y do mundo ancorado, sy: y da tela onde ele fica }
+function rua2d(t, cam, actors) {
+  if (!cam) { const px = ease((t - 0.8) / 3.6) * 2060; cam = { cx: 540 + px, zoom: 1.28, ay: 1330, sy: 1330 }; }
+  const px = cam.cx - 540, Z = cam.zoom, zb = 1 + (Z - 1.28) * .25 + .28;
+  // céu e morros (camadas de fundo, com menos zoom e paralaxe)
+  X.save(); X.translate(540, cam.sy); X.scale(zb, zb); X.translate(-540, -1330);
   r2Sky(t, px); r2Hills(px);
-  // grama atrás das casas
-  X.fillStyle = '#9cc25e'; X.fillRect(0, 1150, W, R2.ground - 1150);
-  X.save(); X.translate(-px, 0);
-  // casas e árvores (camada principal)
+  X.restore();
+  // mundo da rua
+  X.save(); X.translate(540, cam.sy); X.scale(Z, Z); X.translate(-cam.cx, -cam.ay);
+  const L = cam.cx - 540 / Z - 50, Rr = cam.cx + 540 / Z + 50;
+  X.fillStyle = '#9cc25e'; X.fillRect(L, 1150, Rr - L, R2.ground - 1150);
   r2Arvore(80, 1.1, '#3f8a3a');
   r2Casa(180, 380, 300, '#f2c14e', { rc: '#8a4b2a', door: .1, win: [.55], sign: 'MERCADINHO' });
   r2Casa(600, 300, 380, '#cfeaf2', { roof: 'tri', door: .55, win: [.12], up: true });
@@ -86,23 +92,21 @@ function rua2d(t) {
   r2Arvore(1330, 1.2, '#357a33');
   r2Casa(1420, 340, 330, '#f5f1e6', { roof: 'tri', rc: '#c0703f', door: .15, win: [.6] });
   r2Casa(1800, 320, 290, '#d9e7c8', { door: .6, win: [.1] });
-  // terreno com a placa
   r2Arvore(2200, .9, '#4f9a45');
   r2Placa(2280, t);
   r2Arvore(3010, 1.1, '#3f8a3a');
   r2Casa(3100, 360, 310, '#f6d1b0', { roof: 'tri', door: .2, win: [.6] });
-  // postes e fios
   const P = [578, 1290, 2140, 2990].map(r2Poste);
   X.lineWidth = 3; X.strokeStyle = 'rgba(25,20,30,.9)';
   for (const off of [-50, 0, 50]) { X.beginPath(); P.forEach(([x, y], i) => i ? X.quadraticCurveTo((P[i - 1][0] + x) / 2 + off, y + 60, x + off, y) : X.moveTo(x + off, y)); X.stroke(); }
-  // calçada, meio-fio branco e azul, rua com faixas amarelas
-  X.restore();
-  X.fillStyle = '#cdbda3'; X.fillRect(0, R2.ground, W, R2.curb - R2.ground);
-  for (let i = Math.floor(px / 60) - 1; i * 60 - px < W + 60; i++) { const x = i * 60 - px; poly([[x, R2.curb], [x + 60, R2.curb], [x + 60, R2.road], [x, R2.road]], i % 2 ? '#4f8fd6' : '#f7f7f7', 4); }
-  poly([[-20, R2.road], [W + 20, R2.road], [W + 20, H + 20], [-20, H + 20]], '#5d6170', 7);
-  X.fillStyle = '#ffc61a'; X.fillRect(0, 1640, W, 14); X.fillRect(0, 1666, W, 14);
-  X.fillStyle = '#f4f1ea'; X.fillRect(0, 1880, W, 12);
-  X.save(); X.translate(-px, 0); r2Moto(1040, '#2d4f7c'); r2Moto(1160, '#c0392b'); X.restore();
+  // calçada, meio-fio branco e azul, rua com faixas amarelas (no mundo)
+  X.fillStyle = '#cdbda3'; X.fillRect(L, R2.ground, Rr - L, R2.curb - R2.ground);
+  for (let i = Math.floor(L / 60); i * 60 < Rr; i++) poly([[i * 60, R2.curb], [i * 60 + 60, R2.curb], [i * 60 + 60, R2.road], [i * 60, R2.road]], i % 2 ? '#4f8fd6' : '#f7f7f7', 4);
+  poly([[L, R2.road], [Rr, R2.road], [Rr, 2600], [L, 2600]], '#5d6170', 7);
+  X.fillStyle = '#ffc61a'; X.fillRect(L, 1640, Rr - L, 14); X.fillRect(L, 1666, Rr - L, 14);
+  X.fillStyle = '#f4f1ea'; X.fillRect(L, 1880, Rr - L, 12);
+  r2Moto(1040, '#2d4f7c'); r2Moto(1160, '#c0392b');
+  if (actors) actors();                               // personagens, na mesma escala do cenário
   X.restore();
   X.save(); X.globalCompositeOperation = 'soft-light'; X.fillStyle = 'rgba(255,165,70,.45)'; X.fillRect(0, 0, W, H); X.restore();
 }
