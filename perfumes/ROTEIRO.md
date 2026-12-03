@@ -47,3 +47,5 @@ Cenas sugeridas (vídeos reais grátis do Mixkit, como no vídeo do tênis):
 - **Legenda amarela do narrador, uma frase de cada vez** — é o destaque.
 - Nome do perfume + notas **bem pequenos no cantinho** (em cima, à esquerda).
 - Amostra: `python3 preview_cenas.py` → `amostra_cenas_perfumes.mp4` (frases de exemplo minhas até o usuário escrever o roteiro).
+- (03/12) **Miniatura do perfume ao lado do nome** no canto (provisória: frasco desenhado `thumbs_provisorios.py` → `thumbs/*.png`; trocar pelas fotos reais dos anúncios sem fundo).
+- (03/12) **Legenda letra por letra** (máquina de escrever: cada letra acende na sua vez, em ASS com `\t` de alpha; a frase não aparece formada). Na versão final, o ritmo das letras segue o tempo de cada palavra da narração.
