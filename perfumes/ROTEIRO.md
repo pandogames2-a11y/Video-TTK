@@ -14,3 +14,17 @@ aquele seu primo ficar com um cheiro agradável e doce."
 - fala de cada perfume (texto do usuário)
 - grupo de promo: nome, WhatsApp/Telegram, onde fica o link
 - quem apresenta e qual voz
+
+## Sugestão de roteiro (minha, 03/12/2026 — esperando o usuário ajustar)
+Perfumes escolhidos só como exemplo (conferir notas e preço no anúncio antes de gravar).
+Duração estimada: ~45 s.
+
+0. Gancho: "Ainda não sabe o que dar de Natal? Eu separei 5 perfumes que acertam em cheio."
+1. Primo — Le Male Le Parfum (Jean Paul Gaultier): "O primeiro é o Le Male Le Parfum. Ele tem cardamomo, lavanda e baunilha: um cheiro doce e marcante, perfeito pra aquele seu primo que vive se arrumando pro rolê."
+2. Pai/tio — Malbec (O Boticário): "O segundo é o Malbec. Amadeirado e forte, feito com álcool de vinho. É a cara do seu pai… ou daquele tio do pavê."
+3. Mãe — Lily (O Boticário): "O terceiro é o Lily. Floral, suave e elegante. Esse aqui é pra sua mãe, que merece o melhor presente da ceia."
+4. Irmã/namorada — Good Girl (Carolina Herrera): "O quarto é o Good Girl. Tem jasmim, cacau e café: doce e misterioso. Perfeito pra sua irmã ou pra namorada."
+5. Pai/irmão/avô fresco — Kaiak (Natura): "E o quinto é o Kaiak. Fresquinho e cítrico, ótimo pro calor do fim de ano. Agrada qualquer um da família."
+6. Chamada: "Quer o link de todos com desconto? Entra no meu grupo de promoções, o link tá na bio. E comenta aí: qual você vai dar?"
+
+Visual sugerido: cada perfume entra girando com brilho, número grande ("Nº 1"), nome embaixo, 3 ícones das notas (ex.: baunilha, lavanda) e um selo "PRA QUEM DAR: PRIMO". Fundo de Natal (pisca-pisca, neve), selo #publi discreto.
