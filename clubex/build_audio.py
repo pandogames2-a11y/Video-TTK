@@ -142,10 +142,10 @@ for seed in (0, .5):
     k = 1
     while True:
         tt = tdis + (k - seed) / 2.2
-        if tt > SCN['chase']['t1']: break
+        if tt > wt('disparar', 'chase') + 1.0: break
         shot(tt, .18); k += 1
-jl0, jl1 = SCN['jl']['t0'], SCN['jl']['t1']; k = int(jl0 * 2.5) + 1
-while k / 2.5 < jl1: shot(k / 2.5, .14); k += 1
+k = int((tdis + 1.0) * 2.5) + 1
+while k / 2.5 < SCN['chase']['t1']: shot(k / 2.5, .14); k += 1
 m0 = SCN['maneuver']['t0']; ta = wt('acionou', 'maneuver')
 screech(m0 + .5, 1.0, .09); thud(m0 + 1.5, .5); ring(ta)
 engine(ta + .4, 1.4, 40, .12)

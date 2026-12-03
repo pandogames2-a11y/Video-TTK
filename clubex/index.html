@@ -156,7 +156,7 @@ window.renderFrame = function (t) {
   if (SCENE === 'mago') {
     const tk = Math.max(0, Math.sin(t * 13) * .5 + Math.sin(t * 7.3) * .5) * (t % 3 < 2.2 ? 1 : 0);
     const k = ease((t - .2) / 2.4), cam = { cx: lerp(712, 704, k), zoom: lerp(3.5, 4.1, k), ay: 1350, sy: lerp(1600, 1640, k) };
-    rua2d(0, cam, () => boneco('davy', 700, 1350, { scale: CHAR_S, outfit: 'mago', talk: tk, tt: t, face: 1, tilt: .03, armL: [.35, .3], armR: [2.2 + Math.sin(t * 3) * .15, .6] }));
+    rua2d(0, cam, () => boneco('davy', 700, 1350, { scale: CHAR_S * 1.25, outfit: 'mago', talk: tk, tt: t, face: 1, tilt: .03, armL: [.35, .3], armR: [2.2 + Math.sin(t * 3) * .15, .6] }));
     X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
   if (SCENE === '') { direct(t); caption(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
   if (SCENE === 'rua2d') { rua2d(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }

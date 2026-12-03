@@ -17,13 +17,13 @@ let SHK = 0;
 // ---------- elenco ----------
 const OUT = {
   ciclope: { shirt: '#e85d3a', pants: '#2b3a67' }, paulo: { shirt: '#2a9d8f', pants: '#3a3a44' }, omar: { shirt: '#f4a261', pants: '#2b3a67' },
-  servo: { shirt: '#1e2a5c', pants: '#1e2a5c', belt: '#ffd60a' }, jason: { shirt: '#3b3b3b', pants: '#222' }, lucia: { shirt: '#c1121f', pants: '#222' },
+  servo: { shirt: '#1e2a5c', pants: '#1e2a5c', belt: '#ffd60a' }, davy2: { shirt: '#3b3b3b', pants: '#222' }, davy3: { shirt: '#c1121f', pants: '#222' },
 };
 const FOLK = [['p1', '#f1c27d', '#3b2a20', {}, '#4361ee'], ['p2', '#c68642', '#1b1b1b', { beard: 1 }, '#2a9d8f'], ['p3', '#ffdbac', '#e0a526', { long: 1 }, '#e76f51'],
   ['p4', '#8d5524', '#111', {}, '#9b5de5'], ['p5', '#e0ac69', '#5a3b22', { long: 1 }, '#f15bb5'], ['p6', '#ffe0bd', '#7a4a2a', {}, '#06a77d']];
 async function loadCast() {
   await loadFace('davy', 'DAVY JONES'); await loadFace('ciclope', 'CICLOPE'); await loadFace('paulo', 'PAULINHO|LOUCO');
-  await loadFace('omar', 'OMARZINHO'); await loadFace('jason', 'JASON'); await loadFace('lucia', 'FOTO DA|LÚCIA');
+  await loadFace('omar', 'OMARZINHO'); await loadFace('davy2', 'OUTRO|DAVY JONES'); await loadFace('davy3', 'OUTRO|DAVY JONES');
   for (const [id, sk, hr, o] of FOLK) drawnHead(id, sk, hr, o);
   drawnHead('s1', '#e9c9a8', '#222', { angry: 1 }); drawnHead('s2', '#b07a4f', '#222', { angry: 1, beard: 1 });
 }
@@ -254,14 +254,16 @@ function direct(t) {
 
   if (n === 'rule') {
     const tm = wt('mago', 'rule'), tp = wt('punição', 'rule'), k = ease(u / 4);
-    const cam = { cx: lerp(760, 720, k), zoom: lerp(3.2, 3.7, k), ay: 1350, sy: 1330 };
+    const cam = { cx: lerp(730, 715, k), zoom: lerp(2.6, 2.85, k), ay: 1350, sy: 1330 };
     rua2d(0, cam, () => {
-      if (t >= tm - .1) boneco('davy', 700, 1350, { scale: S, outfit: 'mago', tt: t, face: 1, tilt: .03, wand: 1, armL: [.35, .3], armR: [2.0 + Math.sin(t * 4) * .2, .5], jump: -Math.max(0, 1 - (t - tm + .1) / .3) * 80 });
-      sparkles(700, 1250, 14, (t - tm + .1) / .7, 160, '#fff');
+      if (t >= tm - .1) boneco('davy', 700, 1350, { scale: S * 1.25, outfit: 'mago', tt: t, face: 1, tilt: .03, wand: 1, armL: [.35, .3], armR: [2.0 + Math.sin(t * 4) * .2, .5], jump: -Math.max(0, 1 - (t - tm + .1) / .3) * 80 });
+      // moradores ao lado: o Mago é maior que todo mundo (autoridade)
+      folk(0, 545, 1350, { face: 1, tt: t, armL: [.2, .2], armR: [.2, .2], tilt: .05 }); folk(2, 880, 1350, { face: -1, tt: t, armL: [.2, .2], armR: [.2, .2], tilt: -.05 });
+      sparkles(700, 1220, 14, (t - tm + .1) / .7, 160, '#fff');
       puff(700, 1330, (t - tm + .1) / .6, 60, 'rgba(160,190,255,');
     });
-    card(['REGRA DE NATAL:', 'TODOS NO CLUBEX!'], (u - .2) / .5, 300, { cols: [INK, '#7b2cbf'] });
-    stamp('PUNIÇÃO SECRETA', (t - tp) / .35, 540, 520, '#d62828', -.08, 70);
+    card(['REGRA DE NATAL:', 'TODOS NO CLUBEX!'], (u - .2) / .5, 230, { cols: [INK, '#7b2cbf'] });
+    stamp('PUNIÇÃO SECRETA', (t - tp) / .35, 540, 420, '#d62828', -.08, 70);
     return;
   }
 
@@ -377,24 +379,24 @@ function direct(t) {
     return;
   }
 
-  if (n === 'chase' || n === 'jl') {
+  if (n === 'chase') {
     const D = t * 1000, carX = D + 300, tdis = wt('disparar', 'chase');
     const c1 = D - lerp(1400, 700, ease((t - SC('chase').t0) / 1.8)), c2 = D - lerp(2000, 1250, ease((t - SC('chase').t0 - .3) / 1.8));
     const shoot = (cx, seed) => { const p = ((t - tdis) * 2.2 + seed) % 1; return t > tdis ? p : -1; };
-    if (n === 'chase') {
+    if (t < tdis + 1.0) {
       roadSet(t, { cx: D + lerp(300, -350, ease((t - SC('chase').t0) / 1.8)), zoom: lerp(1.2, .62, ease((t - SC('chase').t0) / 1.8)), ay: 1350, sy: 1300 }, D, () => {
-        car2d(c2, 1350, '#c1121f', { riders: [{ id: 'lucia', at: 'front', outfit: OUT.lucia }], wheel: c2 / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 19)) * 4 });
-        car2d(c1, 1350, '#3b3b3b', { riders: [{ id: 'jason', at: 'front', outfit: OUT.jason }], wheel: c1 / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 21)) * 4 });
+        car2d(c2, 1350, '#c1121f', { riders: [{ id: 'davy3', at: 'front', outfit: OUT.davy3 }], wheel: c2 / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 19)) * 4 });
+        car2d(c1, 1350, '#3b3b3b', { riders: [{ id: 'davy2', at: 'front', outfit: OUT.davy2 }], wheel: c1 / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 21)) * 4 });
         car2d(carX, 1350, '#2b6cb0', { riders: [{ id: 'paulo', at: 'front', outfit: OUT.paulo, tilt: -.1 }, { id: 'ciclope', at: 'back', outfit: OUT.ciclope, duck: t > tdis ? 40 : 0 }], wheel: carX / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 17)) * 4 });
         for (const [cx, sd] of [[c1, 0], [c2, .5]]) { const p = shoot(cx, sd); if (p >= 0) { flash(cx + 120, 1200, p * 2.5, 40); tracer(cx + 140, 1200, carX - 220, 1250 + sd * 40, p * 1.6); if (p > .6 && p < .85) flash(carX - 230, 1250 + sd * 40, (p - .6) * 4, 24); } }
       });
       return;
     }
-    const tl = wt('Lúcia', 'jl'), who = t < tl - .15 ? 0 : 1, cx = who ? c2 : c1;
+    // close no carro de trás atirando (outra foto do Davy Jones)
+    const cx = c1;
     roadSet(t, { cx: cx + 40, zoom: 2.2, ay: 1350, sy: 1330 }, D, () => {
-      car2d(cx, 1350, who ? '#c1121f' : '#3b3b3b', { riders: [{ id: who ? 'lucia' : 'jason', at: 'front', outfit: who ? OUT.lucia : OUT.jason, arm: [1.7, .2] }], wheel: cx / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 19)) * 3 });
+      car2d(cx, 1350, '#3b3b3b', { riders: [{ id: 'davy2', at: 'front', outfit: OUT.davy2, arm: [1.7, .2] }], wheel: cx / 46, light: 1, tt: t, bump: Math.abs(Math.sin(t * 19)) * 3 });
       const p = (t * 2.5) % 1; flash(cx + 140, 1205, p * 2.5, 40);
-      const k = spring((t - (who ? tl - .15 : SC('jl').say0)) / .4); X.save(); X.translate(cx + 35, 1110); X.scale(k, k); poly([[-100, -30], [100, -30], [100, 30], [-100, 30]], who ? '#ffccd5' : '#e9ecef', 6); X.font = '900 38px Arial Black, Arial'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = INK; X.fillText(who ? 'LÚCIA' : 'JASON', 0, 3); X.restore();
     });
     return;
   }
@@ -407,7 +409,7 @@ function direct(t) {
     const cX = (i) => Math.min(-900 + (v - (ta + .9) - i * .25) * 1400, 1000 - i * 480);
     roadSet(t, { cx: lerp(1000, 1200, ease((v - ta) / 1.5)), zoom: 1.0, ay: 1350, sy: 1280 }, 0, () => {
       if (truckK > 0) X.save(), X.translate(0, lerp(-110, 0, truckK)), X.scale(1, 1), truck2d(lerp(2300, 1550, truckK), 1350, { tt: t, talk: crash > 0 ? 0 : talk(t), arm: crash > 0 ? [2.6 + Math.sin(t * 12) * .2, .3] : [.3, .3] }), X.restore();
-      for (let i = 0; i < 2; i++) { const x = cX(i), hit = crash > i * .2; car2d(x, 1350, i ? '#c1121f' : '#3b3b3b', { riders: [{ id: i ? 'lucia' : 'jason', at: 'front', outfit: i ? OUT.lucia : OUT.jason }], wheel: x / 46, light: !hit, tt: t, rot: hit ? -.08 * Math.max(0, 1 - (crash - i * .2) * 2) : 0 });
+      for (let i = 0; i < 2; i++) { const x = cX(i), hit = crash > i * .2; car2d(x, 1350, i ? '#c1121f' : '#3b3b3b', { riders: [{ id: i ? 'davy3' : 'davy2', at: 'front', outfit: i ? OUT.davy3 : OUT.davy2 }], wheel: x / 46, light: !hit, tt: t, rot: hit ? -.08 * Math.max(0, 1 - (crash - i * .2) * 2) : 0 });
         if (hit) { puff(x + 230, 1240, (crash - i * .2) / 1.2, 70); for (let s = 0; s < 4; s++) starAt(x + 30 + Math.cos(t * 6 + s * 1.6) * 90, 1110 + Math.sin(t * 6 + s * 1.6) * 25, 18, '#ffd60a'); } }
       if (pX < 3200) {
         car2d(pX, 1350 - air, '#2b6cb0', { riders: [{ id: 'paulo', at: 'front', outfit: OUT.paulo }, { id: 'ciclope', at: 'back', outfit: OUT.ciclope, duck: 30 }], wheel: pX / 46, light: 1, tt: t, rot: -spin * 6.283 });
