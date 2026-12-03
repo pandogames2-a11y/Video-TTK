@@ -14,3 +14,4 @@ aquele seu primo ficar com um cheiro agradável e doce."
 - fala de cada perfume (texto do usuário)
 - grupo de promo: nome, WhatsApp/Telegram, onde fica o link
 - quem apresenta e qual voz
+- **03/12: o usuário NÃO quer selo nenhum na tela** (nada de #publi, "pra quem dar" etc.).

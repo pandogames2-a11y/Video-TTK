@@ -124,6 +124,7 @@ def party(t0, d, g=.1):
 def drone(t0, d, g=.06):
     t = T(d); x = (np.sin(2 * np.pi * 73.4 * t) + .6 * np.sin(2 * np.pi * 110 * t + np.sin(t))) * np.minimum(1, t / 1.5) * np.minimum(1, (d - t) / 1.5); add(x, t0, g)
 
+whoosh(0, .45, .35); thud(.05, .35)
 chime(wt('mago', 'rule') - .1); whoosh(SCN['rule']['t0'] + .2); thud(wt('punição', 'rule'), .6)
 whoosh(SCN['years']['t0'], 2.2, .15)
 for k in range(12): tick(SCN['years']['t0'] + k * .2)
