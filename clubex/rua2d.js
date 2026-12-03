@@ -72,7 +72,7 @@ function r2Placa(x, t) {
     if (i % 2 == 0) { X.fillStyle = ['#ff3b3b', '#ffd60a', '#4cc9f0'][(i / 2 + Math.floor(t * 3)) % 3]; X.beginPath(); X.arc(px, py + 14, 9, 0, 7); X.fill(); } }
 }
 // escala dos personagens no mundo da rua: boneco inteiro (~940 de altura no desenho) ≈ 85% da altura da porta (150)
-const CHAR_S = 0.12;
+const CHAR_S = 0.18;
 // cam = { cx: x do mundo no centro da tela, zoom, ay: y do mundo ancorado, sy: y da tela onde ele fica }
 function rua2d(t, cam, actors) {
   if (!cam) { const px = ease((t - 0.8) / 3.6) * 2060; cam = { cx: 540 + px, zoom: 1.28, ay: 1330, sy: 1330 }; }
