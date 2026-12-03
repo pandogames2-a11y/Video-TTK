@@ -40,3 +40,10 @@ Cenas sugeridas (vídeos reais grátis do Mixkit, como no vídeo do tênis):
 - Lily (floral suave): jardim florido de manhã → flores brancas com orvalho.
 - Good Girl (jasmim, cacau, café): cidade à noite com luzes → café/chocolate quente.
 - Kaiak (fresco, cítrico): mar/cachoeira → limões e laranjas no pé, costa da Itália no pôr do sol.
+
+## Visual decidido pelo usuário (03/12/2026)
+- Cenas **reais** do Mixkit (lista em `clips/FONTES.md`), cortando conforme o que o perfume passa.
+- **Tela limpa:** nada de texto grande no meio da imagem ("FRESCO • CÍTRICO" etc.).
+- **Legenda amarela do narrador, uma frase de cada vez** — é o destaque.
+- Nome do perfume + notas **bem pequenos no cantinho** (em cima, à esquerda).
+- Amostra: `python3 preview_cenas.py` → `amostra_cenas_perfumes.mp4` (frases de exemplo minhas até o usuário escrever o roteiro).
