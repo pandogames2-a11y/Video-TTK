@@ -212,9 +212,9 @@ while len(bg) < len(mix):
 bg = bg[:len(mix)]; bg /= np.sqrt((bg ** 2).mean()) + 1e-9
 radio = sosfilt(butter(3, [280, 2300], 'bandpass', fs=SR, output='sos'), bg).astype(np.float32); radio /= np.sqrt((radio ** 2).mean()) + 1e-9
 tt = np.arange(len(mix)) / SR; r0, r1 = SCN['inside']['t0'], SCN['safe']['t0']
-k = np.clip(np.minimum((tt - r0) / .6, (r1 - tt) / .6), 0, 1).astype(np.float32)
+k = np.clip(np.minimum((tt - r0) / .8, (r1 - tt) / 1.0), 0, 1).astype(np.float32)
 end = SCN['part2']['t1']; fade = np.clip((end - tt) / 2.5, 0, 1).astype(np.float32)
-mix += (bg * (1 - k) + radio * k * 1.3) * fade * np.minimum(1, tt / 1.5).astype(np.float32) * .022 * VP
+mix += radio * k * 1.3 * .022 * VP  # só dentro do carro, como rádio (pedido do usuário)
 mix = np.tanh(mix / VP * 0.85 * 1.2) / 1.2
 w = wave.open('audio/mix.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
 json.dump(W, open('audio/words.json', 'w'), ensure_ascii=False); json.dump(TL, open('timeline.json', 'w'))
