@@ -28,3 +28,15 @@ Duração estimada: ~45 s.
 6. Chamada: "Quer o link de todos com desconto? Entra no meu grupo de promoções, o link tá na bio. E comenta aí: qual você vai dar?"
 
 Visual sugerido: cada perfume entra girando com brilho, número grande ("Nº 1"), nome embaixo, 3 ícones das notas (ex.: baunilha, lavanda) e um selo "PRA QUEM DAR: PRIMO". Fundo de Natal (pisca-pisca, neve), selo #publi discreto.
+
+## Ideia do usuário (03/12/2026): perfume → cenas do que ele "passa"
+Mostra o perfume e depois corta para cenas do cotidiano/natureza que combinam com o cheiro
+(caloroso → fogueira, brasa; cítrico → Itália no pôr do sol com limões e laranjas).
+Proposta de estrutura por perfume (~8 s): foto do perfume girando com brilho + "Nº X" + nome
+→ 2 ou 3 cenas do cheiro, com as notas escritas por cima → volta pro perfume com o selo "PRA QUEM DAR".
+Cenas sugeridas (vídeos reais grátis do Mixkit, como no vídeo do tênis):
+- Le Male Le Parfum (lavanda, baunilha, quente): campo de lavanda → lareira/brasa.
+- Malbec (amadeirado, vinho): vinhedo no pôr do sol → barris de carvalho → taça de vinho.
+- Lily (floral suave): jardim florido de manhã → flores brancas com orvalho.
+- Good Girl (jasmim, cacau, café): cidade à noite com luzes → café/chocolate quente.
+- Kaiak (fresco, cítrico): mar/cachoeira → limões e laranjas no pé, costa da Itália no pôr do sol.
