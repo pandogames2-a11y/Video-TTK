@@ -188,7 +188,7 @@ function direct2(t) {
     else { X.save(); X.scale(k, k); head('enaldinho', 0, -330, 330, talk(t, .4), Math.sin(t * 3) * .05); crown(0, -330 - 330 * .88, 190); X.restore(); }
     X.restore();
     X.restore();
-    if (k > 0) { sparkles(760, 820, 16, (t - te) / .8, 260); glow(760, 850, 500, 'rgba(255,214,10,A)', .35 * clamp(k)); }
+    if (k > 0) { sparkles(760, 640, 16, (t - te) / .8, 330); glow(760, 850, 500, 'rgba(255,214,10,A)', .35 * clamp(k)); }
     card(['O VERDADEIRO REI'], u / .4, 250, { size: 70 });
     if (k > 0) card(['ENALDINHO'], (t - te) / .4, 420, { size: 110, bg: '#ffd60a', rot: .03 });
     return;
