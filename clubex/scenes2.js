@@ -4,7 +4,7 @@ const OUT2 = {
   enal: { shirt: '#7b2cbf', pants: '#3c096c' }, edu: { shirt: '#ffd60a', pants: '#b5179e' }, destino: { shirt: '#3a4a3f', pants: '#2b2f2d' },
 };
 async function loadCast2() {
-  await loadFace('enaldinho', 'ENALDINHO'); await loadFace('gamesedu', 'GAMES EDU'); await loadFace('destino', 'DOUTOR|DESTINO');
+  await loadFace('enaldinho', 'ENALDINHO'); await loadFace('gamesedu', 'GAMES EDU'); await loadFace('destino', 'DOUTOR|DESTINO'); await loadFace('zap', 'ZAP');
 }
 const NUT = '#5a2d12', NUT2 = '#7a4220';
 // ponto da tela (no mundo) do alto da cabeça de um boneco em pé, escala sc
@@ -52,6 +52,19 @@ function zapIcon(x, y, r, pct = null) { // balão verde de conversa (genérico, 
     X.fillStyle = '#7bff6b'; X.fillRect(-w / 2 + 6, r * 1.35 + 6, (w - 12) * pct, r * .3 - 12);
     X.font = `900 ${r * .25}px Arial Black, Arial`; X.fillStyle = '#fff'; X.fillText(`RECRIANDO O ZAP… ${Math.round(pct * 100)}%`, 0, r * 1.95); }
   X.restore();
+}
+// o Zap sendo recriado: fantasma verde que vai se materializando dos pés para a cabeça
+function zapFig(x, g, sc, pct, t, bar = 1) {
+  const top = g - 940 * sc, hgt = 960 * sc, fill = g - hgt * pct;
+  glow(x, g - 470 * sc, 560 * sc, 'rgba(37,211,102,A)', .35 + .25 * Math.sin(t * 4));
+  const o = { scale: sc, outfit: { shirt: '#25d366', pants: '#128c4a' }, tt: t, face: 1, armL: [2.3 + Math.sin(t * 3) * .15, .2], armR: [2.3 - Math.sin(t * 3) * .15, .2], jump: Math.sin(t * 2.5) * 12 };
+  X.save(); X.globalAlpha = .28; boneco('zap', x, g, o); X.restore();
+  X.save(); X.beginPath(); X.rect(x - 800 * sc, fill, 1600 * sc, g - fill + 40); X.clip(); boneco('zap', x, g, o); X.restore();
+  if (pct < 1) { X.save(); X.globalAlpha = .8; X.fillStyle = '#7bff6b'; X.fillRect(x - 420 * sc, fill - 4, 840 * sc, 8); X.restore(); }
+  if (bar) { const w = 500, y = g + 40; poly([[x - w / 2, y], [x + w / 2, y], [x + w / 2, y + 44], [x - w / 2, y + 44]], '#1d1a26', 6);
+    X.fillStyle = '#7bff6b'; X.fillRect(x - w / 2 + 6, y + 6, (w - 12) * pct, 32);
+    X.font = '900 40px Arial Black, Arial'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineWidth = 9; X.strokeStyle = INK;
+    const tx = `RECRIANDO O ZAP… ${Math.round(pct * 100)}%`; X.strokeText(tx, x, y + 90); X.fillStyle = '#fff'; X.fillText(tx, x, y + 90); }
 }
 function beetle(x, y, s, rot = 0) { // fusquinha preto (forma genérica)
   X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s);
@@ -214,8 +227,7 @@ function direct2(t) {
       poly([[380, 1350], [700, 1350], [700, 1100], [660, 1060], [420, 1060], [380, 1100]], '#3c096c', 8); // trono
       enal(540, 1350, t, { sit: 1, armL: [2.5 + Math.sin(t * 6) * .2, .1], armR: [2.5 - Math.sin(t * 6) * .2, .1], talk: 0 });
     });
-    glow(540, 640, 420, 'rgba(37,211,102,A)', .5);
-    zapIcon(540, 600, 170, pct);
+    zapFig(540, 880, .52, pct, t);
     return;
   }
 
@@ -322,7 +334,7 @@ function direct2(t) {
         const kd = clamp((t - td + .2) / .5);
         if (kd > 0) { for (let i = 0; i < 4; i++) { const k = ((t * 1.2 + i * .25) % 1); X.save(); X.globalAlpha = 1 - k; X.font = '50px serif'; X.fillText(items[i], lerp(-240, 120, k), lerp(-60 + i * 30, -20, k)); X.restore(); }
           X.save(); X.translate(160, 0); X.scale(spring(kd), spring(kd)); bigPot(0, 0, .8); X.restore(); }
-        const kz = clamp((t - tz + .2) / .4); if (kz > 0) { X.save(); X.translate(360, -200); X.scale(spring(kz), spring(kz)); zapIcon(0, 0, 70); X.restore(); }
+        const kz = clamp((t - tz + .2) / .4); if (kz > 0) { X.save(); X.translate(340, -120); X.scale(spring(kz), spring(kz)); zapFig(0, 0, .2, .67, t, 0); X.restore(); }
       });
     }
     if (n === 'edu' && t > tEdu) card(['GAMES EDU', 'REI DOS DANONES'], (t - tEdu) / .4, 330, { size: 80, bg: '#ffd60a', cols: [INK, '#d00059'] });
