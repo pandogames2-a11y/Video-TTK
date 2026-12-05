@@ -1,0 +1,134 @@
+[
+ {
+  "scene": "reveal",
+  "voice": "narr",
+  "text": "E então Paulo revela tudo ao Ciclope.",
+  "lead": 0.0,
+  "tail": 0.3
+ },
+ {
+  "scene": "king",
+  "voice": "narr",
+  "text": "O verdadeiro rei da cidade era, na verdade, o Enaldinho.",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "past",
+  "voice": "narr",
+  "text": "Ele tinha imposto a regra 67 anos atrás, de resenhar no clubex todo o Natal.",
+  "lead": 0.15,
+  "tail": 0.3,
+  "say": "Ele tinha imposto a regra sessenta e sete anos atrás, de resenhar no clubex todo o Natal."
+ },
+ {
+  "scene": "aura",
+  "voice": "narr",
+  "text": "O motivo era de que, quando todos iam resenhar no clubex, as pessoas exalavam aura,",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "zap",
+  "voice": "narr",
+  "text": "e assim o Enaldinho puxava a aura de todos para recriar o zap.",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "roof",
+  "voice": "narr",
+  "text": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com 8 gramas de proteína.",
+  "lead": 0.15,
+  "tail": 0.6,
+  "say": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com oito gramas de proteína."
+ },
+ {
+  "scene": "taken",
+  "voice": "narr",
+  "text": "Ciclope e o Paulo foram levados até a alta cúpula do mago Jones.",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "dome",
+  "voice": "narr",
+  "text": "Lá estava, além do mago Jones, o Enaldinho, em uma banheira de Nutella.",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "laugh",
+  "voice": "narr",
+  "text": "Ele começou a rir. Ninguém entendeu o porquê,",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "resenha",
+  "voice": "narr",
+  "text": "até que ele disse que tudo fazia parte da super resenha, e que a única coisa que faltava era o Ciclope,",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "danone",
+  "voice": "narr",
+  "text": "pois o Ciclope tinha dentro dele os ingredientes para ser feito o Danonão Grosso, que faria o Enaldinho ter o poder suficiente para recriar o zap.",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "shake",
+  "voice": "narr",
+  "text": "Na mesma hora que ele disse Danonão Grosso, a cúpula começou a tremer,",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "edu",
+  "voice": "narr",
+  "text": "e de uma luz incandescente surgiu o lendário Games Edu, protetor do caos e rei dos danones.",
+  "lead": 0.15,
+  "tail": 0.3,
+  "say": "e de uma luz incandescente surgiu o lendário Gueimes Edu, protetor do caos e rei dos danones."
+ },
+ {
+  "scene": "clash",
+  "voice": "narr",
+  "text": "Ele disparou uma rajada de fuscão preto no Enaldinho, que devolveu com um laser de 16 bilhões de potência.",
+  "lead": 0.15,
+  "tail": 0.8,
+  "say": "Ele disparou uma rajada de fuscão preto no Enaldinho, que devolveu com um laser de dezesseis bilhões de potência."
+ },
+ {
+  "scene": "rip",
+  "voice": "narr",
+  "text": "Com a colisão dessas duas auras avassaladoras, a matéria do espaço-tempo se desintegrou,",
+  "lead": 0.15,
+  "tail": 0.6
+ },
+ {
+  "scene": "doom",
+  "voice": "narr",
+  "text": "e o Doutor Destino teve que intervir, ajudando o Games Edu e derrotando o Enaldinho,",
+  "lead": 0.15,
+  "tail": 0.3,
+  "say": "e o Doutor Destino teve que intervir, ajudando o Gueimes Edu e derrotando o Enaldinho,"
+ },
+ {
+  "scene": "twist",
+  "voice": "narr",
+  "text": "ou era o que eles pensavam...",
+  "lead": 0.6,
+  "tail": 1.4
+ },
+ {
+  "scene": "part3",
+  "voice": "narr",
+  "text": "E aí? Quem deve aparecer na parte 3?",
+  "lead": 0.5,
+  "tail": 2.0,
+  "say": "E aí? Quem deve aparecer na parte três?"
+ }
+]

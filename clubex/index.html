@@ -9,6 +9,7 @@ const C = document.getElementById('c'), X = C.getContext('2d');
 const W = 1080, H = 1920, INK = '#17131f';
 let TL = null, WORDS = [];
 const SCENE = new URLSearchParams(location.search).get('scene') || '';
+const PART = new URLSearchParams(location.search).get('part') || '1', PSFX = PART === '1' ? '' : PART;
 window.FPS = 30;
 const rnd = s => { s = Math.sin(s * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
@@ -174,7 +175,7 @@ window.renderFrame = function (t) {
     const k = ease((t - .2) / 2.4), cam = { cx: lerp(712, 704, k), zoom: lerp(3.5, 4.1, k), ay: 1350, sy: lerp(1600, 1640, k) };
     rua2d(0, cam, () => boneco('davy', 700, 1350, { scale: CHAR_S * 1.25, outfit: 'mago', talk: tk, tt: t, face: 1, tilt: .03, armL: [.35, .3], armR: [2.2 + Math.sin(t * 3) * .15, .6] }));
     X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
-  if (SCENE === '') { direct(t); if (t < .5) cutIn(t / .5); caption(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
+  if (SCENE === '') { if (PART === '2') direct2(t); else direct(t); if (t < .5) cutIn(t / .5); caption(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
   if (SCENE === 'rua2d') { rua2d(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
   if (SCENE === 'rua') { CAM.z = .5 + ease(t / 2) * 1.2; CAM.yaw = ease((t - 1.3) / 2.2) * 1.0; CAM.hor = 1120; rua(t); X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1; return; }
   // câmera: segura o plano aberto, depois se aproxima da placa e mira um pouco nela
@@ -189,8 +190,8 @@ window.renderFrame = function (t) {
 const GRAIN = document.createElement('canvas'); GRAIN.width = W; GRAIN.height = H;
 (() => { const g = GRAIN.getContext('2d'), d = g.createImageData(W, H); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); })();
 (async () => {
-  TL = await (await fetch('timeline.json')).json(); WORDS = await (await fetch('audio/words.json')).json();
-  await loadCast();
+  TL = await (await fetch(`timeline${PSFX}.json`)).json(); WORDS = await (await fetch(`audio/words${PSFX}.json`)).json();
+  await loadCast(); if (PART === '2') await loadCast2();
   if (SCENE === 'mago') TL.total = 4;
   window.TOTAL = TL.total; renderFrame(0); window.READY = true;
 })();
@@ -198,4 +199,5 @@ const GRAIN = document.createElement('canvas'); GRAIN.width = W; GRAIN.height = 
 <script src="rua.js"></script>
 <script src="rua2d.js"></script>
 <script src="bonecos.js"></script>
-<script src="scenes.js"></script></body></html>
+<script src="scenes.js"></script>
+<script src="scenes2.js"></script></body></html>

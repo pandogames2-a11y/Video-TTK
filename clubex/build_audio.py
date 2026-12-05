@@ -2,7 +2,8 @@
 Gera audio/mix.wav, audio/words.json e timeline.json. Cache em audio/cache/."""
 import json, os, hashlib, base64, urllib.request, subprocess, wave, numpy as np
 SR = 44100
-S = json.load(open(os.environ.get('SCRIPT', 'script.json')))
+PART = os.environ.get('PART', '1'); SFX = '' if PART == '1' else PART  # parte 2 grava em timeline2.json, audio/mix2.wav, audio/words2.json
+S = json.load(open(os.environ.get('SCRIPT', f'script{SFX}.json')))
 VOICE = 'bIHbv24MWmeRgasZH58o'
 HOSTS = os.environ.get('ELEVEN_HOSTS', 'api.us.elevenlabs.io,api.elevenlabs.io').split(',')
 SPEED = float(os.environ.get('SPEED', '1.1'))
@@ -173,49 +174,52 @@ def party(t0, d, g=.1):
 def drone(t0, d, g=.06):
     t = T(d); x = (np.sin(2 * np.pi * 73.4 * t) + .6 * np.sin(2 * np.pi * 110 * t + np.sin(t))) * np.minimum(1, t / 1.5) * np.minimum(1, (d - t) / 1.5); add(x, t0, g)
 
-whoosh(0, .45, .35); thud(.05, .35)
-chime(wt('mago', 'rule') - .1); whoosh(SCN['rule']['t0'] + .2); thud(wt('punição', 'rule'), .6)
-whoosh(SCN['years']['t0'], 2.2, .15)
-for k in range(12): tick(SCN['years']['t0'] + k * .2)
-whoosh(SCN['ciclope']['t0'] + .1, .5); thud(wt('fim', 'ciclope'), .5)
-tb = wt('bateu', 'midnight'); te = wt('estavam', 'midnight'); tme = wt('menos', 'midnight')
-for k in range(int((tb - SCN['midnight']['t0']) / .5) + 1): tick(SCN['midnight']['t0'] + k * .5)
-bell(tb, .55); party(te, tme - te, .12); crickets(tme, SCN['midnight']['t1'] - tme)
-siren(SCN['sirens']['t0'] + .1, SCN['lake']['t0'] - SCN['sirens']['t0'] + 1.5, .1)
-drone(SCN['sirens']['t0'], SCN['car']['t0'] - SCN['sirens']['t0'] + 1, .05)
-crickets(SCN['lake']['t0'], SCN['inside']['t1'] - SCN['lake']['t0'], .035)
-tc = wt('homem', 'car'); engine(tc - .3, 2.2, 50, .1); screech(tc + 1.2, .5, .05)
-tin = SCN['inside']['t0']; thud(tin + 1.0, .35); engine(SCN['inside']['t1'] - 1.0, 1.2, 60, .1)
-engine(SCN['explain']['t0'], SCN['maneuver']['t1'] - SCN['explain']['t0'], 58, .07, .8)
-tdis = wt('disparar', 'chase')
-for seed in (0, .5):
-    k = 1
-    while True:
-        tt = tdis + (k - seed) / 2.2
-        if tt > wt('disparar', 'chase') + 1.0: break
-        shot(tt, .18); k += 1
-k = int((tdis + 1.0) * 2.5) + 1
-while k / 2.5 < SCN['chase']['t1']: shot(k / 2.5, .14); k += 1
-m0 = SCN['maneuver']['t0']; ta = wt('acionou', 'maneuver')
-screech(m0 + .5, 1.0, .09); thud(m0 + 1.5, .5); ring(ta)
-engine(ta + .4, 1.4, 40, .12)
-boom(ta + 2.26, .5); boom(ta + 2.46, .4)
-drone(wt('lugar', 'safe') - .2, SCN['part2']['t1'] - wt('lugar', 'safe') + .2, .07)
-p2 = SCN['part2']['t0']; whoosh(p2, .5); thud(p2 + .4, .6)
-# música de fundo (5ª música do áudio que o usuário pôs no Drive), bem baixinha; dentro do carro soa como rádio abafado
-import subprocess
-from scipy.signal import butter, sosfilt
-mus = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'musica/musica5.m4a', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
-xf = int(2 * SR); ramp = np.linspace(0, 1, xf, dtype=np.float32); bg = mus.copy()
-while len(bg) < len(mix):
-    bg = np.concatenate([bg[:-xf], bg[-xf:] * ramp[::-1] + mus[:xf] * ramp, mus[xf:]])
-bg = bg[:len(mix)]; bg /= np.sqrt((bg ** 2).mean()) + 1e-9
-radio = sosfilt(butter(3, [280, 2300], 'bandpass', fs=SR, output='sos'), bg).astype(np.float32); radio /= np.sqrt((radio ** 2).mean()) + 1e-9
-tt = np.arange(len(mix)) / SR; r0, r1 = SCN['inside']['t0'], SCN['safe']['t0']
-k = np.clip(np.minimum((tt - r0) / .8, (r1 - tt) / 1.0), 0, 1).astype(np.float32)
-end = SCN['part2']['t1']; fade = np.clip((end - tt) / 2.5, 0, 1).astype(np.float32)
-mix += radio * k * 1.3 * .022 * VP  # só dentro do carro, como rádio (pedido do usuário)
+if PART == '1':
+    whoosh(0, .45, .35); thud(.05, .35)
+    chime(wt('mago', 'rule') - .1); whoosh(SCN['rule']['t0'] + .2); thud(wt('punição', 'rule'), .6)
+    whoosh(SCN['years']['t0'], 2.2, .15)
+    for k in range(12): tick(SCN['years']['t0'] + k * .2)
+    whoosh(SCN['ciclope']['t0'] + .1, .5); thud(wt('fim', 'ciclope'), .5)
+    tb = wt('bateu', 'midnight'); te = wt('estavam', 'midnight'); tme = wt('menos', 'midnight')
+    for k in range(int((tb - SCN['midnight']['t0']) / .5) + 1): tick(SCN['midnight']['t0'] + k * .5)
+    bell(tb, .55); party(te, tme - te, .12); crickets(tme, SCN['midnight']['t1'] - tme)
+    siren(SCN['sirens']['t0'] + .1, SCN['lake']['t0'] - SCN['sirens']['t0'] + 1.5, .1)
+    drone(SCN['sirens']['t0'], SCN['car']['t0'] - SCN['sirens']['t0'] + 1, .05)
+    crickets(SCN['lake']['t0'], SCN['inside']['t1'] - SCN['lake']['t0'], .035)
+    tc = wt('homem', 'car'); engine(tc - .3, 2.2, 50, .1); screech(tc + 1.2, .5, .05)
+    tin = SCN['inside']['t0']; thud(tin + 1.0, .35); engine(SCN['inside']['t1'] - 1.0, 1.2, 60, .1)
+    engine(SCN['explain']['t0'], SCN['maneuver']['t1'] - SCN['explain']['t0'], 58, .07, .8)
+    tdis = wt('disparar', 'chase')
+    for seed in (0, .5):
+        k = 1
+        while True:
+            tt = tdis + (k - seed) / 2.2
+            if tt > wt('disparar', 'chase') + 1.0: break
+            shot(tt, .18); k += 1
+    k = int((tdis + 1.0) * 2.5) + 1
+    while k / 2.5 < SCN['chase']['t1']: shot(k / 2.5, .14); k += 1
+    m0 = SCN['maneuver']['t0']; ta = wt('acionou', 'maneuver')
+    screech(m0 + .5, 1.0, .09); thud(m0 + 1.5, .5); ring(ta)
+    engine(ta + .4, 1.4, 40, .12)
+    boom(ta + 2.26, .5); boom(ta + 2.46, .4)
+    drone(wt('lugar', 'safe') - .2, SCN['part2']['t1'] - wt('lugar', 'safe') + .2, .07)
+    p2 = SCN['part2']['t0']; whoosh(p2, .5); thud(p2 + .4, .6)
+    # música de fundo (5ª música do áudio que o usuário pôs no Drive), bem baixinha; dentro do carro soa como rádio abafado
+    import subprocess
+    from scipy.signal import butter, sosfilt
+    mus = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', 'musica/musica5.m4a', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
+    xf = int(2 * SR); ramp = np.linspace(0, 1, xf, dtype=np.float32); bg = mus.copy()
+    while len(bg) < len(mix):
+        bg = np.concatenate([bg[:-xf], bg[-xf:] * ramp[::-1] + mus[:xf] * ramp, mus[xf:]])
+    bg = bg[:len(mix)]; bg /= np.sqrt((bg ** 2).mean()) + 1e-9
+    radio = sosfilt(butter(3, [280, 2300], 'bandpass', fs=SR, output='sos'), bg).astype(np.float32); radio /= np.sqrt((radio ** 2).mean()) + 1e-9
+    tt = np.arange(len(mix)) / SR; r0, r1 = SCN['inside']['t0'], SCN['safe']['t0']
+    k = np.clip(np.minimum((tt - r0) / .8, (r1 - tt) / 1.0), 0, 1).astype(np.float32)
+    end = SCN['part2']['t1']; fade = np.clip((end - tt) / 2.5, 0, 1).astype(np.float32)
+    mix += radio * k * 1.3 * .022 * VP  # só dentro do carro, como rádio (pedido do usuário)
+else:
+    exec(open(f'sfx{PART}.py').read())
 mix = np.tanh(mix / VP * 0.85 * 1.2) / 1.2
-w = wave.open('audio/mix.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
-json.dump(W, open('audio/words.json', 'w'), ensure_ascii=False); json.dump(TL, open('timeline.json', 'w'))
+w = wave.open(f'audio/mix{SFX}.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
+json.dump(W, open(f'audio/words{SFX}.json', 'w'), ensure_ascii=False); json.dump(TL, open(f'timeline{SFX}.json', 'w'))
 print('total', round(t, 2), [x['w'] for x in W])
