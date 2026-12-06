@@ -57,7 +57,7 @@ function zapIcon(x, y, r, pct = null) { // balão verde de conversa (genérico, 
 function zapFig(x, g, sc, pct, t, bar = 1) {
   const top = g - 940 * sc, hgt = 960 * sc, fill = g - hgt * pct;
   glow(x, g - 470 * sc, 560 * sc, 'rgba(37,211,102,A)', .35 + .25 * Math.sin(t * 4));
-  const o = { scale: sc, outfit: { shirt: '#25d366', pants: '#128c4a' }, tt: t, face: 1, armL: [2.3 + Math.sin(t * 3) * .15, .2], armR: [2.3 - Math.sin(t * 3) * .15, .2], jump: Math.sin(t * 2.5) * 12 };
+  const o = { scale: sc, outfit: { shirt: '#1d1a26', pants: '#2b2d42' }, tt: t, face: 1, armL: [2.3 + Math.sin(t * 3) * .15, .2], armR: [2.3 - Math.sin(t * 3) * .15, .2], jump: Math.sin(t * 2.5) * 12 };
   X.save(); X.globalAlpha = .28; boneco('zap', x, g, o); X.restore();
   X.save(); X.beginPath(); X.rect(x - 800 * sc, fill, 1600 * sc, g - fill + 40); X.clip(); boneco('zap', x, g, o); X.restore();
   if (pct < 1) { X.save(); X.globalAlpha = .8; X.fillStyle = '#7bff6b'; X.fillRect(x - 420 * sc, fill - 4, 840 * sc, 8); X.restore(); }
@@ -128,22 +128,23 @@ function domeSet(t, cam, actors, o = {}) {
   const v = X.createRadialGradient(540, 900, 300, 540, 900, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); X.fillStyle = v; X.fillRect(0, 0, W, H);
 }
 // bonecos do salão
+const BIG = 1.2; // personagens principais da parte 2 um pouco maiores
 function enal(x, g, t, o = {}) {
-  const sc = o.scale || S, sit = o.sit ? 210 : 0;
+  const sc = o.scale || S * BIG, sit = o.sit ? 210 : 0;
   if (o.cape !== false) cape(x, g, sc, '#c1121f', t, sit);
   const h = boneco('enaldinho', x, g, Object.assign({ scale: sc, outfit: OUT2.enal, tt: t, face: o.face || 1, armL: [.3, .3], armR: [.3, .3] }, o, { sit: o.sit ? 'ground' : undefined }));
   const [cx, cy] = headTop(x, g, sc, sit); crown(cx, cy + 40 * sc, 230 * sc);
   return h;
 }
 function edu(x, g, t, o = {}) {
-  const sc = o.scale || S;
+  const sc = o.scale || S * BIG;
   cape(x, g, sc, '#ffd60a', t);
   const h = boneco('gamesedu', x, g, Object.assign({ scale: sc, outfit: OUT2.edu, tt: t, face: o.face || 1, armL: [.3, .3], armR: [.3, .3] }, o));
   const [cx, cy] = headTop(x, g, sc); for (let i = -2; i <= 2; i++) danonePot(cx + i * 50 * sc, cy + 10 * sc - (2 - Math.abs(i)) * 14 * sc, .5 * sc, i * .15);
   return h;
 }
 function destino(x, g, t, o = {}) {
-  const sc = o.scale || S;
+  const sc = o.scale || S * BIG;
   cape(x, g, sc, '#1b5e20', t); hood(x, g, sc, '#1b5e20');
   return boneco('destino', x, g, Object.assign({ scale: sc, outfit: OUT2.destino, tt: t, face: o.face || 1, armL: [.3, .3], armR: [.3, .3] }, o));
 }
@@ -154,6 +155,7 @@ function sepia(a) { X.save(); X.globalCompositeOperation = 'color'; X.globalAlph
   X.save(); X.globalCompositeOperation = 'multiply'; X.globalAlpha = a * .5; X.fillStyle = '#e8d3a8'; X.fillRect(0, 0, W, H); X.restore(); }
 
 // posições no salão
+const EDUX = 715; // o Games Edu pousa à esquerda do Mago, sem tapar ninguém
 const DM = { mago: 830, tub: 1000, paulo: 1210, cic: 1300, s1: 1140, s2: 1380 }, TS = .38, TG = 1350 - 230 * TS + 28;
 
 // ---------- direção ----------
@@ -227,7 +229,7 @@ function direct2(t) {
       poly([[380, 1350], [700, 1350], [700, 1100], [660, 1060], [420, 1060], [380, 1100]], '#3c096c', 8); // trono
       enal(540, 1350, t, { sit: 1, armL: [2.5 + Math.sin(t * 6) * .2, .1], armR: [2.5 - Math.sin(t * 6) * .2, .1], talk: 0 });
     });
-    zapFig(540, 880, .52, pct, t);
+    zapFig(540, 900, .6, pct, t);
     return;
   }
 
@@ -290,7 +292,7 @@ function direct2(t) {
     if (n === 'dome') cam = blendCam({ cx: 860, zoom: 3.0, ay: 1350, sy: 1400 }, { cx: 1100, zoom: 1.9, sy: 1320 }, ease((t - tEnal + .3) / .9));
     if (n === 'laugh') cam = { cx: 1000, zoom: lerp(3.4, 4.0, ease(u / 3)), ay: 1350, sy: 1500 };
     if (n === 'resenha') { const tf = wt('faltava', 'resenha'); cam = blendCam({ cx: 1100, zoom: 1.9, ay: 1350, sy: 1320 }, { cx: 1290, zoom: 3.4, sy: 1450 }, ease((t - tf + .2) / .6)); }
-    if (n === 'edu' || n === 'shake') cam = { cx: 1060, zoom: 1.7, ay: 1350, sy: 1320 };
+    if (n === 'edu' || n === 'shake') cam = { cx: 1000, zoom: 1.4, ay: 1350, sy: 1320 };
     if (n === 'twist') cam = { cx: 1000, zoom: lerp(3.0, 5.0, ease(u / 3.2)), ay: 1350, sy: lerp(1450, 1550, ease(u / 3.2)) };
     const shake = n === 'shake' ? clamp((t - wt('tremer', 'shake') + .8) / .8) : n === 'edu' ? clamp(1 - u / 1.2) : 0;
     const tL = n === 'edu' ? wt('luz', 'edu') : 1e9, tEdu = n === 'edu' ? wt('lendário', 'edu') : 1e9;
@@ -304,8 +306,8 @@ function direct2(t) {
       } else {
         tub(DM.tub, 1350, TS, t, false);
         // ...ou era o que eles pensavam: o rosto sobe devagar da Nutella, só os olhos aparecem
-        const k = ease((u - 1.2) / 1.4), hy = lerp(1350 - 230 * TS + .96 * 430 * S, 1350 - 230 * TS + .44 * 430 * S, k);
-        if (k > 0) { X.save(); X.beginPath(); X.rect(DM.tub - 200, 0, 400, 1350 - 230 * TS); X.clip(); head('enaldinho', DM.tub, hy, 430 * S, 0, 0); X.restore(); }
+        const k = ease((u - 1.2) / 1.4), hy = lerp(1350 - 230 * TS + .96 * 430 * S * BIG, 1350 - 230 * TS + .44 * 430 * S * BIG, k);
+        if (k > 0) { X.save(); X.beginPath(); X.rect(DM.tub - 200, 0, 400, 1350 - 230 * TS); X.clip(); head('enaldinho', DM.tub, hy, 430 * S * BIG, 0, 0); X.restore(); }
         tub(DM.tub, 1350, TS, t, true);
       }
       servo2(0, DM.s1, 1350, t, { face: 1, armR: [1.7, -.3] });
@@ -316,8 +318,8 @@ function direct2(t) {
       if (n === 'resenha' && t > wt('faltava', 'resenha')) { X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = 'rgba(255,240,180,.25)'; X.beginPath(); X.moveTo(DM.cic - 30, 300); X.lineTo(DM.cic - 140, 1360); X.lineTo(DM.cic + 140, 1360); X.lineTo(DM.cic + 30, 300); X.fill(); X.restore(); }
       if (n === 'edu' && t > tL - .2) { // feixe de luz e o Games Edu descendo
         const k = clamp((t - tL + .2) / .5), d = ease((t - tEdu + .3) / 1.2);
-        X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = `rgba(255,250,210,${.55 * k})`; X.beginPath(); X.moveTo(840, 0); X.lineTo(700, 1380); X.lineTo(980, 1380); X.lineTo(900, 0); X.fill(); X.restore();
-        if (d > 0) { const y = lerp(700, 1350, d); edu(840, y, t, { armL: [2.4, .3], armR: [2.4, .3], face: 1 }); sparkles(840, y - 120, 12, ((t - tEdu) % 1.2) / 1.2, 140); }
+        X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = `rgba(255,250,210,${.55 * k})`; X.beginPath(); X.moveTo(680, 0); X.lineTo(610, 1380); X.lineTo(820, 1380); X.lineTo(750, 0); X.fill(); X.restore();
+        if (d > 0) { const y = lerp(700, 1350, d); edu(EDUX, y, t, { armL: [2.4, .3], armR: [2.4, .3], face: 1 }); sparkles(EDUX, y - 100, 12, ((t - tEdu) % 1.2) / 1.2, 240); }
       }
     }, { shake, dust: shake, cracks: n === 'shake' ? shake : n === 'edu' ? 1 : 0 });
     if (n === 'dome' && t > tEnal - .2) { card(['A BANHEIRA DE NUTELLA'], (t - wt('banheira', 'dome')) / .4, 300, { size: 64 }); }
