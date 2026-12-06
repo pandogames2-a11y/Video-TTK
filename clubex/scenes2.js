@@ -66,6 +66,14 @@ function zapFig(x, g, sc, pct, t, bar = 1) {
     X.font = '900 40px Arial Black, Arial'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineWidth = 9; X.strokeStyle = INK;
     const tx = `RECRIANDO O ZAP… ${Math.round(pct * 100)}%`; X.strokeText(tx, x, y + 90); X.fillStyle = '#fff'; X.fillText(tx, x, y + 90); }
 }
+// torre de bolacha recheada (preta com recheio branco, sem logo), deitada como um aríete
+function oreoTower(x0, x1, y, h, t) {
+  const U = 44, n = Math.max(1, Math.floor((x0 - x1) / U));
+  const rr = (x, yy, w, hh, c) => { X.beginPath(); X.roundRect(x, yy, w, hh, w / 2); X.fillStyle = c; X.fill(); X.lineWidth = 4; X.strokeStyle = INK; X.stroke(); };
+  for (let i = n - 1; i >= 0; i--) { const x = x0 - i * U, wob = Math.sin(t * 9 + i * .5) * 6, yy = y - h / 2 + wob;
+    rr(x - 16, yy, 16, h, '#241a16'); rr(x - 28, yy + 10, 14, h - 20, '#fbf7ee'); rr(x - 44, yy, 16, h, '#241a16');
+    X.fillStyle = 'rgba(255,255,255,.18)'; X.fillRect(x - 11, yy + 14, 5, h - 28); X.fillRect(x - 39, yy + 14, 5, h - 28); }
+}
 function beetle(x, y, s, rot = 0) { // fusquinha preto (forma genérica)
   X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s);
   X.beginPath(); X.moveTo(-110, 0); X.bezierCurveTo(-110, -70, -60, -110, 0, -110); X.bezierCurveTo(70, -110, 110, -60, 115, 0); X.closePath();
@@ -346,7 +354,7 @@ function direct2(t) {
   }
 
   if (n === 'clash' || n === 'rip' || n === 'doom') {
-    const tR = wt('rajada', 'clash'), tLz = wt('laser', 'clash'), tc = SC('rip').t0;
+    const tR = wt('rajada', 'clash'), tLz = wt('torre', 'clash'), tc = SC('rip').t0;
     const tDest = n === 'doom' ? wt('destino', 'doom') : 1e9, tDer = n === 'doom' ? wt('derrotando', 'doom') : 1e9;
     const void_ = n === 'rip' ? ease((t - wt('matéria', 'rip')) / 1.2) : n === 'doom' ? 1 : 0;
     const shake = n === 'rip' ? clamp(1 - (t - tc) / 1.5) : 0;
@@ -380,16 +388,16 @@ function direct2(t) {
       });
     }
     if (n === 'clash') {
-      // rajada de fuscão preto (da esquerda) x laser (da direita), encontram no meio
+      // rajada de fuscão preto (da esquerda) x torre de bolacha (da direita), encontram no meio
       const mid = 540, yb = 1080;
       const kR = clamp((t - tR) / .8), kL = clamp((t - tLz) / .5);
       const front = t < tLz ? lerp(260, 1000, kR) : mid + Math.sin(t * 9) * 25;
       if (t > tR) for (let i = 0; i < 14; i++) { const x = 300 + ((t - tR) * 900 + i * 90) % Math.max(1, front - 300); if (x < front) beetle(x, yb + Math.sin(i * 2.3 + t * 8) * 70, .55 + rnd(i) * .3, Math.sin(t * 10 + i) * .3); }
-      if (kL > 0) { const xe = lerp(840, front, kL); X.save(); X.globalCompositeOperation = 'lighter'; X.lineCap = 'round';
-        for (const [lw, c] of [[70, 'rgba(255,40,60,.35)'], [36, 'rgba(255,80,90,.8)'], [12, 'rgba(255,255,255,.95)']]) { X.beginPath(); X.moveTo(840, yb - 10); X.lineTo(xe, yb); X.lineWidth = lw + Math.sin(t * 40) * 6; X.strokeStyle = c; X.stroke(); } X.restore(); }
+      if (kL > 0) oreoTower(880, lerp(880, front, kL), yb - 30, 190, t);
       if (t > tLz + .4) { glow(front, yb, 300, 'rgba(255,220,120,A)', .8); for (let i = 0; i < 10; i++) { const a = rnd(i + Math.floor(t * 15)) * 6.28, r = 60 + rnd(i) * 160; stroke([[front, yb], [front + Math.cos(a) * r, yb + Math.sin(a) * r]], 6, 'rgba(255,240,150,.9)'); } }
-      card(['RAJADA DE FUSCÃO PRETO'], (t - tR) / .4, 260, { size: 56 });
-      if (t > tLz) card(['LASER DE 16 BILHÕES'], (t - tLz) / .4, 400, { size: 64, bg: '#ff4d6d', rot: .03 });
+      if (t < tLz) card(['RAJADA DE FUSCÃO PRETO'], (t - tR) / .4, 260, { size: 56 });
+      if (t > tLz) card(['TORRE DE OREO', '100 CAMADAS'], (t - tLz) / .4, 280, { size: 64, bg: '#f5f1e6', rot: .03 });
+      if (t > wt('toneladas', 'clash') - .3) card(['16 TONELADAS!'], (t - wt('toneladas', 'clash') + .3) / .4, 500, { size: 76, bg: '#ff4d6d', rot: -.04 });
     }
     if (n === 'rip') { const tcol = SC('rip').say0, kf = (t - tcol) / .5;
       if (kf > 0 && kf < 1) { X.fillStyle = `rgba(255,255,255,${1 - kf})`; X.fillRect(0, 0, W, H); }
