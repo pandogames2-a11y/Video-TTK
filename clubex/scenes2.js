@@ -353,12 +353,6 @@ function direct2(t) {
         if (d > 0) { const y = lerp(700, 1350, d); edu(EDUX, y, t, { armL: [2.4, .3], armR: [2.4, .3], face: 1, talk: sayAmp('gamesedu') }); sparkles(EDUX, y - 100, 12, ((t - tEdu) % 1.2) / 1.2, 240); }
       }
     }, { shake, dust: shake, cracks: n === 'shake' ? shake : n === 'edu' ? 1 : 0 });
-    if (n === 'danone' || n === 'shake') { // voz do Games Edu (ainda fora de cena) num círculo
-      const k = closeOn('gamesedu');
-      if (k > .01) { X.save(); X.translate(190, 1250); X.scale(k, k);
-        X.beginPath(); X.arc(0, 0, 135, 0, 7); X.fillStyle = '#ffd60a'; X.fill(); X.lineWidth = 10; X.strokeStyle = INK; X.stroke();
-        X.save(); X.beginPath(); X.arc(0, 0, 128, 0, 7); X.clip(); head('gamesedu', 0, 45, 175, sayAmp('gamesedu'), 0); X.restore(); X.restore(); }
-    }
     if (n === 'dome' && t > tEnal - .2) { card(['A BANHEIRA DE NUTELLA'], (t - wt('banheira', 'dome')) / .4, 300, { size: 64 }); }
     if (n === 'resenha') { const ts = wt('super', 'resenha'); if (t < wt('faltava', 'resenha')) card(['SUPER RESENHA'], (t - ts) / .4, 320, { size: 96, bg: '#ff7ad9', rot: .03 });
       else card(['SÓ FALTAVA:', 'O CICLOPE'], (t - wt('faltava', 'resenha')) / .4, 330, { size: 80, cols: [INK, '#e85d3a'] }); }
