@@ -4,7 +4,7 @@ const OUT2 = {
   enal: { shirt: '#7b2cbf', pants: '#3c096c' }, edu: { shirt: '#ffd60a', pants: '#b5179e' }, destino: { shirt: '#3a4a3f', pants: '#2b2f2d' },
 };
 async function loadCast2() {
-  await loadFace('enaldinho', 'ENALDINHO'); await loadFace('gamesedu', 'GAMES EDU'); await loadFace('destino', 'DOUTOR|DESTINO'); await loadFace('zap', 'ZAP');
+  await loadFace('enaldinho', 'ENALDINHO'); await loadFace('gamesedu', 'GAMES EDU'); await loadFace('destino', 'DOUTOR|DESTINO'); await loadFace('zap', 'ZAP'); await loadFace('lucas', 'LUCAS|NETO');
 }
 const NUT = '#5a2d12', NUT2 = '#7a4220';
 // ponto da tela (no mundo) do alto da cabeça de um boneco em pé, escala sc
@@ -341,7 +341,7 @@ function direct2(t) {
         tub(TUBX, ALT.top, TS, t, false);
         // ...ou era o que eles pensavam: o rosto sobe devagar da Nutella, só os olhos aparecem
         const k = ease((u - 1.2) / 1.4), hy = lerp(ALT.top - 230 * TS + .96 * 430 * S * BIG, ALT.top - 230 * TS + .44 * 430 * S * BIG, k);
-        if (k > 0) { X.save(); X.beginPath(); X.rect(TUBX - 200, 0, 400, ALT.top - 230 * TS); X.clip(); head('enaldinho', TUBX, hy, 430 * S * BIG, 0, 0); X.restore(); }
+        if (k > 0) { X.save(); X.beginPath(); X.rect(TUBX - 200, 0, 400, ALT.top - 230 * TS); X.clip(); head('lucas', TUBX, hy, 430 * S * BIG, sayAmp('lucas'), 0); X.restore(); }
         tub(TUBX, ALT.top, TS, t, true);
       }
       floorGroup(t, n, shake);
