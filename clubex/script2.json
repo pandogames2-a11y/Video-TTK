@@ -324,9 +324,25 @@
  {
   "scene": "twist",
   "voice": "narr",
-  "text": "ou era o que eles pensavam...",
   "lead": 0.6,
-  "tail": 1.4
+  "tail": 1.4,
+  "parts": [
+   {
+    "text": "ou era o que eles pensavam..."
+   },
+   {
+    "clip": "rec1708",
+    "who": "lucas",
+    "cut": [
+     [
+      1.8,
+      7.0
+     ]
+    ],
+    "text": "\"Eu sou uma foca aqui, ó.\"",
+    "gap": 0.5
+   }
+  ]
  },
  {
   "scene": "part3",
