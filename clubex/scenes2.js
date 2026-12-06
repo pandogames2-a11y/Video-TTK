@@ -183,7 +183,7 @@ function altar() { // pedestal de pedra em degraus
 function floorGroup(t, n, shake, fl = 0) {
   servo2(0, DM.s1, 1350 + fl, t, { face: -1, armL: [1.7, -.3] });
   boneco('paulo', DM.paulo, 1350 - fl, { scale: S, outfit: OUT.paulo, tt: t, face: -1, armL: [.3, .2], armR: [.3, .2], jump: shake ? -Math.abs(Math.sin(t * 22)) * 20 * shake : 0 });
-  boneco('ciclope', DM.cic, 1350 + fl, { scale: S, outfit: OUT.ciclope, tt: t, face: -1, armL: n === 'danone' ? [2.2, .5] : [.3, .2], armR: [.3, .2], tilt: n === 'resenha' ? -.08 : 0, jump: shake ? -Math.abs(Math.sin(t * 21)) * 20 * shake : 0 });
+  boneco('ciclope', DM.cic, 1350 + fl, { scale: S, outfit: OUT.ciclope, tt: t, face: -1, talk: sayAmp('ciclope'), tilt: n === 'deny' && sayAmp('ciclope') > .05 ? Math.sin(t * 14) * .12 : n === 'resenha' ? -.08 : 0, armL: n === 'danone' ? [2.2, .5] : n === 'deny' && t > wt('provar', 'deny') - .2 ? [2.0, .4] : [.3, .2], armR: [.3, .2], jump: shake ? -Math.abs(Math.sin(t * 21)) * 20 * shake : 0 });
   servo2(1, DM.s2, 1350 - fl, t, { face: -1, armL: [1.7, -.3] });
 }
 
@@ -314,7 +314,7 @@ function direct2(t) {
   }
 
   // ---- salão da cúpula ----
-  if (['dome', 'laugh', 'resenha', 'danone', 'shake', 'edu', 'twist'].includes(n)) {
+  if (['dome', 'laugh', 'resenha', 'danone', 'deny', 'shake', 'edu', 'twist'].includes(n)) {
     const tEnal = n === 'dome' ? wt('enaldinho', 'dome') : -1;
     const laugh = n === 'laugh' ? 1 : 0;
     let cam = { ...DOMECAM };
@@ -322,6 +322,9 @@ function direct2(t) {
     if (n === 'laugh') { const z = lerp(3.0, 3.6, ease(u / 3)); cam = { cx: 990, zoom: z, ay: 1350, sy: 950 + 370 * z }; }
     if (n === 'resenha') { const tf = wt('faltava', 'resenha'); cam = blendCam(DOMECAM, { cx: 1390, zoom: 3.2, sy: 1450 }, ease((t - tf + .2) / .6)); }
     
+    if (n === 'deny') { // o Ciclope nega (close nele), depois a câmera sobe até o Enaldinho
+      const te = wt('enaldinho', 'deny'), ke = ease((t - te + .3) / .6), zl = 3.0;
+      cam = blendCam(blendCam(DOMECAM, { cx: DM.cic, zoom: 3.2, sy: 1450 }, ease(clamp((t - SC('deny').t0) / .5)) * (1 - ke)), { cx: 990, zoom: zl, sy: 950 + 370 * zl }, ke); }
     if (n === 'twist') { const z = lerp(2.6, 4.6, ease(u / 3.2)); cam = { cx: TUBX, zoom: z, ay: 1350, sy: 1050 + 300 * z }; }
     const shake = n === 'shake' ? clamp((t - wt('tremer', 'shake') + .8) / .8) : n === 'edu' ? clamp(1 - u / 1.2) : 0;
     const tL = n === 'edu' ? wt('luz', 'edu') : 1e9, tEdu = n === 'edu' ? wt('lendário', 'edu') : 1e9;
@@ -330,7 +333,7 @@ function direct2(t) {
       boneco('davy', MAGX, ALT.top, { scale: S * 1.25, outfit: 'mago', tt: t, face: 1, wand: 1, armL: [.3, .3], armR: [2.0 + Math.sin(t * 3) * .15, .5], jump: shake ? -Math.abs(Math.sin(t * 20)) * 20 * shake : 0 });
       if (n !== 'twist') {
         tub(TUBX, ALT.top, TS, t, false);
-        enal(TUBX, TGP, t, { sit: 1, cape: false, talk: laugh ? .5 + .5 * Math.abs(Math.sin(t * 16)) : n === 'resenha' || n === 'danone' ? talk(t) : 0,
+        enal(TUBX, TGP, t, { sit: 1, cape: false, talk: laugh ? .5 + .5 * Math.abs(Math.sin(t * 16)) : n === 'resenha' || n === 'danone' ? talk(t) : sayAmp('enaldinho'),
           tilt: laugh ? Math.sin(t * 16) * .12 - .1 : 0, armL: laugh ? [2.4, .6] : [1.3, .9], armR: n === 'resenha' && t > wt('ciclope', 'resenha') - .2 ? [1.75, -.1] : laugh ? [2.4, .6] : [1.3, .9] });
         tub(TUBX, ALT.top, TS, t, true);
       } else {

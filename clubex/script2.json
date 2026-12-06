@@ -79,6 +79,29 @@
   "tail": 0.3
  },
  {
+  "scene": "deny",
+  "voice": "narr",
+  "lead": 0.2,
+  "tail": 0.4,
+  "parts": [
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      32.1,
+      34.25
+     ]
+    ],
+    "text": "\"Hã-hã. Hã-hã.\""
+   },
+   {
+    "text": "O Ciclope negou. Disse que até poderia provar que não tem. Mas o Enaldinho disse:",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
   "scene": "shake",
   "voice": "narr",
   "text": "Na mesma hora que ele disse Danonão Grosso, a cúpula começou a tremer,",
