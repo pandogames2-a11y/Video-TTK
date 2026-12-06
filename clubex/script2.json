@@ -54,10 +54,6 @@
     "text": "e assim o Enaldinho puxava a aura de todos para recriar o zap."
    },
    {
-    "text": "Cuidado com o nome do monstro.",
-    "gap": 0.3
-   },
-   {
     "clip": "rec1429",
     "who": "enaldinho",
     "cut": [
@@ -67,7 +63,7 @@
      ]
     ],
     "text": "\"Dizem que ele chama Zap.\"",
-    "gap": 0.2
+    "gap": 0.3
    }
   ]
  },
