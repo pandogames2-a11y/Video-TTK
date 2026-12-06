@@ -377,12 +377,12 @@ function direct2(t) {
   }
 
   if (n === 'clash' || n === 'rip' || n === 'doom') {
-    const tR = wt('rajada', 'clash'), tLz = wt('torre', 'clash'), tc = SC('rip').t0;
+    const tR = wt('disparou', 'clash'), tLz = wt('torre', 'clash'), tc = SC('rip').t0;
     const tDest = n === 'doom' ? wt('destino', 'doom') : 1e9, tDer = n === 'doom' ? wt('derrotando', 'doom') : 1e9;
     const void_ = n === 'rip' ? ease((t - wt('matéria', 'rip')) / 1.2) : n === 'doom' ? 1 : 0;
     const shake = n === 'rip' ? clamp(1 - (t - tc) / 1.5) : 0;
     let cam = { ...DOMECAM, zoom: n === 'clash' ? lerp(1.25, 1.32, ease(u / 6)) : 1.25 };
-    if (n === 'clash') { cam = blendCam(cam, { cx: EDUX + 160, zoom: 2.0, sy: 1560 }, closeOn('gamesedu')); cam = blendCam(cam, { cx: TUBX, zoom: 2.6, sy: 900 + 370 * 2.6 }, closeOn('enaldinho')); }
+    if (n === 'clash') { cam = blendCam(cam, { cx: EDUX + 160, zoom: 2.0, sy: 1560 }, closeOn('gamesedu')); cam = blendCam(cam, { cx: TUBX, zoom: 2.6, sy: 900 + 370 * 2.6 }, closeOn('enaldinho')); cam = blendCam(cam, { cx: MAGX - 40, zoom: 2.8, sy: 900 + 370 * 2.8 }, closeOn('davy')); }
     const kR = clamp((t - tR) / .8), kL = clamp((t - tLz) / .5);
     // rajada de fuscão preto (do Games Edu, embaixo) x torre de bolacha (do Enaldinho, lá em cima no altar)
     const [ax, ay] = EDU_HAND, [bx, by] = ENAL_HAND, meet = .55 + Math.sin(t * 9) * .03;

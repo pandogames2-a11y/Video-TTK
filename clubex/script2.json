@@ -2,9 +2,42 @@
  {
   "scene": "reveal",
   "voice": "narr",
-  "text": "E então Paulo revela tudo ao Ciclope.",
   "lead": 0.0,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "E então",
+    "gap": 0
+   },
+   {
+    "clip": "aqui_e_o_paulo",
+    "who": "paulo",
+    "cut": [
+     [
+      2.3,
+      3.15
+     ]
+    ],
+    "text": "Paulo",
+    "gap": 0.06
+   },
+   {
+    "text": "revela tudo ao",
+    "gap": 0.06
+   },
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      21.65,
+      22.4
+     ]
+    ],
+    "text": "Ciclope",
+    "gap": 0.06
+   }
+  ]
  },
  {
   "scene": "king",
@@ -13,7 +46,20 @@
   "tail": 0.3,
   "parts": [
    {
-    "text": "O verdadeiro rei da cidade era, na verdade, o Enaldinho."
+    "text": "O verdadeiro rei da cidade era, na verdade, o",
+    "gap": 0
+   },
+   {
+    "clip": "rec1542",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.84,
+      3.4
+     ]
+    ],
+    "text": "Enaldinho",
+    "gap": 0.06
    },
    {
     "clip": "rec1542",
@@ -25,7 +71,7 @@
      ]
     ],
     "text": "\"Fala, galera! Beleza? Aqui é o Enaldinho.\"",
-    "gap": 0.25
+    "gap": 0.3
    }
   ]
  },
@@ -51,7 +97,24 @@
   "tail": 0.3,
   "parts": [
    {
-    "text": "e assim o Enaldinho puxava a aura de todos para recriar o"
+    "text": "e assim o",
+    "gap": 0
+   },
+   {
+    "clip": "rec1542",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.84,
+      3.4
+     ]
+    ],
+    "text": "Enaldinho",
+    "gap": 0.06
+   },
+   {
+    "text": "puxava a aura de todos para recriar o",
+    "gap": 0.06
    },
    {
     "clip": "rec1429",
@@ -62,8 +125,8 @@
       3.15
      ]
     ],
-    "text": "\"Zap.\"",
-    "gap": 0.05
+    "text": "Zap",
+    "gap": 0.06
    },
    {
     "clip": "rec1429",
@@ -86,36 +149,106 @@
   "tail": 0.6,
   "parts": [
    {
-    "text": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com 8 gramas de proteína.",
-    "say": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com oito gramas de proteína."
+    "text": "Assim que",
+    "gap": 0
+   },
+   {
+    "clip": "aqui_e_o_paulo",
+    "who": "paulo",
+    "cut": [
+     [
+      2.3,
+      3.15
+     ]
+    ],
+    "text": "Paulo",
+    "gap": 0.06
+   },
+   {
+    "text": "terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com",
+    "gap": 0.06
    },
    {
     "clip": "davy_jones",
     "who": "davy3",
     "cut": [
      [
-      18.85,
-      21.6
+      20.12,
+      21.5
      ]
     ],
-    "text": "\"Aí é interessante, ele tem oito gramas de proteína.\"",
-    "gap": 0.3
+    "text": "oito gramas de proteína",
+    "gap": 0.06
    }
   ]
  },
  {
   "scene": "taken",
   "voice": "narr",
-  "text": "Ciclope e o Paulo foram levados até a alta cúpula do mago Jones.",
   "lead": 0.15,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      21.65,
+      22.4
+     ]
+    ],
+    "text": "Ciclope",
+    "gap": 0
+   },
+   {
+    "text": "e o",
+    "gap": 0.06
+   },
+   {
+    "clip": "aqui_e_o_paulo",
+    "who": "paulo",
+    "cut": [
+     [
+      2.3,
+      3.15
+     ]
+    ],
+    "text": "Paulo",
+    "gap": 0.06
+   },
+   {
+    "text": "foram levados até a alta cúpula do mago Jones.",
+    "gap": 0.06
+   }
+  ]
  },
  {
   "scene": "dome",
   "voice": "narr",
-  "text": "Lá estava, além do mago Jones, o Enaldinho, em uma banheira de Nutella.",
   "lead": 0.15,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Lá estava, além do mago Jones, o",
+    "gap": 0
+   },
+   {
+    "clip": "rec1542",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.84,
+      3.4
+     ]
+    ],
+    "text": "Enaldinho",
+    "gap": 0.06
+   },
+   {
+    "text": "em uma banheira de Nutella.",
+    "gap": 0.06
+   }
+  ]
  },
  {
   "scene": "laugh",
@@ -127,9 +260,26 @@
  {
   "scene": "resenha",
   "voice": "narr",
-  "text": "até que ele disse que tudo fazia parte da super resenha, e que a única coisa que faltava era o Ciclope,",
   "lead": 0.15,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "até que ele disse que tudo fazia parte da super resenha, e que a única coisa que faltava era o",
+    "gap": 0
+   },
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      21.65,
+      22.4
+     ]
+    ],
+    "text": "Ciclope",
+    "gap": 0.06
+   }
+  ]
  },
  {
   "scene": "danone",
@@ -138,7 +288,24 @@
   "tail": 0.3,
   "parts": [
    {
-    "text": "pois o Ciclope tinha dentro dele os ingredientes para ser feito o"
+    "text": "pois o",
+    "gap": 0
+   },
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      21.65,
+      22.4
+     ]
+    ],
+    "text": "Ciclope",
+    "gap": 0.06
+   },
+   {
+    "text": "tinha dentro dele os ingredientes para ser feito o",
+    "gap": 0.06
    },
    {
     "clip": "games_edu",
@@ -149,12 +316,28 @@
       22.45
      ]
     ],
-    "text": "\"Danonão Grosso.\"",
-    "gap": 0.2
+    "text": "Danonão Grosso",
+    "gap": 0.06
    },
    {
-    "text": "que faria o Enaldinho ter o poder suficiente para recriar o",
-    "gap": 0.2
+    "text": "que faria o",
+    "gap": 0.06
+   },
+   {
+    "clip": "rec1542",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.84,
+      3.4
+     ]
+    ],
+    "text": "Enaldinho",
+    "gap": 0.06
+   },
+   {
+    "text": "ter o poder suficiente para recriar o",
+    "gap": 0.06
    },
    {
     "clip": "rec1429",
@@ -165,8 +348,8 @@
       3.15
      ]
     ],
-    "text": "\"Zap.\"",
-    "gap": 0.05
+    "text": "Zap",
+    "gap": 0.06
    }
   ]
  },
@@ -188,8 +371,40 @@
     "text": "\"Hã-hã. Hã-hã.\""
    },
    {
-    "text": "O Ciclope negou. Disse que até poderia provar que não tem. Mas o Enaldinho disse:",
+    "text": "O",
     "gap": 0.3
+   },
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      21.65,
+      22.4
+     ]
+    ],
+    "text": "Ciclope",
+    "gap": 0.06
+   },
+   {
+    "text": "negou. Disse que até poderia provar que não tem. Mas o",
+    "gap": 0.06
+   },
+   {
+    "clip": "rec1542",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.84,
+      3.4
+     ]
+    ],
+    "text": "Enaldinho",
+    "gap": 0.06
+   },
+   {
+    "text": "disse:",
+    "gap": 0.06
    },
    {
     "clip": "rec1433",
@@ -229,7 +444,7 @@
       22.45
      ]
     ],
-    "text": "\"Danonão Grosso.\"",
+    "text": "Danonão Grosso",
     "gap": 0.2
    },
    {
@@ -273,7 +488,9 @@
   "tail": 0.8,
   "parts": [
    {
-    "text": "Ele disparou uma rajada de fuscão preto no Enaldinho,"
+    "text": "Então o Games Edu disparou uma",
+    "gap": 0,
+    "say": "Então o Gueimes Edu disparou uma"
    },
    {
     "clip": "rec1422",
@@ -281,57 +498,66 @@
     "cut": [
      [
       1.0,
-      4.5
+      3.5
      ]
     ],
     "text": "\"Fuscão pretooo...\"",
-    "gap": 0.2
+    "gap": 0.06
    },
    {
-    "text": "que devolveu com uma torre de bolacha Oreo de 100 camadas,",
-    "say": "que devolveu com uma torre de bolacha Ório de cem camadas,",
-    "gap": 0.2
+    "text": "no",
+    "gap": 0.06
    },
    {
-    "clip": "rec1421",
+    "clip": "rec1542",
     "who": "enaldinho",
     "cut": [
      [
-      1.0,
-      3.3
+      2.84,
+      3.4
      ]
     ],
-    "beep": [
-     [
-      2.34,
-      3.1
-     ]
-    ],
-    "text": "\"Cem piii!\"",
-    "gap": 0.2
+    "text": "Enaldinho",
+    "gap": 0.06
+   },
+   {
+    "text": "que devolveu com uma torre de",
+    "gap": 0.15
    },
    {
     "clip": "rec1422b",
     "who": "enaldinho",
     "cut": [
      [
-      2.6,
-      5.0
+      2.2,
+      5.02
      ]
     ],
     "beep": [
      [
       4.3,
-      5.0
+      5.02
      ]
     ],
-    "text": "\"Biscoitos de Oreo, piii!\"",
-    "gap": 0.15
+    "text": "\"Cem biscoitos de Oreo, piii!\"",
+    "gap": 0.06
    },
    {
     "text": "com 16 toneladas de potência.",
-    "say": "com dezesseis toneladas de potência.",
-    "gap": 0.2
+    "gap": 0.2,
+    "say": "com dezesseis toneladas de potência."
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy",
+    "cut": [
+     [
+      18.85,
+      19.78
+     ]
+    ],
+    "text": "\"Aí é interessante...\"",
+    "gap": 0.3
    }
   ]
  },
@@ -345,10 +571,27 @@
  {
   "scene": "doom",
   "voice": "narr",
-  "text": "e o Doutor Destino teve que intervir, ajudando o Games Edu e derrotando o Enaldinho,",
   "lead": 0.15,
   "tail": 0.3,
-  "say": "e o Doutor Destino teve que intervir, ajudando o Gueimes Edu e derrotando o Enaldinho,"
+  "parts": [
+   {
+    "text": "e o Doutor Destino teve que intervir, ajudando o Games Edu e derrotando o",
+    "gap": 0,
+    "say": "e o Doutor Destino teve que intervir, ajudando o Gueimes Edu e derrotando o"
+   },
+   {
+    "clip": "rec1542",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.84,
+      3.4
+     ]
+    ],
+    "text": "Enaldinho",
+    "gap": 0.06
+   }
+  ]
  },
  {
   "scene": "twist",
