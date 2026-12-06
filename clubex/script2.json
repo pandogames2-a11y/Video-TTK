@@ -51,7 +51,19 @@
   "tail": 0.3,
   "parts": [
    {
-    "text": "e assim o Enaldinho puxava a aura de todos para recriar o zap."
+    "text": "e assim o Enaldinho puxava a aura de todos para recriar o"
+   },
+   {
+    "clip": "rec1429",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.68,
+      3.15
+     ]
+    ],
+    "text": "\"Zap.\"",
+    "gap": 0.05
    },
    {
     "clip": "rec1429",
@@ -141,8 +153,20 @@
     "gap": 0.2
    },
    {
-    "text": "que faria o Enaldinho ter o poder suficiente para recriar o zap.",
+    "text": "que faria o Enaldinho ter o poder suficiente para recriar o",
     "gap": 0.2
+   },
+   {
+    "clip": "rec1429",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.68,
+      3.15
+     ]
+    ],
+    "text": "\"Zap.\"",
+    "gap": 0.05
    }
   ]
  },
