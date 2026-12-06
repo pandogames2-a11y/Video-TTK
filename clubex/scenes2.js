@@ -377,7 +377,7 @@ function direct2(t) {
   }
 
   if (n === 'clash' || n === 'rip' || n === 'doom') {
-    const tR = wt('disparou', 'clash'), tLz = wt('torre', 'clash'), tc = SC('rip').t0;
+    const tR = wt('rajada', 'clash'), tLz = wt('torre', 'clash'), tc = SC('rip').t0;
     const tDest = n === 'doom' ? wt('destino', 'doom') : 1e9, tDer = n === 'doom' ? wt('derrotando', 'doom') : 1e9;
     const void_ = n === 'rip' ? ease((t - wt('matéria', 'rip')) / 1.2) : n === 'doom' ? 1 : 0;
     const shake = n === 'rip' ? clamp(1 - (t - tc) / 1.5) : 0;

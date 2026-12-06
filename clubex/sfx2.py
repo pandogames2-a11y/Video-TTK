@@ -15,7 +15,7 @@ chime(wt('danonão', 'danone'))
 s0 = wt('tremer', 'shake') - .6
 for k in range(10): boom(s0 + k * .22, .18)
 e0 = SCN['edu']['t0']; add(tone(880, 3.0, 1.0, ((1.5, .5), (2, .4))), e0 + .3, .08); bell(wt('lendário', 'edu'), .4)
-c0 = wt('disparou', 'clash')
+c0 = wt('rajada', 'clash')
 for k in range(9): engine(c0 + k * .18, .5, 70, .05, .1)
 lz = wt('torre', 'clash')  # torre de bolacha: pancadas pesadas + estalos crocantes
 for k in range(10): thud(lz + .1 + k * .13, .22); add(LP(noise(.12), .35) * np.exp(-T(.12) * 25), lz + .1 + k * .13, .12)
