@@ -380,7 +380,8 @@ function direct2(t) {
     const tDest = n === 'doom' ? wt('destino', 'doom') : 1e9, tDer = n === 'doom' ? wt('derrotando', 'doom') : 1e9;
     const void_ = n === 'rip' ? ease((t - wt('matéria', 'rip')) / 1.2) : n === 'doom' ? 1 : 0;
     const shake = n === 'rip' ? clamp(1 - (t - tc) / 1.5) : 0;
-    const cam = { ...DOMECAM, zoom: n === 'clash' ? lerp(1.25, 1.32, ease(u / 6)) : 1.25 };
+    let cam = { ...DOMECAM, zoom: n === 'clash' ? lerp(1.25, 1.32, ease(u / 6)) : 1.25 };
+    if (n === 'clash') { cam = blendCam(cam, { cx: EDUX + 160, zoom: 2.0, sy: 1560 }, closeOn('gamesedu')); cam = blendCam(cam, { cx: TUBX, zoom: 2.6, sy: 900 + 370 * 2.6 }, closeOn('enaldinho')); }
     const kR = clamp((t - tR) / .8), kL = clamp((t - tLz) / .5);
     // rajada de fuscão preto (do Games Edu, embaixo) x torre de bolacha (do Enaldinho, lá em cima no altar)
     const [ax, ay] = EDU_HAND, [bx, by] = ENAL_HAND, meet = .55 + Math.sin(t * 9) * .03;
@@ -392,13 +393,13 @@ function direct2(t) {
       if (t > tLz + .4) { const mx = lerp(ax, bx, meet), my = lerp(ay, by, meet); glow(mx, my, 130, 'rgba(255,220,120,A)', .8);
         for (let i = 0; i < 10; i++) { const a2 = rnd(i + Math.floor(t * 15)) * 6.28, r = 25 + rnd(i) * 70; stroke([[mx, my], [mx + Math.cos(a2) * r, my + Math.sin(a2) * r]], 3, 'rgba(255,240,150,.9)'); } }
     };
-    const enalArm = { face: -1, sit: 1, cape: false, armL: [1.25, -.5], armR: [1.3, .9], talk: n === 'clash' && t > tLz ? .8 : 0 };
+    const enalArm = { face: -1, sit: 1, cape: false, armL: [1.25, -.5], armR: [1.3, .9], talk: sayAmp('enaldinho') };
     if (void_ < 1) domeSet(t, cam, () => {
       altar();
       boneco('davy', MAGX, ALT.top, { scale: S * 1.25, outfit: 'mago', tt: t, face: -1, wand: 1, armL: [2.8, .3], armR: [2.8, .3] });
       tub(TUBX, ALT.top, TS, t, false); enal(TUBX, TGP, t, enalArm); tub(TUBX, ALT.top, TS, t, true);
       floorGroup(t, n, shake);
-      edu(EDUX, 1350, t, { face: 1, armR: [2.2, -.2], armL: [.5, .4] });
+      edu(EDUX, 1350, t, { face: 1, armR: [2.2, -.2], armL: [.5, .4], talk: sayAmp('gamesedu') });
       if (n === 'clash') blast();
     }, { shake, dust: shake });
     else { X.fillStyle = '#0a0418'; X.fillRect(0, 0, W, H); }

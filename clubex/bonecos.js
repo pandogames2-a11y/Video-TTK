@@ -29,8 +29,14 @@ function head(id, x, y, hh, open, tilt) {
   X.save(); X.translate(0, drop); X.beginPath(); X.rect(mx - jw, my, 2 * jw, m.h - my); X.clip(); X.drawImage(im, 0, 0); X.restore();
   X.strokeStyle = 'rgba(20,10,10,.55)'; X.lineWidth = 4;
   for (const sx of [-1, 1]) { X.beginPath(); X.moveTo(mx + sx * jw, my); X.lineTo(mx + sx * jw, my + (m.h - my) * .55 + drop); X.stroke(); }
+  if (censorOn(id)) { // borrão de censura (mosaico) na boca durante o "piii"
+    const bw = jw * 4.2, bh = m.h * .32, bx = mx - bw / 2, by = my - bh * .45;
+    const pc = censorOn.cv || (censorOn.cv = document.createElement('canvas')); pc.width = 5; pc.height = 4; const g = pc.getContext('2d');
+    g.clearRect(0, 0, 5, 4); g.drawImage(im, bx, by, bw, bh, 0, 0, 5, 4); X.save(); X.imageSmoothingEnabled = false; X.drawImage(pc, 0, 0, 5, 4, bx, by, bw, bh + drop); X.restore();
+  }
   X.restore();
 }
+function censorOn(id, t = NOW) { for (const c of (TL && TL.censor) || []) if (c.who === id && t > c.t0 - .06 && t < c.t1 + .12) return true; return false; }
 function inkLine(pts, w, col) {
   X.save(); X.lineCap = 'round'; X.lineJoin = 'round';
   for (const [lw, c] of [[w + 14, '#fff'], [w, col || INK]]) { path(pts); X.lineWidth = lw; X.strokeStyle = c; X.stroke(); }

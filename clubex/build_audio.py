@@ -42,20 +42,27 @@ def remap(text, words):
         out.append([w, words[j0][1], words[j1][2]])
     return out
 from scipy.io import wavfile
-MOUTH = []
+MOUTH = []; CENSOR = []
 def clip(p):
     # trecho do áudio real que o usuário mandou (falas/src → falas/wav), com os tempos das palavras do falas/stt
     sr, y = wavfile.read(f"falas/wav/{p['clip']}.wav"); y = y.astype(np.float32) / 32768
     if y.ndim > 1: y = y.mean(1)
     stt = [w for w in json.load(open(f"falas/stt/{p['clip']}.json"))['words'] if w['type'] == 'word']
-    segs = []; words = []; off = 0
+    segs = []; words = []; off = 0; cens = []
     for a, bb in p['cut']:
         seg = y[int(a * sr):int(bb * sr)]
         if segs: seg = np.concatenate([np.zeros(int(.12 * sr), np.float32), seg]); off += .12
         words += [[w['text'], w['start'] - a + off, w['end'] - a + off] for w in stt if a <= w['start'] < bb]
+        cens += [[bs - a + off, be - a + off] for bs, be in p.get('beep', []) if a <= bs < bb]
         segs.append(seg); off += bb - a
     x = np.concatenate(segs); f = np.minimum(1, np.arange(len(x)) / (.02 * sr)); x *= f * f[::-1]
     if sr != SR: x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x).astype(np.float32)
+    # palavrão: troca pelo "piii" (e o vídeo põe um borrão na boca de quem fala)
+    for bs, be in cens:
+        i0, i1 = int(bs * SR), min(len(x), int(be * SR)); rms = float(np.sqrt((x[i0:i1] ** 2).mean()) or .05)
+        tt = np.arange(i1 - i0) / SR; env = np.minimum(1, np.minimum(tt, tt[::-1]) / .008)
+        x[i0:i1] = (np.sin(2 * np.pi * 1000 * tt) * min(.5, rms * 1.6) * env).astype(np.float32)
+    p['_cens'] = cens
     if p.get('fx') == 'megafone':
         # alto-falante de poste: só os médios, saturado, com eco dos outros postes da cidade
         from scipy.signal import butter, sosfilt
@@ -83,6 +90,7 @@ for s in S:
         if 'clip' in p:
             x, words = clip(p); words = remap(p['text'], words); kind = 'clip'
             hop = SR // 30
+            if p.get('who'): CENSOR.extend({'who': p['who'], 't0': round(tc + a, 3), 't1': round(tc + bb, 3)} for a, bb in p['_cens'])
             if p.get('who'): MOUTH.append({'who': p['who'], 't0': tc, 'env': [float(np.sqrt((x[j:j + hop] ** 2).mean())) for j in range(0, len(x), hop)]})
         else:
             x, words = tts(p.get('say', p['text'])); kind = 'narr'
@@ -94,7 +102,7 @@ for s in S:
 # boca: normaliza o volume de cada personagem (0..1)
 for m in MOUTH:
     e = np.array(m['env']); p = np.percentile(e, 90) or 1; m['env'] = [round(float(v), 3) for v in np.clip((e / p - .12) / .88, 0, 1)]
-TL['mouth'] = MOUTH
+TL['mouth'] = MOUTH; TL['censor'] = CENSOR
 TL['total'] = t
 mix = np.zeros(int(t * SR) + SR, np.float32)
 nar = np.concatenate([x for x, _, k in parts if k == 'narr']); nrms = np.sqrt((nar[np.abs(nar) > .02] ** 2).mean())

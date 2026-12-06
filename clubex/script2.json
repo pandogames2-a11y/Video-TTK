@@ -82,7 +82,7 @@
   "scene": "deny",
   "voice": "narr",
   "lead": 0.2,
-  "tail": 0.4,
+  "tail": 0.6,
   "parts": [
    {
     "clip": "ciclope",
@@ -98,6 +98,24 @@
    {
     "text": "O Ciclope negou. Disse que até poderia provar que não tem. Mas o Enaldinho disse:",
     "gap": 0.3
+   },
+   {
+    "clip": "rec1433",
+    "who": "enaldinho",
+    "cut": [
+     [
+      6.1,
+      8.65
+     ]
+    ],
+    "text": "\"Pega essa prova e enfia no seu piii.\"",
+    "gap": 0.25,
+    "beep": [
+     [
+      8.2,
+      8.55
+     ]
+    ]
    }
   ]
  },
@@ -119,10 +137,53 @@
  {
   "scene": "clash",
   "voice": "narr",
-  "text": "Ele disparou uma rajada de fuscão preto no Enaldinho, que devolveu com uma torre de bolacha Oreo de 100 camadas, com 16 toneladas de potência.",
   "lead": 0.15,
   "tail": 0.8,
-  "say": "Ele disparou uma rajada de fuscão preto no Enaldinho, que devolveu com uma torre de bolacha Ório de cem camadas, com dezesseis toneladas de potência."
+  "parts": [
+   {
+    "text": "Ele disparou uma rajada de fuscão preto no Enaldinho,"
+   },
+   {
+    "clip": "rec1422",
+    "who": "gamesedu",
+    "cut": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "text": "\"Fuscão pretooo...\"",
+    "gap": 0.2
+   },
+   {
+    "text": "que devolveu com uma torre de bolacha Oreo de 100 camadas,",
+    "say": "que devolveu com uma torre de bolacha Ório de cem camadas,",
+    "gap": 0.2
+   },
+   {
+    "clip": "rec1421",
+    "who": "enaldinho",
+    "cut": [
+     [
+      1.0,
+      3.3
+     ]
+    ],
+    "beep": [
+     [
+      2.34,
+      3.1
+     ]
+    ],
+    "text": "\"Cem piii!\"",
+    "gap": 0.2
+   },
+   {
+    "text": "com 16 toneladas de potência.",
+    "say": "com dezesseis toneladas de potência.",
+    "gap": 0.2
+   }
+  ]
  },
  {
   "scene": "rip",
