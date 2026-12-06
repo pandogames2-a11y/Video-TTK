@@ -216,7 +216,7 @@ function direct2(t) {
     X.save(); X.translate(220 + shake, 80);
     poly([[-120, 0], [120, 0], [90, -60], [70, -280], [100, -360], [-100, -360], [-70, -280], [-90, -60]], '#1d1a26', 9);
     if (k <= 0) { poly([[-100, -360], [-100, -430], [-50, -395], [0, -455], [50, -395], [100, -430], [100, -360]], '#ffd60a', 8); X.font = '900 150px Arial Black, Arial'; X.textAlign = 'center'; X.fillStyle = '#ffd60a'; X.fillText('?', 0, -130); }
-    else { X.save(); X.scale(k, k); head('enaldinho', 0, -330, 330, talk(t, .4), Math.sin(t * 3) * .05); crown(0, -330 - 330 * .88, 190); X.restore(); }
+    else { X.save(); X.scale(k, k); head('enaldinho', 0, -330, 330, sayAmp('enaldinho'), Math.sin(t * 3) * .05); crown(0, -330 - 330 * .88, 190); X.restore(); }
     X.restore();
     X.restore();
     if (k > 0) { sparkles(760, 640, 16, (t - te) / .8, 330); glow(760, 850, 500, 'rgba(255,214,10,A)', .35 * clamp(k)); }
@@ -256,7 +256,7 @@ function direct2(t) {
     for (let i = 0; i < 6; i++) auraWisp(rnd(i) * W, 1950, 540, 640, t, i, 'rgba(190,120,255,A)', 30);
     withCam({ cx: 540, zoom: 2.4, ay: 1350, sy: 1520 }, () => {
       poly([[380, 1350], [700, 1350], [700, 1100], [660, 1060], [420, 1060], [380, 1100]], '#3c096c', 8); // trono
-      enal(540, 1350, t, { sit: 1, armL: [2.5 + Math.sin(t * 6) * .2, .1], armR: [2.5 - Math.sin(t * 6) * .2, .1], talk: 0 });
+      enal(540, 1350, t, { sit: 1, armL: [2.5 + Math.sin(t * 6) * .2, .1], armR: [2.5 - Math.sin(t * 6) * .2, .1], talk: sayAmp('enaldinho') });
     });
     zapFig(540, 900, .6, pct, t);
     return;
@@ -264,10 +264,11 @@ function direct2(t) {
 
   if (n === 'roof') {
     const tq = wt('quebraram', 'roof'), te = wt('energético', 'roof'), br = t - tq;
-    const cam = blendCam({ cx: 650, zoom: 2.4, ay: 1350, sy: 1330 }, { cx: 650, zoom: 1.35, sy: 1380 }, ease((t - tq + .6) / .6));
+    const cam = blendCam({ cx: 650, zoom: 2.4, ay: 1350, sy: 1330 }, { cx: 650, zoom: 1.35, sy: 1380 }, ease((t - tq + .6) / .6))
+    const kd = closeOn('davy3'), cam2 = blendCam(cam, { cx: 680, zoom: 3.2, sy: 1650 }, kd);
     if (br > 0 && br < .5) SHK = 1;
     X.save(); if (br > 0 && br < .6) X.translate((rnd(Math.floor(t * 30)) - .5) * 50, (rnd(Math.floor(t * 30) + 3) - .5) * 50);
-    garageSet(t, cam, () => {
+    garageSet(t, cam2, () => {
       // teto
       X.fillStyle = '#3a2a22'; if (br <= 0) X.fillRect(-900, 560, 2800, 90); else { X.fillRect(-900, 560, 1400, 90); X.fillRect(820, 560, 1100, 90); }
       for (let i = -8; i < 20; i++) stroke([[i * 120, 560], [i * 120, 650]], 4, 'rgba(0,0,0,.5)');
@@ -279,13 +280,13 @@ function direct2(t) {
         for (let i = 0; i < 10; i++) { const k = br * 1.3 - rnd(i) * .2; if (k > 0) { const y = Math.min(1350, 600 + k * k * 1600), x = 520 + rnd(i + 4) * 300 + (rnd(i) - .5) * k * 200;
           X.save(); X.translate(x, y - 20); X.rotate(k * 6 * (rnd(i) - .5)); poly([[-30, -20], [30, -14], [26, 18], [-24, 22]], '#4a362c', 5); X.restore(); } }
         for (let i = 0; i < 3; i++) { const k = clamp((br - .1 - i * .15) / .5), y = lerp(500, 1350, k * k), x = 560 + i * 120;
-          servo2(i, x, y, t, { face: i % 2 ? 1 : -1, armL: [2.9, .2], armR: [2.9, .2] });
+          servo2(i, x, y, t, { face: i % 2 ? 1 : -1, armL: [2.9, .2], armR: [2.9, .2], });
           if (k >= 1) { X.save(); X.globalCompositeOperation = 'lighter'; for (let j = 0; j < 3; j++) { const a = t * 20 + j * 2 + i; stroke([[x + Math.cos(a) * 60, 1250 + Math.sin(a) * 80], [x + Math.cos(a + .5) * 90, 1200 + Math.sin(a + 1) * 90]], 5, 'rgba(120,255,120,.8)'); } X.restore(); } }
         puff(650, 640, br / 1.4, 140);
       }
     });
     X.restore();
-    if (t > te - .2) { const k = (t - te + .2) / .4; bubble(540, 400, 720, 420, -100, 280, k, () => {
+    if (t > te - .2 && kd < .3) { const k = (t - te + .2) / .4; bubble(540, 400, 720, 420, -100, 280, k, () => {
       for (let i = 0; i < 3; i++) energyCan(-220 + i * 220, 20 + Math.sin(t * 8 + i) * 8, 1.5, Math.sin(t * 6 + i) * .2);
       X.font = '900 50px Arial Black, Arial'; X.textAlign = 'center'; X.fillStyle = INK; X.fillText('8g DE PROTEÍNA', 0, 180); }); }
     return;
@@ -349,9 +350,15 @@ function direct2(t) {
       if (n === 'edu' && t > tL - .2) { // feixe de luz e o Games Edu descendo
         const k = clamp((t - tL + .2) / .5), d = ease((t - tEdu + .3) / 1.2);
         X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = `rgba(255,250,210,${.55 * k})`; X.beginPath(); X.moveTo(680, 0); X.lineTo(615, 1380); X.lineTo(815, 1380); X.lineTo(750, 0); X.fill(); X.restore();
-        if (d > 0) { const y = lerp(700, 1350, d); edu(EDUX, y, t, { armL: [2.4, .3], armR: [2.4, .3], face: 1 }); sparkles(EDUX, y - 100, 12, ((t - tEdu) % 1.2) / 1.2, 240); }
+        if (d > 0) { const y = lerp(700, 1350, d); edu(EDUX, y, t, { armL: [2.4, .3], armR: [2.4, .3], face: 1, talk: sayAmp('gamesedu') }); sparkles(EDUX, y - 100, 12, ((t - tEdu) % 1.2) / 1.2, 240); }
       }
     }, { shake, dust: shake, cracks: n === 'shake' ? shake : n === 'edu' ? 1 : 0 });
+    if (n === 'danone' || n === 'shake') { // voz do Games Edu (ainda fora de cena) num círculo
+      const k = closeOn('gamesedu');
+      if (k > .01) { X.save(); X.translate(190, 1250); X.scale(k, k);
+        X.beginPath(); X.arc(0, 0, 135, 0, 7); X.fillStyle = '#ffd60a'; X.fill(); X.lineWidth = 10; X.strokeStyle = INK; X.stroke();
+        X.save(); X.beginPath(); X.arc(0, 0, 128, 0, 7); X.clip(); head('gamesedu', 0, 45, 175, sayAmp('gamesedu'), 0); X.restore(); X.restore(); }
+    }
     if (n === 'dome' && t > tEnal - .2) { card(['A BANHEIRA DE NUTELLA'], (t - wt('banheira', 'dome')) / .4, 300, { size: 64 }); }
     if (n === 'resenha') { const ts = wt('super', 'resenha'); if (t < wt('faltava', 'resenha')) card(['SUPER RESENHA'], (t - ts) / .4, 320, { size: 96, bg: '#ff7ad9', rot: .03 });
       else card(['SÓ FALTAVA:', 'O CICLOPE'], (t - wt('faltava', 'resenha')) / .4, 330, { size: 80, cols: [INK, '#e85d3a'] }); }

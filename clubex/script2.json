@@ -9,9 +9,25 @@
  {
   "scene": "king",
   "voice": "narr",
-  "text": "O verdadeiro rei da cidade era, na verdade, o Enaldinho.",
   "lead": 0.15,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "O verdadeiro rei da cidade era, na verdade, o Enaldinho."
+   },
+   {
+    "clip": "rec1542",
+    "who": "enaldinho",
+    "cut": [
+     [
+      1.42,
+      3.45
+     ]
+    ],
+    "text": "\"Fala, galera! Beleza? Aqui é o Enaldinho.\"",
+    "gap": 0.25
+   }
+  ]
  },
  {
   "scene": "past",
@@ -31,17 +47,53 @@
  {
   "scene": "zap",
   "voice": "narr",
-  "text": "e assim o Enaldinho puxava a aura de todos para recriar o zap.",
   "lead": 0.15,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "e assim o Enaldinho puxava a aura de todos para recriar o zap."
+   },
+   {
+    "text": "Cuidado com o nome do monstro.",
+    "gap": 0.3
+   },
+   {
+    "clip": "rec1429",
+    "who": "enaldinho",
+    "cut": [
+     [
+      1.78,
+      3.2
+     ]
+    ],
+    "text": "\"Dizem que ele chama Zap.\"",
+    "gap": 0.2
+   }
+  ]
  },
  {
   "scene": "roof",
   "voice": "narr",
-  "text": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com 8 gramas de proteína.",
   "lead": 0.15,
   "tail": 0.6,
-  "say": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com oito gramas de proteína."
+  "parts": [
+   {
+    "text": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com 8 gramas de proteína.",
+    "say": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com oito gramas de proteína."
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy3",
+    "cut": [
+     [
+      18.85,
+      21.6
+     ]
+    ],
+    "text": "\"Aí é interessante, ele tem oito gramas de proteína.\"",
+    "gap": 0.3
+   }
+  ]
  },
  {
   "scene": "taken",
@@ -74,9 +126,29 @@
  {
   "scene": "danone",
   "voice": "narr",
-  "text": "pois o Ciclope tinha dentro dele os ingredientes para ser feito o Danonão Grosso, que faria o Enaldinho ter o poder suficiente para recriar o zap.",
   "lead": 0.15,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "pois o Ciclope tinha dentro dele os ingredientes para ser feito o Danonão Grosso,"
+   },
+   {
+    "clip": "games_edu",
+    "who": "gamesedu",
+    "cut": [
+     [
+      21.25,
+      22.45
+     ]
+    ],
+    "text": "\"Danonão Grosso.\"",
+    "gap": 0.2
+   },
+   {
+    "text": "que faria o Enaldinho ter o poder suficiente para recriar o zap.",
+    "gap": 0.2
+   }
+  ]
  },
  {
   "scene": "deny",
@@ -122,17 +194,57 @@
  {
   "scene": "shake",
   "voice": "narr",
-  "text": "Na mesma hora que ele disse Danonão Grosso, a cúpula começou a tremer,",
   "lead": 0.15,
-  "tail": 0.3
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Na mesma hora que ele disse Danonão Grosso,"
+   },
+   {
+    "clip": "games_edu",
+    "who": "gamesedu",
+    "cut": [
+     [
+      21.25,
+      22.45
+     ]
+    ],
+    "text": "\"Danonão Grosso.\"",
+    "gap": 0.2
+   },
+   {
+    "text": "a cúpula começou a tremer,",
+    "gap": 0.2
+   }
+  ]
  },
  {
   "scene": "edu",
   "voice": "narr",
-  "text": "e de uma luz incandescente surgiu o lendário Games Edu, protetor do caos e rei dos danones.",
   "lead": 0.15,
   "tail": 0.3,
-  "say": "e de uma luz incandescente surgiu o lendário Gueimes Edu, protetor do caos e rei dos danones."
+  "parts": [
+   {
+    "text": "e de uma luz incandescente surgiu o lendário Games Edu, protetor do caos e rei dos danones.",
+    "say": "e de uma luz incandescente surgiu o lendário Gueimes Edu, protetor do caos e rei dos danones."
+   },
+   {
+    "clip": "games_edu",
+    "who": "gamesedu",
+    "cut": [
+     [
+      10.18,
+      10.85
+     ],
+     [
+      12.08,
+      12.7
+     ]
+    ],
+    "text": "\"Mojang, meu ovo.\"",
+    "gap": 0.3
+   }
+  ]
  },
  {
   "scene": "clash",
@@ -177,6 +289,24 @@
     ],
     "text": "\"Cem piii!\"",
     "gap": 0.2
+   },
+   {
+    "clip": "rec1422b",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.6,
+      5.0
+     ]
+    ],
+    "beep": [
+     [
+      4.3,
+      5.0
+     ]
+    ],
+    "text": "\"Biscoitos de Oreo, piii!\"",
+    "gap": 0.15
    },
    {
     "text": "com 16 toneladas de potência.",
