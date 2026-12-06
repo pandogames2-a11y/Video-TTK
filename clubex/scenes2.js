@@ -117,14 +117,19 @@ function domeSet(t, cam, actors, o = {}) {
   withCam(cam, () => {
     // paredes, colunas e cúpula
     X.fillStyle = '#2b1d55'; X.fillRect(-1000, 300, 4000, 1050);
-    for (let i = 0; i < 6; i++) { const x = -150 + i * 340; poly([[x, 1350], [x + 70, 1350], [x + 70, 560], [x, 560]], '#4a3a8c', 6); poly([[x - 20, 560], [x + 90, 560], [x + 90, 520], [x - 20, 520]], '#5d4aa8', 5); }
+    for (const x of [110, 470, 820, 1110, 1460, 1820]) { poly([[x, 1350], [x + 70, 1350], [x + 70, 560], [x, 560]], '#4a3a8c', 6); poly([[x - 20, 560], [x + 90, 560], [x + 90, 520], [x - 20, 520]], '#5d4aa8', 5); }
     X.beginPath(); X.ellipse(1000, 520, 1300, 520, 0, Math.PI, 2 * Math.PI); X.fillStyle = '#3a2a72'; X.fill(); X.lineWidth = 10; X.strokeStyle = INK; X.stroke();
     for (let i = 1; i < 8; i++) { X.beginPath(); X.ellipse(1000, 520, 1300 * i / 8, 520, 0, Math.PI, 2 * Math.PI); X.lineWidth = 5; X.strokeStyle = 'rgba(20,10,40,.6)'; X.stroke(); }
-    // janelão com a lua
-    X.beginPath(); X.moveTo(860, 1000); X.lineTo(860, 760); X.arc(1000, 760, 140, Math.PI, 0); X.lineTo(1140, 1000); X.closePath(); X.fillStyle = '#16245a'; X.fill(); X.lineWidth = 9; X.strokeStyle = INK; X.stroke();
-    X.fillStyle = '#fff6cf'; X.beginPath(); X.arc(1040, 780, 50, 0, 7); X.fill(); stroke([[1000, 620], [1000, 1000]], 6); stroke([[860, 820], [1140, 820]], 6);
-    // estandartes do Mago
-    for (const x of [430, 1570]) { poly([[x - 70, 640], [x + 70, 640], [x + 70, 940], [x, 900], [x - 70, 940]], '#2f5fd0', 7); starAt(x, 760, 40, '#ffd60a'); }
+    // duas janelas com a lua (uma de cada lado, entre as pilastras)
+    for (const [wx, mx] of [[680, 30], [1320, -30]]) {
+      X.beginPath(); X.moveTo(wx - 100, 1020); X.lineTo(wx - 100, 800); X.arc(wx, 800, 100, Math.PI, 0); X.lineTo(wx + 100, 1020); X.closePath(); X.fillStyle = '#16245a'; X.fill(); X.lineWidth = 9; X.strokeStyle = INK; X.stroke();
+      X.save(); X.clip(); X.fillStyle = '#fff6cf'; X.beginPath(); X.arc(wx + mx, 820, 38, 0, 7); X.fill(); X.restore();
+      stroke([[wx, 700], [wx, 1020]], 6); stroke([[wx - 100, 860], [wx + 100, 860]], 6);
+    }
+    // no meio: estandarte do rei atrás do altar
+    poly([[890, 560], [1110, 560], [1110, 960], [1000, 910], [890, 960]], '#7b2cbf', 8); crown(1000, 790, 150);
+    // estandartes do Mago nas pontas
+    for (const x of [315, 1640]) { poly([[x - 70, 640], [x + 70, 640], [x + 70, 940], [x, 900], [x - 70, 940]], '#2f5fd0', 7); starAt(x, 760, 40, '#ffd60a'); }
     // chão xadrez
     X.fillStyle = '#1d1638'; X.fillRect(-1000, 1350, 4000, 1200);
     for (let r = 0; r < 8; r++) for (let c = -10; c < 30; c++) if ((r + c) % 2) { X.fillStyle = '#2e2456'; X.fillRect(c * 120 - (r * 20), 1350 + r * 70, 120, 70); }
@@ -163,8 +168,24 @@ function sepia(a) { X.save(); X.globalCompositeOperation = 'color'; X.globalAlph
   X.save(); X.globalCompositeOperation = 'multiply'; X.globalAlpha = a * .5; X.fillStyle = '#e8d3a8'; X.fillRect(0, 0, W, H); X.restore(); }
 
 // posições no salão
-const EDUX = 715; // o Games Edu pousa à esquerda do Mago, sem tapar ninguém
-const DM = { mago: 830, tub: 1000, paulo: 1210, cic: 1300, s1: 1140, s2: 1380 }, TS = .38, TG = 1350 - 230 * TS + 28;
+// salão da cúpula: altar no meio (Enaldinho na banheira lá em cima, Mago do lado), Games Edu desce à esquerda no chão vazio
+const TS = .38, ALT = { x: 1000, top: 1090 }, TUBX = 965, MAGX = 1118, TGP = ALT.top - 230 * TS + 28;
+const DM = { s1: 1250, paulo: 1318, cic: 1386, s2: 1454, mago: MAGX, tub: TUBX };
+const EDUX = 715, DOMECAM = { cx: 1060, zoom: 1.25, ay: 1350, sy: 1330 };
+const EDU_HAND = [760, 1240], ENAL_HAND = [925, 1035];
+function altar() { // pedestal de pedra em degraus
+  poly([[790, 1350], [1210, 1350], [1210, 1300], [790, 1300]], '#5b4a9a', 7);
+  poly([[815, 1300], [1185, 1300], [1185, 1240], [815, 1240]], '#6a58ad', 7);
+  poly([[845, 1240], [1155, 1240], [1155, ALT.top + 22], [845, ALT.top + 22]], '#7a67bf', 8);
+  poly([[825, ALT.top + 22], [1175, ALT.top + 22], [1175, ALT.top], [825, ALT.top]], '#ffd60a', 7);
+  crown(1000, 1205, 80);
+}
+function floorGroup(t, n, shake, fl = 0) {
+  servo2(0, DM.s1, 1350 + fl, t, { face: -1, armL: [1.7, -.3] });
+  boneco('paulo', DM.paulo, 1350 - fl, { scale: S, outfit: OUT.paulo, tt: t, face: -1, armL: [.3, .2], armR: [.3, .2], jump: shake ? -Math.abs(Math.sin(t * 22)) * 20 * shake : 0 });
+  boneco('ciclope', DM.cic, 1350 + fl, { scale: S, outfit: OUT.ciclope, tt: t, face: -1, armL: n === 'danone' ? [2.2, .5] : [.3, .2], armR: [.3, .2], tilt: n === 'resenha' ? -.08 : 0, jump: shake ? -Math.abs(Math.sin(t * 21)) * 20 * shake : 0 });
+  servo2(1, DM.s2, 1350 - fl, t, { face: -1, armL: [1.7, -.3] });
+}
 
 // ---------- direção ----------
 function direct2(t) {
@@ -296,37 +317,35 @@ function direct2(t) {
   if (['dome', 'laugh', 'resenha', 'danone', 'shake', 'edu', 'twist'].includes(n)) {
     const tEnal = n === 'dome' ? wt('enaldinho', 'dome') : -1;
     const laugh = n === 'laugh' ? 1 : 0;
-    let cam = { cx: 1100, zoom: 1.9, ay: 1350, sy: 1320 };
-    if (n === 'dome') cam = blendCam({ cx: 860, zoom: 3.0, ay: 1350, sy: 1400 }, { cx: 1100, zoom: 1.9, sy: 1320 }, ease((t - tEnal + .3) / .9));
-    if (n === 'laugh') cam = { cx: 1000, zoom: lerp(3.4, 4.0, ease(u / 3)), ay: 1350, sy: 1500 };
-    if (n === 'resenha') { const tf = wt('faltava', 'resenha'); cam = blendCam({ cx: 1100, zoom: 1.9, ay: 1350, sy: 1320 }, { cx: 1290, zoom: 3.4, sy: 1450 }, ease((t - tf + .2) / .6)); }
-    if (n === 'edu' || n === 'shake') cam = { cx: 1000, zoom: 1.4, ay: 1350, sy: 1320 };
-    if (n === 'twist') cam = { cx: 1000, zoom: lerp(3.0, 5.0, ease(u / 3.2)), ay: 1350, sy: lerp(1450, 1550, ease(u / 3.2)) };
+    let cam = { ...DOMECAM };
+    if (n === 'dome') cam = blendCam({ cx: 1040, zoom: 2.6, ay: 1350, sy: 1250 + 260 * 2.6 }, DOMECAM, ease((t - tEnal + .3) / .9));
+    if (n === 'laugh') { const z = lerp(3.0, 3.6, ease(u / 3)); cam = { cx: 990, zoom: z, ay: 1350, sy: 950 + 370 * z }; }
+    if (n === 'resenha') { const tf = wt('faltava', 'resenha'); cam = blendCam(DOMECAM, { cx: 1390, zoom: 3.2, sy: 1450 }, ease((t - tf + .2) / .6)); }
+    
+    if (n === 'twist') { const z = lerp(2.6, 4.6, ease(u / 3.2)); cam = { cx: TUBX, zoom: z, ay: 1350, sy: 1050 + 300 * z }; }
     const shake = n === 'shake' ? clamp((t - wt('tremer', 'shake') + .8) / .8) : n === 'edu' ? clamp(1 - u / 1.2) : 0;
     const tL = n === 'edu' ? wt('luz', 'edu') : 1e9, tEdu = n === 'edu' ? wt('lendário', 'edu') : 1e9;
     domeSet(t, cam, () => {
-      boneco('davy', DM.mago, 1350, { scale: S * 1.25, outfit: 'mago', tt: t, face: 1, wand: 1, armL: [.3, .3], armR: [2.0 + Math.sin(t * 3) * .15, .5], jump: shake ? -Math.abs(Math.sin(t * 20)) * 20 * shake : 0 });
+      altar();
+      boneco('davy', MAGX, ALT.top, { scale: S * 1.25, outfit: 'mago', tt: t, face: 1, wand: 1, armL: [.3, .3], armR: [2.0 + Math.sin(t * 3) * .15, .5], jump: shake ? -Math.abs(Math.sin(t * 20)) * 20 * shake : 0 });
       if (n !== 'twist') {
-        tub(DM.tub, 1350, TS, t, false);
-        enal(DM.tub, TG, t, { sit: 1, cape: false, talk: laugh ? .5 + .5 * Math.abs(Math.sin(t * 16)) : n === 'resenha' || n === 'danone' ? talk(t) : 0,
+        tub(TUBX, ALT.top, TS, t, false);
+        enal(TUBX, TGP, t, { sit: 1, cape: false, talk: laugh ? .5 + .5 * Math.abs(Math.sin(t * 16)) : n === 'resenha' || n === 'danone' ? talk(t) : 0,
           tilt: laugh ? Math.sin(t * 16) * .12 - .1 : 0, armL: laugh ? [2.4, .6] : [1.3, .9], armR: n === 'resenha' && t > wt('ciclope', 'resenha') - .2 ? [1.75, -.1] : laugh ? [2.4, .6] : [1.3, .9] });
-        tub(DM.tub, 1350, TS, t, true);
+        tub(TUBX, ALT.top, TS, t, true);
       } else {
-        tub(DM.tub, 1350, TS, t, false);
+        tub(TUBX, ALT.top, TS, t, false);
         // ...ou era o que eles pensavam: o rosto sobe devagar da Nutella, só os olhos aparecem
-        const k = ease((u - 1.2) / 1.4), hy = lerp(1350 - 230 * TS + .96 * 430 * S * BIG, 1350 - 230 * TS + .44 * 430 * S * BIG, k);
-        if (k > 0) { X.save(); X.beginPath(); X.rect(DM.tub - 200, 0, 400, 1350 - 230 * TS); X.clip(); head('enaldinho', DM.tub, hy, 430 * S * BIG, 0, 0); X.restore(); }
-        tub(DM.tub, 1350, TS, t, true);
+        const k = ease((u - 1.2) / 1.4), hy = lerp(ALT.top - 230 * TS + .96 * 430 * S * BIG, ALT.top - 230 * TS + .44 * 430 * S * BIG, k);
+        if (k > 0) { X.save(); X.beginPath(); X.rect(TUBX - 200, 0, 400, ALT.top - 230 * TS); X.clip(); head('enaldinho', TUBX, hy, 430 * S * BIG, 0, 0); X.restore(); }
+        tub(TUBX, ALT.top, TS, t, true);
       }
-      servo2(0, DM.s1, 1350, t, { face: 1, armR: [1.7, -.3] });
-      boneco('paulo', DM.paulo, 1350, { scale: S, outfit: OUT.paulo, tt: t, face: -1, armL: [.3, .2], armR: [.3, .2], jump: shake ? -Math.abs(Math.sin(t * 22)) * 20 * shake : 0 });
-      boneco('ciclope', DM.cic, 1350, { scale: S, outfit: OUT.ciclope, tt: t, face: -1, armL: n === 'danone' ? [2.2, .5] : [.3, .2], armR: [.3, .2], tilt: n === 'resenha' ? -.08 : 0, jump: shake ? -Math.abs(Math.sin(t * 21)) * 20 * shake : 0 });
-      servo2(1, DM.s2, 1350, t, { face: -1, armL: [1.7, -.3] });
-      if (n === 'laugh') { qmarks(DM.mago, 1080, t, (u - .8) / .4); qmarks(DM.cic - 50, 1110, t, (u - 1.1) / .4); }
+      floorGroup(t, n, shake);
+      if (n === 'laugh') { qmarks(MAGX, ALT.top - 330, t, (u - .8) / .4); qmarks(DM.cic - 50, 1110, t, (u - 1.1) / .4); }
       if (n === 'resenha' && t > wt('faltava', 'resenha')) { X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = 'rgba(255,240,180,.25)'; X.beginPath(); X.moveTo(DM.cic - 30, 300); X.lineTo(DM.cic - 140, 1360); X.lineTo(DM.cic + 140, 1360); X.lineTo(DM.cic + 30, 300); X.fill(); X.restore(); }
       if (n === 'edu' && t > tL - .2) { // feixe de luz e o Games Edu descendo
         const k = clamp((t - tL + .2) / .5), d = ease((t - tEdu + .3) / 1.2);
-        X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = `rgba(255,250,210,${.55 * k})`; X.beginPath(); X.moveTo(680, 0); X.lineTo(610, 1380); X.lineTo(820, 1380); X.lineTo(750, 0); X.fill(); X.restore();
+        X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = `rgba(255,250,210,${.55 * k})`; X.beginPath(); X.moveTo(680, 0); X.lineTo(615, 1380); X.lineTo(815, 1380); X.lineTo(750, 0); X.fill(); X.restore();
         if (d > 0) { const y = lerp(700, 1350, d); edu(EDUX, y, t, { armL: [2.4, .3], armR: [2.4, .3], face: 1 }); sparkles(EDUX, y - 100, 12, ((t - tEdu) % 1.2) / 1.2, 240); }
       }
     }, { shake, dust: shake, cracks: n === 'shake' ? shake : n === 'edu' ? 1 : 0 });
@@ -358,12 +377,26 @@ function direct2(t) {
     const tDest = n === 'doom' ? wt('destino', 'doom') : 1e9, tDer = n === 'doom' ? wt('derrotando', 'doom') : 1e9;
     const void_ = n === 'rip' ? ease((t - wt('matéria', 'rip')) / 1.2) : n === 'doom' ? 1 : 0;
     const shake = n === 'rip' ? clamp(1 - (t - tc) / 1.5) : 0;
-    const cam = { cx: 1000, zoom: n === 'clash' ? lerp(1.6, 1.75, ease(u / 6)) : 1.6, ay: 1350, sy: 1330 };
+    const cam = { ...DOMECAM, zoom: n === 'clash' ? lerp(1.25, 1.32, ease(u / 6)) : 1.25 };
+    const kR = clamp((t - tR) / .8), kL = clamp((t - tLz) / .5);
+    // rajada de fuscão preto (do Games Edu, embaixo) x torre de bolacha (do Enaldinho, lá em cima no altar)
+    const [ax, ay] = EDU_HAND, [bx, by] = ENAL_HAND, meet = .55 + Math.sin(t * 9) * .03;
+    const front = t < tLz ? kR * .95 : lerp(.95, meet, kL);
+    const blast = () => {
+      if (t > tR) for (let i = 0; i < 12; i++) { const f = ((t - tR) * 1.6 + i / 12) % 1 * front; if (f < .04) continue;
+        beetle(lerp(ax, bx, f) + Math.sin(i * 2.3 + t * 8) * 18, lerp(ay, by, f) + Math.cos(i * 1.7 + t * 7) * 18, .26 + rnd(i) * .12, -.78 + Math.sin(t * 10 + i) * .2); }
+      if (kL > 0) { const len = Math.hypot(ax - bx, ay - by) * (1 - meet) * kL; X.save(); X.translate(bx, by); X.rotate(Math.atan2(-(ay - by), -(ax - bx))); X.scale(.5, .5); oreoTower(0, -len / .5, 0, 190, t); X.restore(); }
+      if (t > tLz + .4) { const mx = lerp(ax, bx, meet), my = lerp(ay, by, meet); glow(mx, my, 130, 'rgba(255,220,120,A)', .8);
+        for (let i = 0; i < 10; i++) { const a2 = rnd(i + Math.floor(t * 15)) * 6.28, r = 25 + rnd(i) * 70; stroke([[mx, my], [mx + Math.cos(a2) * r, my + Math.sin(a2) * r]], 3, 'rgba(255,240,150,.9)'); } }
+    };
+    const enalArm = { face: -1, sit: 1, cape: false, armL: [1.25, -.5], armR: [1.3, .9], talk: n === 'clash' && t > tLz ? .8 : 0 };
     if (void_ < 1) domeSet(t, cam, () => {
-      boneco('davy', 560, 1350, { scale: S * 1.25, outfit: 'mago', tt: t, face: 1, armL: [2.8, .3], armR: [2.8, .3] });
-      edu(760, 1350, t, { face: 1, armR: [1.6, -.2], armL: [.5, .4] });
-      tub(1300, 1350, TS, t, false); tub(1300, 1350, TS, t, true);
-      enal(1240, 1350, t, { face: -1, armL: [1.6, -.2], armR: [.5, .4], talk: n === 'clash' && t > tLz ? .8 : 0 });
+      altar();
+      boneco('davy', MAGX, ALT.top, { scale: S * 1.25, outfit: 'mago', tt: t, face: -1, wand: 1, armL: [2.8, .3], armR: [2.8, .3] });
+      tub(TUBX, ALT.top, TS, t, false); enal(TUBX, TGP, t, enalArm); tub(TUBX, ALT.top, TS, t, true);
+      floorGroup(t, n, shake);
+      edu(EDUX, 1350, t, { face: 1, armR: [2.2, -.2], armL: [.5, .4] });
+      if (n === 'clash') blast();
     }, { shake, dust: shake });
     else { X.fillStyle = '#0a0418'; X.fillRect(0, 0, W, H); }
     if (void_ > 0) { // espaço-tempo desintegrado: vazio roxo com estrelas girando e pedaços da cúpula flutuando
@@ -371,30 +404,26 @@ function direct2(t) {
       for (let i = 0; i < 70; i++) { const a = rnd(i) * 6.28 + t * (.2 + rnd(i + 1) * .3), r = 100 + rnd(i + 2) * 900; starAt(540 + Math.cos(a) * r, 860 + Math.sin(a) * r * .9, 4 + rnd(i + 3) * 8, i % 3 ? '#fff' : '#d0a8ff'); }
       for (let i = 0; i < 6; i++) { X.save(); X.translate(150 + i * 160, 300 + Math.sin(t + i) * 60 + (i % 2) * 900); X.rotate(t * .3 + i); poly([[-60, -30], [50, -40], [70, 30], [-40, 45]], '#3a2a72', 6); X.restore(); }
       X.restore();
-      withCam({ cx: 1000, zoom: 1.6, ay: 1350, sy: 1330 }, () => {
+      withCam(DOMECAM, () => {
         const fl = Math.sin(t * 2) * 20;
-        boneco('davy', 560, 1350 + fl, { scale: S * 1.25, outfit: 'mago', tt: t, face: 1, armL: [2.8, .3], armR: [2.8, .3], tilt: Math.sin(t) * .2 });
-        edu(760, 1350 - fl, t, { face: 1, armR: [1.6, -.2], armL: [.5, .4], tilt: -Math.sin(t) * .15 });
-        if (t < tDer + .2) enal(1240, 1350 + fl * .5, t, { face: -1, armL: [1.6, -.2], armR: [.5, .4], tilt: Math.sin(t * 1.3) * .2 });
-        else { const k = ease((t - tDer - .2) / .6); enal(lerp(1240, 1300, k), lerp(1350, 1290, k) - Math.sin(k * Math.PI) * 120, t, { face: -1, tilt: k * 1.4, armL: [2.8, .3], armR: [2.8, .3] }); }
-        tub(1300, 1350, TS, t, false); tub(1300, 1350, TS, t, true);
+        X.save(); X.translate(0, -fl * .6); X.rotate(Math.sin(t * .7) * .02); altar(); X.restore();
+        boneco('davy', MAGX, ALT.top - fl * .6, { scale: S * 1.25, outfit: 'mago', tt: t, face: -1, armL: [2.8, .3], armR: [2.8, .3], tilt: Math.sin(t) * .2 });
+        tub(TUBX, ALT.top - fl * .6, TS, t, false);
+        if (t < tDer + .2) enal(TUBX, TGP - fl * .6, t, { ...enalArm, tilt: Math.sin(t * 1.3) * .2 });
+        tub(TUBX, ALT.top - fl * .6, TS, t, true);
+        if (t >= tDer + .2) { const k = ease((t - tDer - .2) / .7); enal(lerp(TUBX, 1180, k), lerp(TGP, 900, k) - Math.sin(k * Math.PI) * 160, t, { face: -1, tilt: k * 2.4, armL: [2.8, .3], armR: [2.8, .3] }); }
+        floorGroup(t, n, 0, fl);
+        edu(EDUX, 1350 - fl, t, { face: 1, armR: [2.2, -.2], armL: [.5, .4], tilt: -Math.sin(t) * .15 });
         if (n === 'doom' && t > tDest - .4) {
-          const kp = ease((t - tDest + .4) / .6), px = 1000, py = 1120;
-          X.save(); X.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { X.beginPath(); X.ellipse(px, py, (200 - i * 30) * kp, (300 - i * 40) * kp, 0, 0, 7); X.lineWidth = 16; X.strokeStyle = `rgba(80,255,140,${.6 - i * .12})`; X.stroke(); } X.restore();
-          const ke = ease((t - tDest) / .8); if (ke > 0) destino(px, lerp(1250, 1350, ke), t, { face: 1, armR: t > tDer - .5 ? [1.6, -.2] : [.5, .4], armL: [.5, .4] });
-          if (t > tDer - .5) { const kb = clamp((t - tDer + .5) / .5); X.save(); X.globalCompositeOperation = 'lighter'; X.lineCap = 'round';
-            for (let i = 0; i < 3; i++) { X.beginPath(); X.moveTo(px + 60, 1210); for (let j = 1; j <= 8; j++) X.lineTo(lerp(px + 60, 1240, j / 8 * kb), 1210 + (rnd(j + i * 9 + Math.floor(t * 20)) - .5) * 60); X.lineWidth = 12 - i * 3; X.strokeStyle = 'rgba(120,255,160,.9)'; X.stroke(); } X.restore(); }
+          const kp = ease((t - tDest + .4) / .6), px = 745, py = 900;
+          X.save(); X.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { X.beginPath(); X.ellipse(px, py, (150 - i * 22) * kp, (230 - i * 30) * kp, 0, 0, 7); X.lineWidth = 12; X.strokeStyle = `rgba(80,255,140,${.6 - i * .12})`; X.stroke(); } X.restore();
+          const ke = ease((t - tDest) / .8); if (ke > 0) destino(px, lerp(1000, 1100, ke), t, { face: 1, armR: t > tDer - .5 ? [2.2, -.2] : [.5, .4], armL: [.5, .4] });
+          if (t > tDer - .5 && t < tDer + .6) { const kb = clamp((t - tDer + .5) / .5), sx = px + 45, sy2 = 995; X.save(); X.globalCompositeOperation = 'lighter'; X.lineCap = 'round';
+            for (let i = 0; i < 3; i++) { X.beginPath(); X.moveTo(sx, sy2); for (let j = 1; j <= 8; j++) X.lineTo(lerp(sx, ENAL_HAND[0] + 20, j / 8 * kb) + (rnd(j + i * 5 + Math.floor(t * 20)) - .5) * 30, lerp(sy2, ENAL_HAND[1] - 30, j / 8 * kb) + (rnd(j + i * 9 + Math.floor(t * 20)) - .5) * 30); X.lineWidth = 9 - i * 2; X.strokeStyle = 'rgba(120,255,160,.9)'; X.stroke(); } X.restore(); }
         }
       });
     }
     if (n === 'clash') {
-      // rajada de fuscão preto (da esquerda) x torre de bolacha (da direita), encontram no meio
-      const mid = 540, yb = 1080;
-      const kR = clamp((t - tR) / .8), kL = clamp((t - tLz) / .5);
-      const front = t < tLz ? lerp(260, 1000, kR) : mid + Math.sin(t * 9) * 25;
-      if (t > tR) for (let i = 0; i < 14; i++) { const x = 300 + ((t - tR) * 900 + i * 90) % Math.max(1, front - 300); if (x < front) beetle(x, yb + Math.sin(i * 2.3 + t * 8) * 70, .55 + rnd(i) * .3, Math.sin(t * 10 + i) * .3); }
-      if (kL > 0) oreoTower(880, lerp(880, front, kL), yb - 30, 190, t);
-      if (t > tLz + .4) { glow(front, yb, 300, 'rgba(255,220,120,A)', .8); for (let i = 0; i < 10; i++) { const a = rnd(i + Math.floor(t * 15)) * 6.28, r = 60 + rnd(i) * 160; stroke([[front, yb], [front + Math.cos(a) * r, yb + Math.sin(a) * r]], 6, 'rgba(255,240,150,.9)'); } }
       if (t < tLz) card(['RAJADA DE FUSCÃO PRETO'], (t - tR) / .4, 260, { size: 56 });
       if (t > tLz) card(['TORRE DE OREO', '100 CAMADAS'], (t - tLz) / .4, 280, { size: 64, bg: '#f5f1e6', rot: .03 });
       if (t > wt('toneladas', 'clash') - .3) card(['16 TONELADAS!'], (t - wt('toneladas', 'clash') + .3) / .4, 500, { size: 76, bg: '#ff4d6d', rot: -.04 });
