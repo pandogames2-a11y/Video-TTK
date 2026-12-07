@@ -153,7 +153,7 @@ Quadros: 1280×720, 30 fps. Use o scratchpad para quadros e arquivos temporário
 - Sem acesso ao HuggingFace; a voz Piper vem do GitHub (sherpa-onnx releases) via `setup.sh`.
 
 ## Arquivos do canal
-- **Foto do grupo de promos (WhatsApp/Telegram)** (07/12/2026): `canal/grupo_promos.html` (`node canal/grupo_promos_shots.js`) → `canal/foto_grupo_promos_a.png` (vermelho) e `_b.png` (azul), 1080×1080: **sem o Pedrinho** (pedido do usuário): sacola de compras com "%" como marca do grupo + raio, moedas e etiquetas, "PROMOS" + faixa "ACHADINHOS DO DIA", tudo dentro do recorte redondo.
+- **Foto do grupo de promos (WhatsApp/Telegram)** (07/12/2026): `canal/grupo_promos.html` (`node canal/grupo_promos_shots.js`) → `canal/foto_grupo_promos_a.png` (vermelho) e `_b.png` (azul), 1080×1080: **sem o Pedrinho** (pedido do usuário): sacola de compras com "%" como marca do grupo + raio, moedas e etiquetas, "PROMOTECA" (nome do grupo no Telegram escolhido pelo usuário) + faixa "ACHADINHOS DO DIA", tudo dentro do recorte redondo.
 - **Foto de perfil do Pedrinho 2D (humano)** (29/11/2026): `canal/perfil_2d.html` (`node canal/perfil_2d_shots.js`) → `canal/foto_perfil_pedrinho_2d_a.png` (noite azul + lua) e `_b.png` (verde-água), 1080×1080, acenando, com contorno claro.
 - **Fundo do Pedrinho 2D** (29/11/2026): `canal/fundo_pedrinho.html` (`node canal/fundo_shots.js`) → `canal/fundo_pedrinho_celular.png` (1080×1920, corpo inteiro, noite com lua e casinhas) e `canal/fundo_pedrinho_banner.png` (2560×1440, capa do canal com "PEDRINHO", tudo na faixa segura do YouTube).
 - `canal/foto_perfil_protagonista.png` (1024×1024) e `canal/banner_canal.png` (2560×1440). Gerados por `renderPortrait()` / `renderBanner()` em `tsunami/scene.js` (`index.html?portrait=1`).
