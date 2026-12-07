@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promoteca: montar post</title>
+<meta name="claude:search" content="Gerador de posts de ofertas para um canal de promoções no Telegram. A pessoa cola o link de afiliado, o nome, os preços e as informações do anúncio, e a página escreve com IA uma descrição com as qualidades e o preço, pronta para copiar. Mostra uma prévia no formato de mensagem do Telegram, em vermelho e amarelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: animado e direto, como cartaz de liquidação, mas arrumado
+   IDEA: a etiqueta de preço da Promoteca; o post sai como uma mensagem pronta do Telegram
+   PICTURE: a prévia do post num balão de chat, ao lado do formulário
+   COLOUR and TYPE: vermelho promo #d8201f dominante, amarelo #ffd23a, tinta #1a0f0a; Baloo 2 + Inter
+   LAYOUT: faixa vermelha com o título; formulário à esquerda, prévia à direita; empilha no celular */
+:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#1a0f0a);--card:light-dark(#fff,#2a1a14);--ink:light-dark(#1a0f0a,#fdf1e4);--mut:light-dark(#6b5a50,#c9b6a8);--line:light-dark(#ecd9c6,#4a352b);--red:#d8201f;--yel:#ffd23a;--chat:light-dark(#d9ecc6,#2b4a2a);--wall:light-dark(#b9d3a8,#16261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--red);color:#fff;padding:22px max(5vw,16px) 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{width:64px;height:64px;flex:none}
+h1{font:800 clamp(30px,5vw,46px)/1.05 "Baloo 2",sans-serif;margin:0;color:var(--yel);text-shadow:0 3px 0 #1a0f0a}
+.top p{margin:2px 0 0;max-width:60ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:28px max(5vw,16px) 48px;max-width:1240px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+h2{font:800 24px/1.1 "Baloo 2",sans-serif;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.hint{font-weight:400;color:var(--mut);font-size:13px}
+input,textarea,select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;margin-top:12px}.chk input{width:22px;min-height:22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:800 17px "Baloo 2",sans-serif;border:0;border-radius:12px;padding:10px 18px;min-height:46px;cursor:pointer;background:var(--yel);color:#1a0f0a;box-shadow:0 3px 0 #1a0f0a}
+button.ai{background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+button:disabled{opacity:.55;cursor:wait}
+.wall{background:var(--wall);border-radius:18px;padding:22px 16px;min-height:420px}
+.bubble{background:var(--chat);border-radius:16px 16px 16px 4px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:520px;box-shadow:0 2px 0 rgba(0,0,0,.15);font-size:15px}
+.bubble img{display:block;width:100%;border-radius:10px;margin-bottom:10px}
+.ch{font-weight:600;color:var(--red);margin-bottom:6px}
+.status{min-height:22px;color:var(--mut);font-size:14px;margin-top:10px}
+.status.err{color:var(--red)}
+.hist{margin-top:18px}.hist button{font:600 14px Inter;min-height:40px;padding:6px 12px;margin:4px 6px 0 0}
+.empty{color:var(--mut)}
+</style></head><body>
+<header class="top">
+<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 14c0-10 28-10 28 0" fill="none" stroke="#1a0f0a" stroke-width="7"/><path d="M18 14c0-10 28-10 28 0" fill="none" stroke="#ffd23a" stroke-width="4"/><path d="M10 20h44l4 40H6z" fill="#ffd23a" stroke="#1a0f0a" stroke-width="4" stroke-linejoin="round"/><text x="32" y="50" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="26" fill="#fff" stroke="#1a0f0a" stroke-width="2" paint-order="stroke">%</text></svg>
+<div><h1>Promoteca: montar post</h1><p>Cole o link e as informações do produto. A IA escreve a descrição com o preço e as qualidades, e você copia e cola no canal.</p></div>
+</header>
+<main class="wrap">
+<form class="card" id="f">
+<h2>Produto</h2>
+<label for="link">Seu link de afiliado</label><input id="link" placeholder="https://meli.la/... ou https://s.shopee.com.br/..." inputmode="url">
+<label for="nome">Nome do produto</label><input id="nome" placeholder="Ex.: Tênis Nike Revolution 8">
+<div class="row">
+<div><label for="de">Preço antigo</label><input id="de" placeholder="199,90" inputmode="decimal"></div>
+<div><label for="por">Preço agora</label><input id="por" placeholder="129,90" inputmode="decimal"></div>
+<div><label for="loja">Loja</label><select id="loja"><option>Mercado Livre</option><option>Shopee</option><option>Amazon</option><option>Magalu</option><option>AliExpress</option><option>Outra</option></select></div>
+</div>
+<div class="row">
+<div><label for="cupom">Cupom <span class="hint">(se tiver)</span></label><input id="cupom" placeholder="PROMO10"></div>
+<div><label for="parc">Parcelas <span class="hint">(opcional)</span></label><input id="parc" placeholder="10x sem juros"></div>
+<div><label class="chk"><input type="checkbox" id="frete"> Frete grátis</label></div>
+</div>
+<label for="info">Informações do anúncio <span class="hint">(cole a descrição da loja: a IA tira as qualidades daqui)</span></label>
+<textarea id="info" placeholder="Cole aqui o texto do anúncio: material, tamanho, bateria, o que vem na caixa..."></textarea>
+<label for="foto">Foto do produto <span class="hint">(opcional: aparece na prévia e ajuda a IA)</span></label><input type="file" id="foto" accept="image/*">
+<div class="btns"><button type="submit" class="ai" id="go">Escrever com IA</button><button type="button" id="simple">Montar sem IA</button></div>
+<div class="status" id="st"></div>
+</form>
+<section>
+<div class="card">
+<h2>Prévia no Telegram</h2>
+<div class="wall"><div class="bubble" id="out"><div class="ch">Promoteca</div><span class="empty">Preencha o produto e toque em "Escrever com IA". O post aparece aqui.</span></div></div>
+<div class="btns"><button type="button" id="copy">Copiar texto</button><button type="button" class="ghost" id="again">Escrever outra versão</button></div>
+<div class="status" id="cst"></div>
+<div class="hist" id="hist"></div>
+</div>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+let text='', img=null, imgUrl='', sample=null;
+const num=s=>{s=(s||'').replace(/[^\d,\.]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)};
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function data(){const de=num($('de').value),por=num($('por').value);
+  return {link:$('link').value.trim(),nome:$('nome').value.trim(),de,por,loja:$('loja').value,cupom:$('cupom').value.trim(),parc:$('parc').value.trim(),frete:$('frete').checked,info:$('info').value.trim(),
+  off:(de>0&&por>0&&de>por)?Math.round((1-por/de)*100):0}}
+function priceBlock(d){const L=[];
+  if(d.off)L.push(`❌ De: ${brl(d.de)}`);
+  if(d.por>0)L.push(`💰 Por: ${brl(d.por)}${d.off?` (${d.off}% OFF)`:''}`);
+  if(d.parc)L.push(`💳 ${d.parc}`);
+  if(d.cupom)L.push(`🎟️ Cupom: ${d.cupom}`);
+  if(d.frete)L.push('🚚 Frete grátis');
+  return L.join('\n')}
+function build(d,ai){const L=[];
+  L.push(`🔥 ${(ai.titulo||'ACHADINHO DO DIA').toUpperCase()}`,'');
+  L.push(`🛍️ ${d.nome||'Produto'}${d.loja!=='Outra'?` | ${d.loja}`:''}`);
+  if(ai.descricao)L.push('',ai.descricao);
+  if(ai.qualidades&&ai.qualidades.length)L.push('',...ai.qualidades.slice(0,5).map(q=>`✅ ${q}`));
+  const p=priceBlock(d);if(p)L.push('',p);
+  L.push('',`🛒 Compre aqui: ${d.link||'(cole seu link)'}`);
+  L.push('',`⚡ ${ai.chamada||'Corre que promoção boa acaba rápido!'}`);
+  return L.join('\n')}
+function show(t){text=t;const o=$('out');o.textContent='';
+  const ch=document.createElement('div');ch.className='ch';ch.textContent='Promoteca';o.append(ch);
+  if(imgUrl){const im=document.createElement('img');im.src=imgUrl;im.alt='';o.append(im)}
+  o.append(document.createTextNode(t))}
+function status(el,msg,err){$(el).textContent=msg;$(el).className='status'+(err?' err':'')}
+function save(t,d){try{const h=JSON.parse(localStorage.getItem('promoteca_hist')||'[]');h.unshift({t,n:d.nome||'Produto'});localStorage.setItem('promoteca_hist',JSON.stringify(h.slice(0,8)));hist()}catch(e){}}
+function hist(){let h=[];try{h=JSON.parse(localStorage.getItem('promoteca_hist')||'[]')}catch(e){}
+  const el=$('hist');el.textContent='';if(!h.length)return;
+  const s=document.createElement('div');s.className='hint';s.textContent='Últimos posts:';el.append(s);
+  h.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=x.n;b.onclick=()=>{imgUrl='';show(x.t)};el.append(b)})}
+async function writeAI(){const d=data();
+  if(!d.nome&&!d.info&&!img){status('st','Coloque pelo menos o nome do produto ou as informações do anúncio.',true);return}
+  if(!sample){status('st','A IA não está disponível aqui. Use "Montar sem IA".',true);return}
+  $('go').disabled=$('again').disabled=true;status('st','Escrevendo o post…');
+  const prompt=`Você escreve posts de ofertas para o canal "Promoteca" no Telegram, em português do Brasil, com tom animado, simples e confiável.
+Use SOMENTE as informações abaixo (e a foto, se houver). NUNCA invente medidas, materiais, garantias, avaliações ou números que não estejam aqui. Se faltar informação, fale de forma geral sobre o uso do produto, sem inventar especificações.
+Produto: ${d.nome||'(sem nome; use a foto/anúncio)'}
+Loja: ${d.loja}
+Preço antigo: ${d.de>0?brl(d.de):'não informado'} | Preço agora: ${d.por>0?brl(d.por):'não informado'}${d.off?` | ${d.off}% de desconto`:''}
+Cupom: ${d.cupom||'não'} | Frete grátis: ${d.frete?'sim':'não informado'} | Parcelas: ${d.parc||'não informado'}
+Texto do anúncio:
+"""${d.info.slice(0,6000)||'(não informado)'}"""
+Responda só com JSON: {"titulo": "chamada curta de até 5 palavras, sem emoji (ex.: Preço que nunca vi)", "descricao": "1 ou 2 frases curtas dizendo para quem é e por que vale a pena, sem repetir o preço", "qualidades": ["3 a 5 qualidades curtas tiradas do anúncio, até 8 palavras cada, sem emoji"], "chamada": "frase final curta de urgência, sem emoji"}`;
+  try{const opts={modelTier:'quick'};if(img){try{if((await sample.limits()).images)opts.images=[img]}catch(e){}}
+    const ai=await sample.json(prompt,opts);
+    const t=build(d,ai||{});show(t);save(t,d);status('st','Pronto! Confira o texto e toque em "Copiar texto".')}
+  catch(e){status('st',e&&e.code==='rate_limited'?'Muitos pedidos seguidos. Espere um pouco e tente de novo.':'Não deu para escrever com a IA agora. Use "Montar sem IA" ou tente de novo.',true)}
+  finally{$('go').disabled=$('again').disabled=false}}
+$('f').addEventListener('submit',e=>{e.preventDefault();writeAI()});
+$('again').onclick=writeAI;
+$('simple').onclick=()=>{const d=data();const t=build(d,{});show(t);save(t,d);status('st','Post montado sem IA. Você pode editar depois de colar.')};
+$('foto').onchange=e=>{const f=e.target.files[0];if(imgUrl)URL.revokeObjectURL(imgUrl);img=f||null;imgUrl=f?URL.createObjectURL(f):'';if(text)show(text)};
+$('copy').onclick=async()=>{if(!text){status('cst','Ainda não tem post para copiar.',true);return}
+  try{await navigator.clipboard.writeText(text);status('cst','Copiado! Agora é só colar no canal (e anexar a foto, se quiser).')}
+  catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);status('cst','Selecionei o texto: use "Copiar" do seu celular ou Ctrl+C.')}};
+hist();
+(window.claude?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s;if(!s){$('go').disabled=true;$('again').disabled=true;status('st','A IA não está disponível nesta tela. O botão "Montar sem IA" funciona normalmente.')}}).catch(()=>{});
+}
+</script>
+</body></html>

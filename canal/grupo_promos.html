@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script src="../poco/art.js"></script>
+<script src="../poco/human.js"></script>
+<script>
+// Group photo for the promo group (WhatsApp/Telegram): shopping-bag mark + "PROMOS / ACHADINHOS" (no character), all inside the round crop.
+// ?v=a yellow/red (promo look) | ?v=b night blue (channel look)
+const S = 1080, V = new URLSearchParams(location.search).get('v') || 'a';
+const M = main; const lay = () => { const c = document.createElement('canvas'); c.width = S; c.height = S; return c; };
+const bg = M.createRadialGradient(540, 520, 60, 540, 540, 780);
+if (V === 'a') { bg.addColorStop(0, '#ff5a3c'); bg.addColorStop(0.55, '#d8201f'); bg.addColorStop(1, '#7a0a14'); }
+else { bg.addColorStop(0, '#3d6fd6'); bg.addColorStop(0.5, '#1d3a86'); bg.addColorStop(1, '#0a1436'); }
+M.fillStyle = bg; M.fillRect(0, 0, S, S);
+M.save(); M.translate(540, 560); M.globalAlpha = 0.12; M.fillStyle = '#fff';
+for (let i = 0; i < 18; i++) { M.rotate(Math.PI * 2 / 18); M.beginPath(); M.moveTo(0, 0); M.lineTo(-70, -900); M.lineTo(70, -900); M.fill(); }
+M.restore();
+function spark(x, y, s, a) { M.save(); M.fillStyle = `rgba(255,255,255,${a})`; M.beginPath(); M.moveTo(x, y - s); M.quadraticCurveTo(x, y, x + s, y); M.quadraticCurveTo(x, y, x, y + s); M.quadraticCurveTo(x, y, x - s, y); M.quadraticCurveTo(x, y, x, y - s); M.fill(); M.restore(); }
+// price tag with "%"
+function tag(x, y, s, rot, col, txt) {
+  M.save(); M.translate(x, y); M.rotate(rot); M.scale(s, s);
+  M.lineJoin = 'round'; M.lineWidth = 12; M.strokeStyle = '#1a0f0a';
+  M.beginPath(); M.moveTo(-70, -60); M.lineTo(60, -60); M.lineTo(110, 0); M.lineTo(60, 60); M.lineTo(-70, 60); M.closePath();
+  M.fillStyle = col; M.fill(); M.stroke();
+  M.beginPath(); M.arc(62, 0, 13, 0, 7); M.fillStyle = '#fff'; M.fill(); M.lineWidth = 7; M.stroke();
+  M.font = '900 84px "Arial Black", Arial, sans-serif'; M.textAlign = 'center'; M.textBaseline = 'middle';
+  M.lineWidth = 10; M.strokeStyle = '#1a0f0a'; M.strokeText(txt, -12, 4); M.fillStyle = '#fff'; M.fillText(txt, -12, 4);
+  M.restore();
+}
+// Brand mark (no character): a big shopping bag with a "%" + a lightning bolt, coins and tags around it
+function bag(x, y) {
+  M.save(); M.translate(x, y); M.scale(0.84, 0.84); M.lineJoin = 'round'; M.lineCap = 'round';
+  M.save(); M.shadowColor = 'rgba(0,0,0,0.45)'; M.shadowBlur = 50; M.shadowOffsetY = 20;
+  M.beginPath(); M.moveTo(-230, -170); M.lineTo(230, -170); M.lineTo(265, 300); M.lineTo(-265, 300); M.closePath(); M.fillStyle = '#fff'; M.fill(); M.restore();
+  // handles
+  for (const sx of [-1, 1]) { M.beginPath(); M.moveTo(sx * 70 - 80, -165); M.bezierCurveTo(sx * 70 - 80, -330, sx * 70 + 80, -330, sx * 70 + 80, -165);
+    M.lineWidth = 38; M.strokeStyle = '#1a0f0a'; M.stroke(); M.lineWidth = 24; M.strokeStyle = V === 'a' ? '#ffd23a' : '#ff3b4f'; M.stroke(); }
+  // body with white rim
+  M.beginPath(); M.moveTo(-230, -170); M.lineTo(230, -170); M.lineTo(265, 300); M.lineTo(-265, 300); M.closePath();
+  M.lineWidth = 34; M.strokeStyle = '#fff'; M.stroke();
+  const bgr = M.createLinearGradient(0, -170, 0, 300); bgr.addColorStop(0, V === 'a' ? '#ffd23a' : '#ff5a6a'); bgr.addColorStop(1, V === 'a' ? '#f0a400' : '#d61f3a');
+  M.fillStyle = bgr; M.fill(); M.lineWidth = 12; M.strokeStyle = '#1a0f0a'; M.stroke();
+  M.save(); M.clip(); M.fillStyle = 'rgba(0,0,0,0.16)'; M.fillRect(120, -200, 200, 520); M.fillStyle = 'rgba(0,0,0,0.12)'; M.fillRect(-300, -170, 600, 40); M.restore();
+  // fold line at the top
+  M.beginPath(); M.moveTo(-226, -130); M.lineTo(226, -130); M.lineWidth = 6; M.strokeStyle = 'rgba(26,15,10,0.6)'; M.stroke();
+  // big %
+  M.font = '900 300px "Arial Black", Arial, sans-serif'; M.textAlign = 'center'; M.textBaseline = 'middle';
+  M.lineWidth = 40; M.strokeStyle = '#1a0f0a'; M.strokeText('%', 0, 90);
+  M.fillStyle = '#fff'; M.fillText('%', 0, 80);
+  M.restore();
+}
+function bolt(x, y, s, rot) {
+  M.save(); M.translate(x, y); M.rotate(rot); M.scale(s, s); M.lineJoin = 'round';
+  M.beginPath(); M.moveTo(20, -120); M.lineTo(-60, 15); M.lineTo(-5, 15); M.lineTo(-30, 120); M.lineTo(60, -20); M.lineTo(5, -20); M.closePath();
+  M.lineWidth = 26; M.strokeStyle = '#fff'; M.stroke(); M.fillStyle = '#ffe14a'; M.fill(); M.lineWidth = 10; M.strokeStyle = '#1a0f0a'; M.stroke(); M.restore();
+}
+function coin(x, y, r) {
+  M.save(); M.translate(x, y); M.beginPath(); M.arc(0, 0, r, 0, 7); M.lineWidth = 18; M.strokeStyle = '#fff'; M.stroke();
+  M.fillStyle = '#ffc21a'; M.fill(); M.lineWidth = 8; M.strokeStyle = '#1a0f0a'; M.stroke();
+  M.beginPath(); M.arc(0, 0, r * 0.72, 0, 7); M.lineWidth = 5; M.strokeStyle = '#d88a00'; M.stroke();
+  M.font = `900 ${r * 1.1}px "Arial Black", Arial, sans-serif`; M.textAlign = 'center'; M.textBaseline = 'middle'; M.fillStyle = '#a85e00'; M.fillText('$', 0, 4); M.restore();
+}
+bag(540, 690);
+bolt(270, 650, 0.95, -0.25);
+coin(810, 610, 58); coin(850, 760, 42);
+tag(285, 860, 0.75, -0.35, V === 'a' ? '#2fd36b' : '#ffcf1f', '$');
+tag(800, 900, 0.66, 0.35, V === 'a' ? '#ff3b4f' : '#2fd36b', '%');
+for (const [x, y, s] of [[200, 560, 22], [880, 560, 26], [140, 760, 14], [940, 740, 16], [330, 470, 12], [760, 470, 12]]) spark(x, y, s, 0.9);
+// title
+function big(txt, x, y, size, fill, rot) {
+  M.save(); M.translate(x, y); M.rotate(rot || 0);
+  M.font = `900 ${size}px "Arial Black", Arial, sans-serif`; M.textAlign = 'center'; M.textBaseline = 'middle'; M.lineJoin = 'round';
+  M.lineWidth = size * 0.26; M.strokeStyle = '#1a0f0a'; M.strokeText(txt, 0, 6);
+  M.lineWidth = size * 0.2; M.strokeText(txt, 0, 0);
+  const gr = M.createLinearGradient(0, -size / 2, 0, size / 2); gr.addColorStop(0, '#fff'); gr.addColorStop(1, fill);
+  M.fillStyle = gr; M.fillText(txt, 0, 0); M.restore();
+}
+big('PROMOTECA', 540, 250, 112, V === 'a' ? '#ffd23a' : '#ffd23a', -0.04);
+// ribbon "ACHADINHOS DO DIA"
+M.save(); M.translate(540, 352); M.rotate(-0.04);
+M.lineJoin = 'round'; M.lineWidth = 10; M.strokeStyle = '#1a0f0a';
+M.beginPath(); M.moveTo(-300, -42); M.lineTo(300, -42); M.lineTo(275, 0); M.lineTo(300, 42); M.lineTo(-300, 42); M.lineTo(-275, 0); M.closePath();
+M.fillStyle = V === 'a' ? '#1d3a86' : '#ff3b4f'; M.fill(); M.stroke();
+M.font = '900 52px "Arial Black", Arial, sans-serif'; M.textAlign = 'center'; M.textBaseline = 'middle'; M.fillStyle = '#fff'; M.fillText('ACHADINHOS DO DIA', 0, 3);
+M.restore();
+window.READY = true;
+</script></body></html>
