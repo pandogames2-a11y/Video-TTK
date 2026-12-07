@@ -24,3 +24,4 @@ boom(SCN['rip']['t0'] + .2, .8); whoosh(wt('desintegrou', 'rip'), 1.0, .3)
 d0 = wt('destino', 'doom'); bell(d0 - .2, .45); boom(wt('derrotando', 'doom'), .6)
 tw = SCN['twist']['t0']; drone(tw, SCN['part3']['t0'] - tw + .5, .09)
 p3 = SCN['part3']['t0']
+ct = SCN.get('cta') or SCN.get('cta_ig'); chime(ct['t0'] + .15)

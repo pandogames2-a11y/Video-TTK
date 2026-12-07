@@ -445,6 +445,20 @@ function direct2(t) {
     return;
   }
 
+  if (n === 'cta' || n === 'cta_ig') { // chamada para a comunidade de ofertas
+    X.fillStyle = '#0d1b2a'; X.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) starAt(rnd(i) * W, rnd(i + 9) * H, 6 + rnd(i + 3) * 8, `rgba(255,255,255,${.15 + .3 * rnd(i + 5)})`);
+    for (let i = 0; i < 14; i++) { const y = ((t * 60 + rnd(i) * H) % (H + 100)) - 50; starAt(rnd(i + 20) * W, y, 8, 'rgba(255,214,10,.5)'); }
+    const ki = spring(u / .45), bob = Math.sin(t * 3) * 14;
+    if (ki > 0) { X.save(); X.translate(540, 430 + bob); X.scale(ki, ki);
+      X.beginPath(); X.arc(0, 0, 170, 0, 7); X.fillStyle = '#2aabee'; X.fill(); X.lineWidth = 14; X.strokeStyle = INK; X.stroke();
+      X.rotate(-.18); poly([[-95, 5], [100, -75], [55, 95], [15, 40]], '#fff', 9); poly([[15, 40], [100, -75], [-5, 85]], '#cfe9f7', 7); X.restore(); }
+    card(['COMUNIDADE DE OFERTAS', 'NO TELEGRAM'], (t - wt('comunidade', n) + .2) / .4, 760, { size: 64, cols: [INK, '#1b8ad3'] });
+    card(['LINK NA DESCRIÇÃO'], (t - wt('link', n) + .2) / .4, 990, { size: 80, bg: '#ffd60a', rot: .03 });
+    if (n === 'cta_ig') card(['COMENTA "EU QUERO"'], (t - wt('comentar', n) + .2) / .4, 1220, { size: 74, bg: '#ff4d8d', fg: '#fff', rot: -.04 });
+    return;
+  }
+
   if (n === 'part3') {
     X.fillStyle = '#100c1e'; X.fillRect(0, 0, W, H);
     for (let i = 0; i < 40; i++) starAt(rnd(i) * W, rnd(i + 9) * H, 6 + rnd(i + 3) * 8, `rgba(255,214,10,${.3 + .5 * rnd(i + 5)})`);

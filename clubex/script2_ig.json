@@ -1,0 +1,362 @@
+[
+ {
+  "scene": "reveal",
+  "voice": "narr",
+  "text": "E então Paulo revela tudo ao Ciclope.",
+  "lead": 0.0,
+  "tail": 0.3
+ },
+ {
+  "scene": "king",
+  "voice": "narr",
+  "lead": 0.15,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "O verdadeiro rei da cidade era, na verdade, o Enaldinho."
+   },
+   {
+    "clip": "rec1542",
+    "who": "enaldinho",
+    "cut": [
+     [
+      1.42,
+      3.45
+     ]
+    ],
+    "text": "\"Fala, galera! Beleza? Aqui é o Enaldinho.\"",
+    "gap": 0.25
+   }
+  ]
+ },
+ {
+  "scene": "past",
+  "voice": "narr",
+  "text": "Ele tinha imposto a regra 67 anos atrás, de resenhar no clubex todo o Natal.",
+  "lead": 0.15,
+  "tail": 0.3,
+  "say": "Ele tinha imposto a regra sessenta e sete anos atrás, de resenhar no clubex todo o Natal."
+ },
+ {
+  "scene": "aura",
+  "voice": "narr",
+  "text": "O motivo era de que, quando todos iam resenhar no clubex, as pessoas exalavam aura,",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "zap",
+  "voice": "narr",
+  "lead": 0.15,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "e assim o Enaldinho puxava a aura de todos para recriar o zap."
+   },
+   {
+    "clip": "rec1429",
+    "who": "enaldinho",
+    "cut": [
+     [
+      1.78,
+      3.2
+     ]
+    ],
+    "text": "\"Dizem que ele chama Zap.\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "roof",
+  "voice": "narr",
+  "lead": 0.15,
+  "tail": 0.6,
+  "parts": [
+   {
+    "text": "Assim que Paulo terminou de contar tudo, os lacaios do mago Jones quebraram o teto, após terem tomado energético com",
+    "gap": 0
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy3",
+    "cut": [
+     [
+      20.12,
+      21.5
+     ]
+    ],
+    "text": "oito gramas de proteína",
+    "gap": 0.06
+   }
+  ]
+ },
+ {
+  "scene": "taken",
+  "voice": "narr",
+  "text": "Ciclope e o Paulo foram levados até a alta cúpula do mago Jones.",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "dome",
+  "voice": "narr",
+  "text": "Lá estava, além do mago Jones, o Enaldinho, em uma banheira de Nutella.",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "laugh",
+  "voice": "narr",
+  "text": "Ele começou a rir. Ninguém entendeu o porquê,",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "resenha",
+  "voice": "narr",
+  "text": "até que ele disse que tudo fazia parte da super resenha, e que a única coisa que faltava era o Ciclope,",
+  "lead": 0.15,
+  "tail": 0.3
+ },
+ {
+  "scene": "danone",
+  "voice": "narr",
+  "lead": 0.15,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "pois o Ciclope tinha dentro dele os ingredientes para ser feito o"
+   },
+   {
+    "clip": "games_edu",
+    "who": "gamesedu",
+    "cut": [
+     [
+      21.25,
+      22.45
+     ]
+    ],
+    "text": "\"Danonão Grosso.\"",
+    "gap": 0.2
+   },
+   {
+    "text": "que faria o Enaldinho ter o poder suficiente para recriar o zap.",
+    "gap": 0.2
+   }
+  ]
+ },
+ {
+  "scene": "deny",
+  "voice": "narr",
+  "lead": 0.2,
+  "tail": 0.6,
+  "parts": [
+   {
+    "clip": "ciclope",
+    "who": "ciclope",
+    "cut": [
+     [
+      32.1,
+      34.25
+     ]
+    ],
+    "text": "\"Hã-hã. Hã-hã.\""
+   },
+   {
+    "text": "O Ciclope negou. Disse que até poderia provar que não tem. Mas o Enaldinho disse:",
+    "gap": 0.3
+   },
+   {
+    "clip": "rec1433",
+    "who": "enaldinho",
+    "cut": [
+     [
+      6.1,
+      8.65
+     ]
+    ],
+    "text": "\"Pega essa prova e enfia no seu piii.\"",
+    "gap": 0.25,
+    "beep": [
+     [
+      8.2,
+      8.55
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "scene": "shake",
+  "voice": "narr",
+  "lead": 0.15,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Na mesma hora que ele disse"
+   },
+   {
+    "clip": "games_edu",
+    "who": "gamesedu",
+    "cut": [
+     [
+      21.25,
+      22.45
+     ]
+    ],
+    "text": "Danonão Grosso",
+    "gap": 0.2
+   },
+   {
+    "text": "a cúpula começou a tremer,",
+    "gap": 0.2
+   }
+  ]
+ },
+ {
+  "scene": "edu",
+  "voice": "narr",
+  "lead": 0.15,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "e de uma luz incandescente surgiu o lendário Games Edu, protetor do caos e rei dos danones.",
+    "say": "e de uma luz incandescente surgiu o lendário Gueimes Edu, protetor do caos e rei dos danones."
+   },
+   {
+    "clip": "games_edu",
+    "who": "gamesedu",
+    "cut": [
+     [
+      10.18,
+      10.85
+     ],
+     [
+      12.08,
+      12.7
+     ]
+    ],
+    "text": "\"Mojang, meu ovo.\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "clash",
+  "voice": "narr",
+  "lead": 0.15,
+  "tail": 0.8,
+  "parts": [
+   {
+    "text": "Então o Games Edu disparou uma rajada de",
+    "say": "Então o Gueimes Edu disparou uma rajada de",
+    "gap": 0
+   },
+   {
+    "clip": "rec1422",
+    "who": "gamesedu",
+    "cut": [
+     [
+      1.0,
+      3.5
+     ]
+    ],
+    "text": "\"Fuscão pretooo...\"",
+    "gap": 0.06
+   },
+   {
+    "text": "no Enaldinho, que devolveu com uma torre de",
+    "gap": 0.15
+   },
+   {
+    "clip": "rec1422b",
+    "who": "enaldinho",
+    "cut": [
+     [
+      2.2,
+      5.02
+     ]
+    ],
+    "beep": [
+     [
+      4.3,
+      5.02
+     ]
+    ],
+    "text": "\"Cem biscoitos de Oreo, piii!\"",
+    "gap": 0.06
+   },
+   {
+    "text": "com 16 toneladas de potência.",
+    "gap": 0.2,
+    "say": "com dezesseis toneladas de potência."
+   },
+   {
+    "clip": "davy_jones",
+    "who": "davy",
+    "cut": [
+     [
+      18.85,
+      19.78
+     ]
+    ],
+    "text": "\"Aí é interessante...\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "rip",
+  "voice": "narr",
+  "text": "Com a colisão dessas duas auras avassaladoras, a matéria do espaço-tempo se desintegrou,",
+  "lead": 0.15,
+  "tail": 0.6
+ },
+ {
+  "scene": "doom",
+  "voice": "narr",
+  "text": "e o Doutor Destino teve que intervir, ajudando o Games Edu e derrotando o Enaldinho,",
+  "lead": 0.15,
+  "tail": 0.3,
+  "say": "e o Doutor Destino teve que intervir, ajudando o Gueimes Edu e derrotando o Enaldinho,"
+ },
+ {
+  "scene": "twist",
+  "voice": "narr",
+  "lead": 0.6,
+  "tail": 0.2,
+  "parts": [
+   {
+    "text": "ou era o que eles pensavam..."
+   },
+   {
+    "clip": "rec1305",
+    "who": "lucas",
+    "cut": [
+     [
+      1.08,
+      5.2
+     ]
+    ],
+    "text": "\"Eu sou uma foca aqui, ó.\"",
+    "gap": 0.5
+   }
+  ]
+ },
+ {
+  "scene": "part3",
+  "voice": "narr",
+  "text": "E aí? Quem deve aparecer na parte 3?",
+  "lead": 0.15,
+  "tail": 0.6,
+  "say": "E aí? Quem deve aparecer na parte três?"
+ },
+ {
+  "scene": "cta_ig",
+  "voice": "narr",
+  "text": "Se você quiser ficar por dentro de todas as ofertas nesse fim de ano, entre na nossa comunidade no Telegram. O link tá na descrição. Ou você pode comentar eu quero, que te mando o link.",
+  "lead": 0.3,
+  "tail": 1.2
+ }
+]
