@@ -71,3 +71,24 @@ Ou cole este código no buscador do Mercado Livre: 2JUBS1-C8CW
 ## Observações
 - No Facebook a resposta automática no Messenger só pode ser **uma mensagem** por comentário; se a pessoa responder, a conversa pode continuar.
 - Alternativa sem ManyChat: **Meta Business Suite** → Caixa de entrada → **Automações** (tem respostas automáticas para Messenger e Instagram; a opção de responder comentário com mensagem pode aparecer como "Respostas a comentários" — depende da conta).
+
+---
+
+# Story e palavra "GRUPO" (07/12/2026)
+
+## Responder quem responde o Story
+1. **Automation** → **+ New Automation** → **Start from scratch** → gatilho **"User replies to your Story"**.
+2. **Qual story:** "Specific Story" (o da oferta) ou "Any Story".
+3. **Palavras:** `LINK`, `link`, `EU QUERO`, `quero` (contém).
+4. Mensagem no Direct com o link + botão → **Set Live**.
+
+## Palavra "GRUPO" (manda os links da Promoteca e do Promos 2027)
+- Gatilho **"User sends a message"** (DM) **e** outra automação com **"User comments on your Post or Reel" → Any Post or Reel**, palavras `GRUPO`, `PROMO`, `PROMOS`.
+- Mensagem:
+  ```
+  Bem-vindo(a)! 🛍️ Ofertas todo dia, é só entrar:
+
+  📲 Telegram (Promoteca): t.me/...
+  💬 WhatsApp (Promos 2027): ...
+  ```
+- Atenção: uma automação "Any Post or Reel" com `quero` pode disparar junto com a de um Reels específico — use palavras diferentes (`GRUPO` x `EU QUERO`).
