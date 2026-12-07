@@ -453,13 +453,13 @@ function direct2(t) {
     if (ki > 0) { X.save(); X.translate(330, 430 + bob); X.scale(ki * .8, ki * .8); // Telegram
       X.beginPath(); X.arc(0, 0, 170, 0, 7); X.fillStyle = '#2aabee'; X.fill(); X.lineWidth = 14; X.strokeStyle = INK; X.stroke();
       X.rotate(-.18); poly([[-95, 5], [100, -75], [55, 95], [15, 40]], '#fff', 9); poly([[15, 40], [100, -75], [-5, 85]], '#cfe9f7', 7); X.restore(); }
-    const kw = spring((t - wt('whatsapp', n) + .3) / .45);
+    const kw = spring((u - .15) / .45);
     if (kw > 0) { X.save(); X.translate(750, 430 - bob); X.scale(kw * .8, kw * .8); // WhatsApp
       X.beginPath(); X.arc(0, 0, 170, 0, 7); X.fillStyle = '#25d366'; X.fill(); X.lineWidth = 14; X.strokeStyle = INK; X.stroke();
       X.beginPath(); X.arc(0, -8, 95, 0, 7); X.moveTo(-60, 60); X.lineTo(-95, 100); X.lineTo(-20, 80); X.fillStyle = '#fff'; X.fill(); X.lineWidth = 9; X.stroke();
       X.save(); X.translate(0, -8); X.rotate(.6); X.fillStyle = '#25d366'; X.beginPath(); X.roundRect(-22, -48, 44, 96, 16); X.fill(); X.restore(); X.restore(); }
-    card(['COMUNIDADE DE OFERTAS', 'NO TELEGRAM', 'E NO WHATSAPP'], (t - wt('comunidade', n) + .2) / .4, 780, { size: 62, cols: [INK, '#1b8ad3', '#128c4a'] });
-    card(['LINK NA DESCRIÇÃO'], (t - wt('link', n) + .2) / .4, 1040, { size: 80, bg: '#ffd60a', rot: .03 });
+    card(['COMUNIDADE DE OFERTAS', 'NO TELEGRAM', 'E NO WHATSAPP'], (u - .45) / .4, 780, { size: 62, cols: [INK, '#1b8ad3', '#128c4a'] });
+    card(['LINK NA DESCRIÇÃO'], (u - .75) / .4, 1040, { size: 80, bg: '#ffd60a', rot: .03 });
     if (n === 'cta_ig') card(['COMENTA "EU QUERO"'], (t - wt('comentar', n) + .2) / .4, 1250, { size: 74, bg: '#ff4d8d', fg: '#fff', rot: -.04 });
     return;
   }
