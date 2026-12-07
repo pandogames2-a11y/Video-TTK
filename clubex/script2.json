@@ -325,7 +325,7 @@
   "scene": "twist",
   "voice": "narr",
   "lead": 0.6,
-  "tail": 1.4,
+  "tail": 0.2,
   "parts": [
    {
     "text": "ou era o que eles pensavam..."
@@ -348,7 +348,7 @@
   "scene": "part3",
   "voice": "narr",
   "text": "E aí? Quem deve aparecer na parte 3?",
-  "lead": 0.5,
+  "lead": 0.15,
   "tail": 2.0,
   "say": "E aí? Quem deve aparecer na parte três?"
  }
