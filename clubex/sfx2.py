@@ -23,5 +23,4 @@ boom(lz + 1.5, .5)
 boom(SCN['rip']['t0'] + .2, .8); whoosh(wt('desintegrou', 'rip'), 1.0, .3)
 d0 = wt('destino', 'doom'); bell(d0 - .2, .45); boom(wt('derrotando', 'doom'), .6)
 tw = SCN['twist']['t0']; drone(tw, SCN['part3']['t0'] - tw + .5, .09)
-add(LP(noise(.3), .1) * np.exp(-T(.3) * 8), SCN['twist']['t1'] - .8, .3)
-p3 = SCN['part3']['t0']; whoosh(p3, .5); thud(p3 + .4, .6)
+p3 = SCN['part3']['t0']
