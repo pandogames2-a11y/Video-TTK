@@ -15,38 +15,92 @@ R["falas"] = [f for f in R["falas"] if f.get("versao", VERSAO) == VERSAO]
 def dur(f): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
 def ts(x): return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
 
-# 1) voz de cada fala (cache pelo texto)
+# 1) voz de cada fala: TTS=eleven usa o ElevenLabs (voz Will, com o tempo exato de cada letra); senão Piper (provisória)
+ELEVEN = os.environ.get("TTS") == "eleven"
+SPEED = float(os.environ.get("SPEED", "1.1"))
+NARR = {"voice_id": "bIHbv24MWmeRgasZH58o", "model_id": "eleven_multilingual_v2", "stability": 0.72, "similarity_boost": 0.85, "style": 0.0, "seed": 4242}
+HOSTS = os.environ.get("ELEVEN_HOSTS", "api.us.elevenlabs.io,api.elevenlabs.io").split(",")
+def eleven(text, out, prev, nxt):
+    import hashlib, urllib.request, urllib.error, base64
+    os.makedirs("audio/cache", exist_ok=True)
+    k = hashlib.sha1(json.dumps([text, NARR, prev, nxt], sort_keys=True).encode()).hexdigest()[:16]
+    cj = f"audio/cache/{k}.json"
+    if not os.path.exists(cj):
+        body = json.dumps({"text": text, "model_id": NARR["model_id"], "seed": NARR["seed"], "previous_text": prev, "next_text": nxt,
+                           "voice_settings": {"stability": NARR["stability"], "similarity_boost": NARR["similarity_boost"], "style": NARR["style"], "use_speaker_boost": True}}).encode()
+        err = None
+        for host in HOSTS:
+            rq = urllib.request.Request(f"https://{host}/v1/text-to-speech/{NARR['voice_id']}/with-timestamps?output_format=mp3_44100_128",
+                                        data=body, headers={"xi-api-key": "proxy-injected", "Content-Type": "application/json"})
+            try: d = json.load(urllib.request.urlopen(rq, timeout=120)); json.dump(d, open(cj, "w")); err = None; break
+            except urllib.error.HTTPError as e: err = f"{host}: {e.code} {e.read()[:200]}"
+        if err: raise SystemExit("ElevenLabs: " + err)
+    d = json.load(open(cj)); mp3 = out + ".mp3"; open(mp3, "wb").write(base64.b64decode(d["audio_base64"]))
+    subprocess.run(["ffmpeg","-y","-v","error","-i",mp3,"-af",f"atempo={SPEED}","-ar","44100","-ac","1",out], check=True); os.remove(mp3)
+    al = d.get("alignment") or d.get("normalized_alignment")
+    return [(c, x / SPEED) for c, x in zip(al["characters"], al["character_start_times_seconds"])]
 t, plan = GAP, []
-for f in R["falas"]:
-    wav = f"audio/{f['id']}.wav"; key = f"audio/{f['id']}.txt"
-    if not (os.path.exists(wav) and os.path.exists(key) and open(key).read() == f["say"]):
-        subprocess.run(["python3","-m","piper","-m",PIPER+".onnx","-c",PIPER+".onnx.json","-f",wav,"--length-scale","0.88"],
-                       input=f["say"].encode(), check=True, capture_output=True)
-        open(key,"w").write(f["say"])
-    d = dur(wav); plan.append((f, t, d)); t += d + GAP
+for i, f in enumerate(R["falas"]):
+    if ELEVEN:
+        wav = f"audio/el_{f['id']}.wav"
+        prev = R["falas"][i-1]["say"] if i else ""; nxt = R["falas"][i+1]["say"] if i+1 < len(R["falas"]) and "versao" not in R["falas"][i+1] else ""
+        chars = eleven(f["say"], wav, prev, nxt)
+    else:
+        wav = f"audio/{f['id']}.wav"; key = f"audio/{f['id']}.txt"; chars = None
+        if not (os.path.exists(wav) and os.path.exists(key) and open(key).read() == f["say"]):
+            subprocess.run(["python3","-m","piper","-m",PIPER+".onnx","-c",PIPER+".onnx.json","-f",wav,"--length-scale","0.88"],
+                           input=f["say"].encode(), check=True, capture_output=True)
+            open(key,"w").write(f["say"])
+    f["_wav"] = wav; d = dur(wav); plan.append((f, t, d, chars)); t += d + GAP
 END = t + 0.5
 
-# 2) pedaços: cada parte da fala ganha um tempo proporcional ao tamanho do texto
+import re, unicodedata
+def norm(w): return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", w.lower()).encode("ascii","ignore").decode())
+def bounds(f, d, chars):
+    """início (s) de cada parte dentro da fala: pelo tempo da 1ª palavra da parte (ElevenLabs) ou pelo tamanho do texto."""
+    P = f["partes"]
+    if chars:
+        say = "".join(c for c, _ in chars); out, pos = [0.0], 0
+        for cap, _ in P[1:]:
+            w = norm(cap.split()[0]) if cap.split() else ""
+            m = None
+            for mm in re.finditer(r"\S+", say):
+                if mm.start() > pos and norm(mm.group()) == w: m = mm; break
+            if m: pos = m.start(); out.append(chars[m.start()][1])
+            else: out.append(None)
+        tot = sum(max(len(p[0]),20) for p in P); acc = 0
+        for j in range(1, len(P)):   # o que não achou fica proporcional
+            acc += max(len(P[j-1][0]),20)
+            if out[j] is None: out[j] = d * acc / tot
+        return out
+    tot = sum(max(len(p[0]),20) for p in P); out, acc = [], 0
+    for cap, _ in P: out.append(d * acc / tot); acc += max(len(cap),20)
+    return out
+
+# 2) pedaços: cada parte da fala com o seu tempo
 caps, scenes, prods = [], [], []
-for i,(f, st, d) in enumerate(plan):
+for i,(f, st, d, chars) in enumerate(plan):
     nxt = plan[i+1][1] if i+1 < len(plan) else END
-    tot = sum(max(len(p[0]),20) for p in f["partes"]); s = st
+    B = bounds(f, d, chars) + [d]
     for j,(cap, cenas) in enumerate(f["partes"]):
-        cd = d * max(len(cap),20) / tot
-        e = s + cd if j < len(f["partes"]) - 1 else nxt
-        if cap: caps.append((s, s + cd, cap))
+        s = st + B[j]; e = st + B[j+1] if j < len(f["partes"]) - 1 else nxt
+        if cap: caps.append((s, st + B[j+1], cap))
         n = len(cenas)
         for k,c in enumerate(cenas):
-            a = (s if not (i == 0 and j == 0 and k == 0) else 0) + (e - s) * k / n if k else (0 if (i == 0 and j == 0) else s)
-            b = s + (e - s) * (k + 1) / n
-            scenes.append((c, a, b, f.get("produto")))
-        s = e
+            a = 0 if (i == 0 and j == 0 and k == 0) else s + (e - s) * k / n
+            scenes.append((c, a, s + (e - s) * (k + 1) / n, f.get("produto")))
     if f.get("titulo"): title_at = st
     if f.get("produto"): prods.append((f["produto"], st, nxt))
 scenes.sort(key=lambda x: x[1])
 for k in range(len(scenes)-1):   # sem buracos
     c,a,b,p = scenes[k]; scenes[k] = (c,a,scenes[k+1][1],p)
 c,a,b,p = scenes[-1]; scenes[-1] = (c,a,END,p)
+merged = []   # foto do mesmo produto em seguida = uma tomada só (zoom contínuo, sem piscar)
+for sc in scenes:
+    if merged and sc[0][0] in ("PROD","FINAL") and merged[-1][0][0] == sc[0][0] and merged[-1][3] == sc[3]:
+        merged[-1] = (merged[-1][0], merged[-1][1], sc[2], sc[3])
+    else: merged.append(sc)
+scenes = merged
 
 # 3) imagem do produto em destaque (fundo escuro + foto grande)
 def prod_card(pid):
@@ -160,8 +214,8 @@ for k,(ph,a,b) in enumerate(thumbs):
     last = f"v{k}"
 fc += f"[{last}]ass={T}/cap.ass[v];"
 na = len(thumbs) + 1
-for i,(f,st,d) in enumerate(plan): cmd += ["-i", f"audio/{f['id']}.wav"]
-fc += "".join(f"[{na+i}:a]adelay={int(st*1000)}:all=1[a{i}];" for i,(f,st,d) in enumerate(plan))
+for i,(f,st,d,_) in enumerate(plan): cmd += ["-i", f["_wav"]]
+fc += "".join(f"[{na+i}:a]adelay={int(st*1000)}:all=1[a{i}];" for i,(f,st,d,_) in enumerate(plan))
 fc += "".join(f"[a{i}]" for i in range(len(plan))) + f"amix=inputs={len(plan)}:normalize=0,apad[a]"
 cmd += ["-filter_complex", fc, "-map","[v]","-map","[a]","-t",f"{END:.2f}","-c:v","libx264","-preset","veryfast","-crf","20",
         "-pix_fmt","yuv420p","-c:a","aac","-b:a","160k", OUT]

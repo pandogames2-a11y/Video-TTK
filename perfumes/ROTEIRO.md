@@ -119,3 +119,8 @@ Qualidades da camisa (minhas, a pedido do usuário): "É o modelo torcedor 2026/
   Tela final: "OS 5 PRESENTES" + as 5 fotos com os códigos + selo amarelo "LINKS NO GRUPO DA BIO / TELEGRAM • WHATSAPP".
 - **Instagram/Facebook** (`fim_ig`): "Gostou de algum desses presentes? Comenta eu quero, que eu te mando os produtos na sua DM." Selo "COMENTA "EU QUERO"".
 - Montar: `python3 build_previa.py presentes_tiktok_previa.mp4` e `VERSAO=ig python3 build_previa.py presentes_instagram_facebook_previa.mp4`.
+
+## VERSÃO FINAL (08/12/2026) — voz ElevenLabs Will
+`TTS=eleven SPEED=1.15 python3 build_previa.py presentes_tiktok_final.mp4` e o mesmo com `VERSAO=ig` → `presentes_instagram_facebook_final.mp4` (2:06 / 2:05).
+Conta `api.us.elevenlabs.io` (tentada primeiro): ficou 9.508/10.000. Cache em `audio/cache/` (mudar texto de uma fala gasta crédito de novo só nela e nas vizinhas).
+As legendas usam o tempo exato de cada letra do ElevenLabs para dividir as partes. "cancerígenos" ficou (texto do usuário; recomendei tirar).
