@@ -27,28 +27,25 @@ function nightize(k, extra) {
   X.restore();
 }
 const R2 = { ground: 1330, curb: 1360, road: 1400 };
-function r2Sky(t, px) {
+function r2Sky(t, px) { // céu de dia, bem azul, com nuvens de algodão-doce
   const g = X.createLinearGradient(0, 0, 0, 1250);
-  g.addColorStop(0, '#3a78c2'); g.addColorStop(0.35, '#8fb0d6'); g.addColorStop(0.62, '#f3b27a'); g.addColorStop(0.86, '#ffc24d'); g.addColorStop(1, '#ffe38a');
+  g.addColorStop(0, '#4cb8ff'); g.addColorStop(.6, '#9be0ff'); g.addColorStop(1, '#e3f7ff');
   X.fillStyle = g; X.fillRect(-300, -300, W + 600, H + 600);
-  const sx = 420 - px * .08, r = X.createRadialGradient(sx, 1000, 20, sx, 1000, 600);
-  r.addColorStop(0, 'rgba(255,250,215,.95)'); r.addColorStop(.35, 'rgba(255,215,110,.5)'); r.addColorStop(1, 'rgba(255,190,90,0)');
-  X.fillStyle = r; X.fillRect(0, 0, W, H);
-  X.fillStyle = '#ffe9a6'; X.beginPath(); X.arc(sx, 1010, 85, 0, 7); X.fill(); X.lineWidth = 6; X.strokeStyle = INK; X.stroke();
-  // nuvens compridas (bem longe: quase paradas)
-  const cl = (x0, y0, n, c) => { const p = []; for (let i = 0; i < n; i++) p.push([x0 + i * 66 - px * .1 + t * 6, y0 + Math.sin(i * 1.6 + x0) * 20, 56 + Math.sin(i * 2.2 + x0) * 16]); blobCloud(p, c, 'rgba(255,180,110,.6)'); };
-  cl(-120, 170, 9, '#7f93b8'); cl(620, 330, 8, '#46679c'); cl(1300, 220, 9, '#5d76a6'); cl(240, 560, 5, '#6a7fae'); cl(1700, 480, 6, '#46679c');
+  const sx = 860 - px * .05; X.save(); X.shadowColor = 'rgba(255,240,150,.9)'; X.shadowBlur = 60; X.fillStyle = '#fff176'; X.beginPath(); X.arc(sx, 230, 80, 0, 7); X.fill(); X.restore();
+  X.lineWidth = 6; X.strokeStyle = INK; X.beginPath(); X.arc(sx, 230, 80, 0, 7); X.stroke();
+  const cl = (x0, y0, n, c) => { const p = []; for (let i = 0; i < n; i++) p.push([x0 + i * 60 - px * .1 + t * 8, y0 + Math.sin(i * 1.9 + x0) * 22, 50 + Math.sin(i * 2.7 + x0) * 14]); blobCloud(p, c, 'rgba(255,255,255,.6)'); };
+  cl(-150, 200, 5, '#ffe3f1'); cl(420, 420, 4, '#ffffff'); cl(1200, 160, 6, '#e8f3ff'); cl(1800, 380, 4, '#ffe3f1'); cl(150, 640, 3, '#ffffff');
 }
-function r2Hills(px) {
+function r2Hills(px) { // morros de cor pastel, árvores-pirulito e a fábrica de doces lá no fundo
   X.save(); X.translate(-px * .2, 0);
-  const pts = [[-200, 1150]];
-  for (let x = -200; x <= 2200; x += 30) pts.push([x, 1060 - 120 * Math.exp(-(((x - 700) / 220) ** 2)) - 90 * Math.exp(-(((x - 150) / 260) ** 2)) - 110 * Math.exp(-(((x - 1500) / 300) ** 2)) - 20 * Math.sin(x * .01)]);
-  pts.push([2200, 1150]); poly(pts, '#8d8fb4', 6);
-  // casario lá no fundo e a torre da igreja
-  const C2 = ['#f4efe4', '#e9d7b5', '#f3dc8e', '#dbe8ee', '#efd0bb', '#ffffff'];
-  for (let i = 0; i < 40; i++) { const x = -100 + i * 55 + rnd(i) * 20, h = 26 + rnd(i + 3) * 26; poly([[x, 1150], [x + 48, 1150], [x + 48, 1150 - h], [x, 1150 - h]], C2[i % C2.length], 3); }
-  poly([[640, 1150], [700, 1150], [700, 930], [640, 930]], '#f3d58d', 4); poly([[630, 930], [710, 930], [670, 850]], '#e3b866', 4);
-  stroke([[670, 850], [670, 815]], 4); stroke([[658, 828], [682, 828]], 4);
+  const hill = (cx, w, h, col) => { const pts = [[cx - w, 1160]]; for (let x = -w; x <= w; x += 20) pts.push([cx + x, 1160 - h * Math.cos(x / w * Math.PI / 2) ** 1.5]); pts.push([cx + w, 1160]); poly(pts, col, 6); };
+  hill(100, 420, 230, '#b8e8c4'); hill(1500, 520, 270, '#f8c8dc'); hill(800, 380, 190, '#c9d6ff'); hill(2100, 400, 210, '#b8e8c4');
+  // fábrica de doces com chaminés listradas
+  poly([[1300, 1160], [1700, 1160], [1700, 960], [1300, 960]], '#fff3c4', 6);
+  for (const cx of [1360, 1460, 1640]) { poly([[cx - 22, 960], [cx + 22, 960], [cx + 22, 820], [cx - 22, 820]], '#fff', 5); for (let k = 0; k < 4; k++) poly([[cx - 22, 940 - k * 36], [cx + 22, 925 - k * 36], [cx + 22, 910 - k * 36], [cx - 22, 925 - k * 36]], '#ff5c8a', 0); }
+  for (let i = 0; i < 4; i++) poly([[1330 + i * 90, 1060], [1390 + i * 90, 1060], [1390 + i * 90, 1010], [1330 + i * 90, 1010]], '#7ad7f0', 4);
+  // árvores-pirulito ao longe
+  for (let i = 0; i < 16; i++) { const x = -150 + i * 150 + rnd(i) * 60, y = 1150 - rnd(i + 2) * 40; stroke([[x, y], [x, y - 60]], 5, '#fff'); X.beginPath(); X.arc(x, y - 78, 26, 0, 7); X.fillStyle = ['#ff7ab8', '#ffd60a', '#7df9ff', '#b388ff'][i % 4]; X.fill(); X.lineWidth = 4; X.strokeStyle = INK; X.stroke(); }
   X.restore();
 }
 // casa de frente: x (esquerda), largura, altura, cor
@@ -56,7 +53,12 @@ function r2Casa(x, w, h, c, o = {}) {
   const y = R2.ground;
   poly([[x, y], [x + w, y], [x + w, y - h], [x, y - h]], c, 7);
   if (o.roof === 'tri') poly([[x - 20, y - h], [x + w + 20, y - h], [x + w / 2, y - h - w * .35]], o.rc || '#a65a34', 7);
+  else if (o.roof === 'dome') { X.beginPath(); X.moveTo(x - 16, y - h); X.quadraticCurveTo(x + w / 2, y - h - w * .55, x + w + 16, y - h); X.closePath(); X.fillStyle = o.rc || '#ff7ab8'; X.fill(); X.lineWidth = 7; X.strokeStyle = INK; X.stroke();
+    X.beginPath(); X.arc(x + w / 2, y - h - w * .28, 18, 0, 7); X.fillStyle = '#e63946'; X.fill(); X.stroke(); }
   else poly([[x - 14, y - h], [x + w + 14, y - h], [x + w + 14, y - h - 26], [x - 14, y - h - 26]], o.rc || '#a65a34', 6);
+  // cobertura de glacê escorrendo na beirada do telhado
+  { X.beginPath(); X.moveTo(x - 10, y - h); for (let i = 0; i <= 12; i++) { const px = x - 10 + (w + 20) * i / 12; X.lineTo(px, y - h + (i % 2 ? 26 + (i % 3) * 8 : 6)); } X.lineTo(x + w + 10, y - h); X.closePath(); X.fillStyle = o.ice || '#fff'; X.fill(); X.lineWidth = 5; X.strokeStyle = INK; X.stroke(); }
+  if (o.awn) { const ax = x + w * (o.door ?? .2) - 20; for (let i = 0; i < 6; i++) poly([[ax + i * 25, y - 175], [ax + i * 25 + 25, y - 175], [ax + i * 25 + 25, y - 205], [ax + i * 25, y - 205]], i % 2 ? '#fff' : o.awn, 4); }
   const dx = x + w * (o.door ?? .2);
   poly([[dx, y], [dx + 70, y], [dx + 70, y - 150], [dx, y - 150]], o.dc || '#6b4b3a', 6);
   X.fillStyle = INK; X.beginPath(); X.arc(dx + 56, y - 75, 6, 0, 7); X.fill();
@@ -65,16 +67,17 @@ function r2Casa(x, w, h, c, o = {}) {
   if (o.sign) { poly([[x + 30, y - h + 20], [x + w - 30, y - h + 20], [x + w - 30, y - h + 80], [x + 30, y - h + 80]], '#fff3c4', 5);
     X.save(); X.font = '900 42px Arial Black, Arial'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#8a3b10'; X.fillText(o.sign, x + w / 2 + jt(1), y - h + 52 + jt(2)); X.restore(); }
 }
-function r2Arvore(x, s, c) {
-  const y = R2.ground;
-  stroke([[x, y], [x, y - 150 * s]], 26 * s, '#5b3a22'); stroke([[x, y], [x, y - 150 * s]], 0);
-  X.beginPath(); for (const [dx, dy, r] of [[-60, -190, 70], [55, -195, 75], [0, -260, 85], [-105, -235, 50], [100, -240, 55]]) { X.moveTo(x + dx * s + r * s, y + dy * s); X.arc(x + dx * s + jt(dx), y + dy * s, r * s, 0, 7); }
-  X.fillStyle = c; X.lineWidth = 7; X.strokeStyle = INK; X.stroke(); X.fill();
+function r2Arvore(x, s, c) { // árvore-pirulito gigante
+  const y = R2.ground, top = y - 330 * s;
+  poly([[x - 12 * s, y], [x + 12 * s, y], [x + 12 * s, top], [x - 12 * s, top]], '#fff', 6);
+  lolli(x, top - 80 * s, 95 * s, x * .01, c, '#fff');
 }
-function r2Poste(x) {
+function r2Poste(x) { // poste de bengala listrada
   const y = R2.ground + 20;
-  poly([[x - 11, y], [x + 11, y], [x + 8, y - 620], [x - 8, y - 620]], '#d6d0c4', 6);
-  stroke([[x - 70, y - 590], [x + 70, y - 590]], 10, '#5a5a5a');
+  poly([[x - 11, y], [x + 11, y], [x + 11, y - 600], [x - 11, y - 600]], '#fff', 6);
+  for (let k = 0; k < 15; k++) poly([[x - 11, y - 20 - k * 40], [x + 11, y - 34 - k * 40], [x + 11, y - 48 - k * 40], [x - 11, y - 34 - k * 40]], '#e63946', 0);
+  X.beginPath(); X.arc(x + 40, y - 600, 40, Math.PI, 0); X.lineWidth = 22; X.strokeStyle = INK; X.stroke(); X.lineWidth = 12; X.strokeStyle = '#fff'; X.stroke();
+  X.fillStyle = '#fff6b0'; X.beginPath(); X.arc(x + 80, y - 585, 16, 0, 7); X.fill(); X.lineWidth = 5; X.strokeStyle = INK; X.stroke();
   return [x, y - 590];
 }
 function r2Moto(x, c) {
@@ -134,26 +137,26 @@ function rua2d(t, cam, actors) {
   // mundo da rua
   X.save(); X.translate(540, cam.sy); X.scale(Z, Z); X.translate(-cam.cx, -cam.ay);
   const L = cam.cx - 540 / Z - 50, Rr = cam.cx + 540 / Z + 50;
-  X.fillStyle = '#9cc25e'; X.fillRect(L, 1150, Rr - L, R2.ground - 1150);
-  r2Arvore(80, 1.1, '#3f8a3a');
-  r2Casa(180, 380, 300, '#f2c14e', { rc: '#8a4b2a', door: .1, win: [.55], sign: 'DOCERIA' });
-  r2Casa(600, 300, 380, '#cfeaf2', { roof: 'tri', door: .55, win: [.12], up: true });
-  r2Casa(940, 330, 270, '#f3c3c3', { door: .62, win: [.12], dc: '#4a6b8a' });
-  r2Arvore(1330, 1.2, '#357a33');
-  r2Casa(1420, 340, 330, '#f5f1e6', { roof: 'tri', rc: '#c0703f', door: .15, win: [.6] });
-  r2Casa(1800, 320, 290, '#d9e7c8', { door: .6, win: [.1] });
-  r2Arvore(2200, .9, '#4f9a45');
+  X.fillStyle = '#a8e6a1'; X.fillRect(L, 1150, Rr - L, R2.ground - 1150);
+  r2Arvore(80, 1.1, '#ff7ab8');
+  r2Casa(180, 380, 300, '#ffd6e8', { roof: 'dome', rc: '#ff7ab8', door: .1, win: [.55], sign: 'DOCERIA', awn: '#ff5c8a' });
+  r2Casa(600, 300, 380, '#c8f1e4', { roof: 'tri', rc: '#7b61ff', door: .55, win: [.12], up: true, ice: '#ffe3f1' });
+  r2Casa(940, 330, 270, '#fff1a8', { roof: 'dome', rc: '#7ad7f0', door: .62, win: [.12], dc: '#b5179e' });
+  r2Arvore(1330, 1.2, '#ffd60a');
+  r2Casa(1420, 340, 330, '#e2d4ff', { roof: 'tri', rc: '#ff5c8a', door: .15, win: [.6], awn: '#7b61ff' });
+  r2Casa(1800, 320, 290, '#ffd9b8', { roof: 'dome', rc: '#06d6a0', door: .6, win: [.1] });
+  r2Arvore(2200, .9, '#7df9ff');
   r2Outdoor(2280, t);
-  r2Arvore(3010, 1.1, '#3f8a3a');
-  r2Casa(3100, 360, 310, '#f6d1b0', { roof: 'tri', door: .2, win: [.6] });
+  r2Arvore(3010, 1.1, '#b388ff');
+  r2Casa(3100, 360, 310, '#c8f1e4', { roof: 'dome', rc: '#ffd60a', door: .2, win: [.6] });
   const P = [578, 1290, 2140, 2990].map(r2Poste);
   X.lineWidth = 3; X.strokeStyle = 'rgba(25,20,30,.9)';
   for (const off of [-50, 0, 50]) { X.beginPath(); P.forEach(([x, y], i) => i ? X.quadraticCurveTo((P[i - 1][0] + x) / 2 + off, y + 60, x + off, y) : X.moveTo(x + off, y)); X.stroke(); }
   // calçada, meio-fio branco e azul, rua com faixas amarelas (no mundo)
-  X.fillStyle = '#cdbda3'; X.fillRect(L, R2.ground, Rr - L, R2.curb - R2.ground);
-  for (let i = Math.floor(L / 60); i * 60 < Rr; i++) poly([[i * 60, R2.curb], [i * 60 + 60, R2.curb], [i * 60 + 60, R2.road], [i * 60, R2.road]], i % 2 ? '#4f8fd6' : '#f7f7f7', 4);
-  poly([[L, R2.road], [Rr, R2.road], [Rr, 2600], [L, 2600]], '#5d6170', 7);
-  X.fillStyle = '#ffc61a'; X.fillRect(L, 1640, Rr - L, 14); X.fillRect(L, 1666, Rr - L, 14);
+  X.fillStyle = '#ffe3f1'; X.fillRect(L, R2.ground, Rr - L, R2.curb - R2.ground);
+  for (let i = Math.floor(L / 60); i * 60 < Rr; i++) poly([[i * 60, R2.curb], [i * 60 + 60, R2.curb], [i * 60 + 60, R2.road], [i * 60, R2.road]], i % 2 ? '#ff5c8a' : '#ffffff', 4);
+  poly([[L, R2.road], [Rr, R2.road], [Rr, 2600], [L, 2600]], '#6b5f8a', 7);
+  for (let i = Math.floor(L / 140); i * 140 < Rr; i++) { X.fillStyle = ['#ffd60a', '#7df9ff', '#ff7ab8'][((i % 3) + 3) % 3]; X.fillRect(i * 140, 1650, 80, 18); }
   X.fillStyle = '#f4f1ea'; X.fillRect(L, 1880, Rr - L, 12);
   if (!actors) { r2Moto(1040, '#2d4f7c'); r2Moto(1160, '#c0392b'); }
   if (cam.world) cam.world();
@@ -161,5 +164,4 @@ function rua2d(t, cam, actors) {
   if (actors) actors();                               // personagens, na mesma escala do cenário
   X.restore();
   if (nk > 0) { X.save(); X.globalCompositeOperation = 'multiply'; X.fillStyle = `rgba(150,165,235,${.45 * nk})`; X.fillRect(0, 0, W, H); X.restore(); }
-  if (nk < 1) { X.save(); X.globalCompositeOperation = 'soft-light'; X.fillStyle = `rgba(255,165,70,${.45 * (1 - nk)})`; X.fillRect(0, 0, W, H); X.restore(); }
 }
