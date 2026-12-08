@@ -62,5 +62,6 @@ Cenas (Mixkit): 44562 árvore de Natal em casa → 4713 pessoa procurando no not
 | Nº | Produto (como aparece na tela) | Código Mercado Livre | Link de afiliado | Foto |
 |---|---|---|---|---|
 | 1 | KIT DE FERRAMENTAS 122 PEÇAS (Kit Jogo de Ferramentas Completo 122 peças, maleta TBNT13 The Black Tools) | `2JUBS1-RVQT` | https://meli.la/2gzzqoA | `produtos/p1_ferramentas.png` (recortada do print com `recorta_produto.py`) |
+| 2 | FONE BLUETOOTH TWS A6S (Fone de Ouvido Bluetooth TWS A6s, preto) | `2JUBS1-UVSL` | https://meli.la/2MKR4AD | falta (o print não chegou como arquivo; foto de fundo de mármore) |
 
 Canto da tela (teste `produtos/teste_canto_p1.jpg`): miniatura + nome + "CÓDIGO NO MERCADO LIVRE:" + código em amarelo.
