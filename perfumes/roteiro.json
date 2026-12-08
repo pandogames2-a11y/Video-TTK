@@ -499,6 +499,113 @@
      ]
     ]
    ]
+  },
+  {
+   "id": "p4a",
+   "autor": "usuario",
+   "produto": "p4",
+   "say": "Já para aquele seu priminho pequenininho, que fica pintando de giz a parede da sua tia,",
+   "partes": [
+    [
+     "Já para aquele seu\npriminho pequenininho,",
+     [
+      [
+       "4569",
+       1,
+       0.45
+      ]
+     ]
+    ],
+    [
+     "que fica pintando de giz\na parede da sua tia,",
+     [
+      [
+       "15163",
+       2,
+       0.55
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p4b",
+   "autor": "usuario",
+   "produto": "p4",
+   "say": "esse caminhão de controle remoto é uma ótima opção.",
+   "partes": [
+    [
+     "esse caminhão de controle\nremoto é uma ótima opção.",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p4c",
+   "autor": "usuario",
+   "produto": "p4",
+   "say": "Em vez de ele dar uma de Picasso e dar trabalho para sua tia,",
+   "partes": [
+    [
+     "Em vez de ele dar uma de Picasso",
+     [
+      [
+       "45147",
+       1,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "e dar trabalho para sua tia,",
+     [
+      [
+       "32155",
+       2,
+       0.7
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p4d",
+   "autor": "usuario",
+   "produto": "p4",
+   "say": "agora ele pode brincar, organizando seus brinquedos com a sua retroescavadeira.",
+   "partes": [
+    [
+     "agora ele pode brincar,\norganizando seus brinquedos",
+     [
+      [
+       "34145",
+       2,
+       0.3
+      ],
+      [
+       "45164",
+       2,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "com a sua retroescavadeira.",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
   }
  ]
 }

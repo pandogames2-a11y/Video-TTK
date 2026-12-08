@@ -98,3 +98,10 @@ Qualidades (minhas, curtas, pelo anúncio/foto): "São 5 panelas com tampa de vi
 Cenas: 21304 mãe/avó conversando → 5383 avó abraçada pela neta → foto das panelas → 49231 legumes na frigideira no fogo →
 42910 omelete virando → 14530 ovo frito → 41112 chocolate → 3806 almôndegas no molho → 42148 mesa de Natal → 42909 ovo na frigideira → foto → 47555 refogado no fogão.
 - (08/12) Cantinho maior (miniatura 145 px, nome 38, código 56) — o usuário não tinha visto o código do kit e do fone.
+
+### Presente 4 — caminhão (08/12/2026)
+Texto do usuário: "Já para aquele seu priminho pequenininho que fica pintando de giz a parede da sua tia, esse caminhão de controle
+remoto é uma ótima opção. Em vez de ele dar uma de Picasso e dar trabalho para sua tia, agora ele pode brincar organizando seus
+brinquedos com a sua retroescavadeira." (sem qualidades minhas desta vez — ofereci uma frase, esperando ele dizer se quer)
+Cenas: 4569 menino sorrindo com brinquedo → 15163 mãozinhas pintando com tinta → foto do caminhão → 45147 tinta no papel →
+32155 menina desenhando na mesa com a mãe atrás → 34145 menino no meio de um monte de peças → 45164 carrinho de controle → foto.
