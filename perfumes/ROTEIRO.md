@@ -57,3 +57,10 @@ Calma, que nesse vídeo eu vou te ajudar. 5 presentes de Natal que sua família 
 Cenas (Mixkit): 44562 árvore de Natal em casa → 4713 pessoa procurando no notebook → 14839 entregando presente
 → 100608 presentes com pisca-pisca → 42063 mãe dando presente pra filha → 46407 árvore com presentes.
 **"5 presentes de Natal…" vira TÍTULO no centro da tela** (versão aprovada 08/12: "5" grande e "PRESENTES DE NATAL" em **amarelo**, "QUE SUA FAMÍLIA VAI ADORAR" menor em branco; palavras entram com pulinho, fundo escurece um pouco; **sem estrela e sem brilho** — testados e o usuário pediu pra tirar; sem legenda embaixo nessa frase). Prévia: `python3 preview_abertura.py` → `abertura_previa.mp4` (voz provisória Piper em `audio/f1..3.wav`, 10 s).
+
+## PRODUTOS DO USUÁRIO (08/12/2026) — os "5 presentes" não são só perfumes
+| Nº | Produto (como aparece na tela) | Código Mercado Livre | Link de afiliado | Foto |
+|---|---|---|---|---|
+| 1 | KIT DE FERRAMENTAS 122 PEÇAS (Kit Jogo de Ferramentas Completo 122 peças, maleta TBNT13 The Black Tools) | `2JUBS1-RVQT` | https://meli.la/2gzzqoA | `produtos/p1_ferramentas.png` (recortada do print com `recorta_produto.py`) |
+
+Canto da tela (teste `produtos/teste_canto_p1.jpg`): miniatura + nome + "CÓDIGO NO MERCADO LIVRE:" + código em amarelo.
