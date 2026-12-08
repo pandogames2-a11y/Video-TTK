@@ -222,6 +222,108 @@
      ]
     ]
    ]
+  },
+  {
+   "id": "p2a",
+   "autor": "usuario",
+   "produto": "p2",
+   "say": "Agora, para aquele primo quieto e introvertido, que fica no quarto só comendo a ceia de Natal antes do horário,",
+   "partes": [
+    [
+     "Agora, para aquele primo\nquieto e introvertido,",
+     [
+      [
+       "43526",
+       2,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "que fica no quarto",
+     [
+      [
+       "13168",
+       2,
+       0.3
+      ]
+     ]
+    ],
+    [
+     "só comendo a ceia de Natal\nantes do horário,",
+     [
+      [
+       "36423",
+       2,
+       0.5
+      ],
+      [
+       "36426",
+       3,
+       0.35
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p2b",
+   "autor": "usuario",
+   "produto": "p2",
+   "say": "esse fone é a melhor escolha possível.",
+   "partes": [
+    [
+     "esse fone é a melhor\nescolha possível.",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p2c",
+   "autor": "claude",
+   "produto": "p2",
+   "say": "Sem fio, com Bluetooth e microfone pra atender ligação.",
+   "partes": [
+    [
+     "Sem fio, com Bluetooth e\nmicrofone pra atender ligação.",
+     [
+      [
+       "52121",
+       1,
+       0.35
+      ],
+      [
+       "4842",
+       2,
+       0.65
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p2d",
+   "autor": "claude",
+   "produto": "p2",
+   "say": "E vem num estojinho que carrega o fone e cabe no bolso.",
+   "partes": [
+    [
+     "E vem num estojinho que\ncarrega o fone e cabe no bolso.",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
   }
  ]
 }

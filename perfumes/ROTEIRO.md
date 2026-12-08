@@ -78,3 +78,11 @@ Qualidades (escritas por mim a pedido do usuário; versão curta aprovada em 08/
 `roteiro.json` (falas com `say` falado, partes = pedaço de legenda + cenas `[clipe, início, posição_do_corte]`, `PROD` = foto grande
 do produto em fundo escuro com zoom lento; `produto` liga o cantinho com miniatura + nome + código) → `python3 build_previa.py presentes_previa.mp4`.
 Voz provisória Piper em `audio/<id>.wav` (refeita só quando o texto muda).
+
+### Presente 2 — fone (08/12/2026)
+Texto do usuário: "Agora, para aquele primo quieto e introvertido que fica no quarto só comendo a ceia de Natal antes do horário,
+esse fone é a melhor escolha possível."
+Qualidades (escritas por mim a pedido do usuário, curtas, só o que o anúncio diz): "Sem fio, com Bluetooth e microfone pra atender
+ligação. E vem num estojinho que carrega o fone e cabe no bolso."
+Cenas: 43526 rapaz no quarto escuro jogando → 13168 deitado no celular → 36423/36426 comendo petisco → foto do fone →
+52121 moça pondo o fone no ouvido → 4842 rapaz ouvindo música → foto do fone.
