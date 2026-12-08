@@ -324,6 +324,181 @@
      ]
     ]
    ]
+  },
+  {
+   "id": "p2e",
+   "autor": "usuario",
+   "produto": "p2",
+   "say": "E o melhor: ele tá saindo por menos de vinte reais, no grupo de promoções que tá na minha bio.",
+   "partes": [
+    [
+     "E o melhor: ele tá saindo\npor menos de R$ 20,",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "no grupo de promoções\nque tá na minha bio.",
+     [
+      [
+       "4842",
+       5,
+       0.65
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p3a",
+   "autor": "usuario",
+   "produto": "p3",
+   "say": "Agora, este aqui é perfeito para sua mãe, para sua tia, até mesmo para sua avó.",
+   "partes": [
+    [
+     "Agora, este aqui é perfeito\npara sua mãe, para sua tia,",
+     [
+      [
+       "21304",
+       2,
+       0.45
+      ]
+     ]
+    ],
+    [
+     "até mesmo para sua avó.",
+     [
+      [
+       "5383",
+       2,
+       0.6
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p3b",
+   "autor": "usuario",
+   "produto": "p3",
+   "say": "Um jogo de panelas antiaderente, que além de não deixar aqueles pedacinhos pretos cancerígenos na comida, ela ainda não gruda.",
+   "partes": [
+    [
+     "Um jogo de panelas antiaderente,",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "que além de não deixar aqueles pedacinhos\npretos cancerígenos na comida,",
+     [
+      [
+       "49231",
+       2,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "ela ainda não gruda.",
+     [
+      [
+       "42910",
+       2,
+       0.3
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p3c",
+   "autor": "usuario",
+   "produto": "p3",
+   "say": "Pode fazer um ovo, pode fazer brigadeiro, e pode fazer qualquer tipo de alimento para essa ceia de Natal, que não vai ter grudado.",
+   "partes": [
+    [
+     "Pode fazer um ovo,",
+     [
+      [
+       "14530",
+       2,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "pode fazer brigadeiro,",
+     [
+      [
+       "41112",
+       3,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "e pode fazer qualquer tipo de alimento\npara essa ceia de Natal,",
+     [
+      [
+       "3806",
+       2,
+       0.5
+      ],
+      [
+       "42148",
+       2,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "que não vai ter grudado.",
+     [
+      [
+       "42909",
+       4,
+       0.4
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p3d",
+   "autor": "claude",
+   "produto": "p3",
+   "say": "São cinco panelas com tampa de vidro, pra ver a comida sem abrir, e ainda vem com três utensílios.",
+   "partes": [
+    [
+     "São 5 panelas com tampa de vidro,\npra ver a comida sem abrir,",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "e ainda vem com 3 utensílios.",
+     [
+      [
+       "47555",
+       2,
+       0.5
+      ]
+     ]
+    ]
+   ]
   }
  ]
 }

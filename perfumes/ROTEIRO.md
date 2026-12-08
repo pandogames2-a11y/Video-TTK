@@ -86,3 +86,14 @@ Qualidades (escritas por mim a pedido do usuário, curtas, só o que o anúncio 
 ligação. E vem num estojinho que carrega o fone e cabe no bolso."
 Cenas: 43526 rapaz no quarto escuro jogando → 13168 deitado no celular → 36423/36426 comendo petisco → foto do fone →
 52121 moça pondo o fone no ouvido → 4842 rapaz ouvindo música → foto do fone.
+Acréscimo do usuário no fone: "E o melhor: ele tá saindo por menos de R$ 20, no grupo de promoções que tá na minha bio."
+(o print do anúncio mostrava R$ 20,95 — avisei para conferir o preço no grupo antes de postar).
+
+### Presente 3 — panelas (08/12/2026)
+Texto do usuário: "Agora este aqui é perfeito para sua mãe, para sua tia, até mesmo para sua avó. Um jogo de panelas antiaderente
+que além de não deixar aqueles pedacinhos pretos cancerígenos na comida, ela ainda não gruda. Pode fazer um ovo, pode fazer
+brigadeiro e pode fazer qualquer tipo de alimento para essa ceia de Natal que não vai ter grudado."
+(avisei: "cancerígenos" é uma afirmação de saúde arriscada em anúncio; sugeri tirar a palavra — esperando a decisão dele.)
+Qualidades (minhas, curtas, pelo anúncio/foto): "São 5 panelas com tampa de vidro, pra ver a comida sem abrir, e ainda vem com 3 utensílios."
+Cenas: 21304 mãe/avó conversando → 5383 avó abraçada pela neta → foto das panelas → 49231 legumes na frigideira no fogo →
+42910 omelete virando → 14530 ovo frito → 41112 chocolate → 3806 almôndegas no molho → 42148 mesa de Natal → 42909 ovo na frigideira → foto → 47555 refogado no fogão.
