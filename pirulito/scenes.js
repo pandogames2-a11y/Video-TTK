@@ -69,7 +69,7 @@ function shadowHead(id) { // cabeça do homem misterioso: só a silhueta (o rost
 }
 async function loadCast() {
   await loadFace('ney', 'FOTO DO|MENINO NEY'); await loadFace('cocielo', 'FOTO DO|JÚLIO COCIELO');
-  drawnHead('amigo', '#e0ac69', '#2b1b10'); drawnHead('pai', '#f1c27d', '#5a3b22', { beard: 1, angry: 1 });
+  await loadFace('amigo', 'FOTO DO|AMIGO'); drawnHead('pai', '#f1c27d', '#5a3b22', { beard: 1, angry: 1 });
   drawnHead('tia', '#c68642', '#2b1b10', { long: 1 }); drawnHead('carteiro', '#ffdbac', '#7a4a2a');
   for (const [id, sk, hr, o] of FOLK) drawnHead(id, sk, hr, o);
   shadowHead('sombra');
