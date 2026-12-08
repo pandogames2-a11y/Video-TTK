@@ -105,3 +105,10 @@ remoto é uma ótima opção. Em vez de ele dar uma de Picasso e dar trabalho pa
 brinquedos com a sua retroescavadeira." (sem qualidades minhas desta vez — ofereci uma frase, esperando ele dizer se quer)
 Cenas: 4569 menino sorrindo com brinquedo → 15163 mãozinhas pintando com tinta → foto do caminhão → 45147 tinta no papel →
 32155 menina desenhando na mesa com a mãe atrás → 34145 menino no meio de um monte de peças → 45164 carrinho de controle → foto.
+
+### Presente 5 — camisa do Palmeiras (08/12/2026)
+Texto do usuário: "E por último, mas não menos importante, para aquele seu tio do pavê, que agora que o Palmeiras ganhou mais uma
+Libertadores, fica gritando tetra por tudo que é lugar. Essa camisa do Verdão vai deixar ele pulando de alegria."
+(conferido: o Palmeiras ganhou a Libertadores 2026 em 28/11/2026, 1x0 no Estudiantes — é o tetra.)
+Cenas: 5824 mesa de Natal → 12851 tio no sofá → 4064 fogos → 33581 homem gritando gol na sala → foto da camisa → 12851 família comemorando.
+Falta: o FINAL do vídeo (chamada pro grupo / comentários).

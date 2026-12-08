@@ -606,6 +606,77 @@
      ]
     ]
    ]
+  },
+  {
+   "id": "p5a",
+   "autor": "usuario",
+   "produto": "p5",
+   "say": "E por último, mas não menos importante, para aquele seu tio do pavê, que agora que o Palmeiras ganhou mais uma Libertadores, fica gritando tetra por tudo que é lugar,",
+   "partes": [
+    [
+     "E por último, mas não\nmenos importante,",
+     [
+      [
+       "5824",
+       2,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "para aquele seu tio do pavê,",
+     [
+      [
+       "12851",
+       2,
+       0.8
+      ]
+     ]
+    ],
+    [
+     "que agora que o Palmeiras\nganhou mais uma Libertadores,",
+     [
+      [
+       "4064",
+       2,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "fica gritando tetra\npor tudo que é lugar,",
+     [
+      [
+       "33581",
+       1,
+       0.6
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p5b",
+   "autor": "usuario",
+   "produto": "p5",
+   "say": "essa camisa do Verdão vai deixar ele pulando de alegria.",
+   "partes": [
+    [
+     "essa camisa do Verdão vai deixar\nele pulando de alegria.",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ],
+      [
+       "12851",
+       6,
+       0.5
+      ]
+     ]
+    ]
+   ]
   }
  ]
 }
