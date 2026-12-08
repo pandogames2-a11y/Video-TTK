@@ -39,7 +39,7 @@ def circ(r):
     return (f"m {r} 0 b {r+k} 0 {2*r} {r-k} {2*r} {r} b {2*r} {r+k} {r+k} {2*r} {r} {2*r} "
             f"b {r-k} {2*r} 0 {r+k} 0 {r} b 0 {r-k} {r-k} 0 {r} 0")
 # brilho de fundo, como uma lanterna ligada lá atrás (halo largo + miolo claro), pulsando de leve
-for r, bl, al, col in ((470, 140, "A8", "&H60C8FF&"), (230, 90, "60", "&HC0F0FF&"), (90, 45, "30", "&HFFFFFF&")):
+for r, bl, al, col in ((680, 230, "A0", "&H70D0FF&"), (440, 200, "B8", "&H90E0FF&")):
     ev.append(f"Dialogue: 1,{ts(ta)},{ts(END)},Star,,0,0,0,,{{\\an5\\pos(540,930)\\blur{bl}\\1c{col}\\alpha&HFF&"
               f"\\t(0,500,\\alpha&H{al}&)\\t(500,{int((END-ta)*1000)},\\fscx112\\fscy112)\\p1}}{circ(r)}{{\\p0}}")
 ev.append(f"Dialogue: 2,{ts(ta)},{ts(END)},Num,,0,0,0,,{{\\pos(540,760)}}" + W(0) + "5")
