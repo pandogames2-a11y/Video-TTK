@@ -60,7 +60,6 @@ for k in range(int((SCN['room']['t1'] - SCN['room']['t0']) / .5)): tick(SCN['roo
 pop(wt('pegou', 'room'), .15); suck(wt('enfiou', 'room') + .1, .3); chime(wt('chupar', 'room'))
 # chama + voz
 whoosh(wt('chama', 'flame') - .1, .8, .3); crackle(wt('chama', 'flame'), SCN['voice']['t1'] - wt('chama', 'flame'), .05)
-whisper(wt('voz', 'flame') - .2, SCN['voice']['t1'] - wt('voz', 'flame') + .2, .05)
 pop(wt('campo', 'voice') - .2, .2)
 # sai pela janela
 chime(wt('sapato', 'window')); whoosh(wt('janela', 'window') - .3, .6, .25); thud(wt('janela', 'window') + .6, .4)
