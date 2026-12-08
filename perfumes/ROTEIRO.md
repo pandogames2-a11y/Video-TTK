@@ -72,9 +72,7 @@ Canto da tela (teste `produtos/teste_canto_p1.jpg`): miniatura + nome + "CÓDIGO
 ### Presente 1 — kit de ferramentas (08/12/2026)
 Texto do usuário: "Sabe quando seu pai ou seu tio tem a ideia de mudar alguma coisa da casa, como mudar o armário de lugar
 ou fazer uma pilastra no meio da sala aleatoriamente, todo final de semana? Pois esse kit de ferramentas é perfeito pra isso."
-Qualidades (o usuário pediu que **eu** escrevesse; só o que o anúncio diz): "São 122 peças numa maleta só. Tem martelo, alicate,
-trena, chaves de fenda, 30 bits e 9 soquetes, pra parafusos de vários tamanhos. Tudo organizado, fácil de guardar e de levar pra
-qualquer canto da casa. E é um dos kits mais vendidos do Mercado Livre, com nota 4,9."
+Qualidades (escritas por mim a pedido do usuário; versão curta aprovada em 08/12, sem "mais vendidos"): "São 122 peças numa maleta só. Martelo, alicate, trena, bits e soquetes, tudo organizado e fácil de levar."
 
 ## Como montar a prévia (vale para o vídeo todo)
 `roteiro.json` (falas com `say` falado, partes = pedaço de legenda + cenas `[clipe, início, posição_do_corte]`, `PROD` = foto grande

@@ -1,36 +1,227 @@
 {
  "produtos": {
-  "p1": {"nome": "KIT DE FERRAMENTAS 122 PEÇAS", "codigo": "2JUBS1-RVQT", "foto": "produtos/p1_ferramentas.png"},
-  "p2": {"nome": "FONE BLUETOOTH A6S", "codigo": "2JUBS1-UVSL", "foto": "produtos/p2_fone.png"},
-  "p3": {"nome": "JOGO DE PANELAS 5 PEÇAS", "codigo": "2JUBS1-VEY2", "foto": "produtos/p3_panelas.png"},
-  "p4": {"nome": "CAMINHÃO ESCAVADEIRA DE CONTROLE REMOTO", "codigo": "2JUBS1-T3UD", "foto": "produtos/p4_caminhao.png"},
-  "p5": {"nome": "CAMISA DO PALMEIRAS 2026/27", "codigo": "2JUBS1-B3SD", "foto": "produtos/p5_camisa.png"}
+  "p1": {
+   "nome": "KIT DE FERRAMENTAS 122 PEÇAS",
+   "codigo": "2JUBS1-RVQT",
+   "foto": "produtos/p1_ferramentas.png"
+  },
+  "p2": {
+   "nome": "FONE BLUETOOTH A6S",
+   "codigo": "2JUBS1-UVSL",
+   "foto": "produtos/p2_fone.png"
+  },
+  "p3": {
+   "nome": "JOGO DE PANELAS 5 PEÇAS",
+   "codigo": "2JUBS1-VEY2",
+   "foto": "produtos/p3_panelas.png"
+  },
+  "p4": {
+   "nome": "CAMINHÃO ESCAVADEIRA DE CONTROLE REMOTO",
+   "codigo": "2JUBS1-T3UD",
+   "foto": "produtos/p4_caminhao.png"
+  },
+  "p5": {
+   "nome": "CAMISA DO PALMEIRAS 2026/27",
+   "codigo": "2JUBS1-B3SD",
+   "foto": "produtos/p5_camisa.png"
+  }
  },
  "falas": [
-  {"id": "ab1", "autor": "usuario", "say": "Natal chegando e você ainda não sabe o que vai dar pra quem você tirou no amigo secreto?",
-   "partes": [["Natal chegando e você ainda\nnão sabe o que vai dar", [["44562",4,0.5,0.35],["4713",2,0.5]]],
-              ["pra quem você tirou\nno amigo secreto?", [["14839",3,0.5]]]]},
-  {"id": "ab2", "autor": "usuario", "say": "Calma, que nesse vídeo eu vou te ajudar.",
-   "partes": [["Calma, que nesse vídeo\neu vou te ajudar.", [["100608",1,0.5]]]]},
-  {"id": "ab3", "autor": "usuario", "say": "Cinco presentes de Natal que sua família vai adorar.", "titulo": true,
-   "partes": [["", [["42063",1,0.8,0.6],["46407",3,0.5]]]]},
-
-  {"id": "p1a", "autor": "usuario", "produto": "p1",
+  {
+   "id": "ab1",
+   "autor": "usuario",
+   "say": "Natal chegando e você ainda não sabe o que vai dar pra quem você tirou no amigo secreto?",
+   "partes": [
+    [
+     "Natal chegando e você ainda\nnão sabe o que vai dar",
+     [
+      [
+       "44562",
+       4,
+       0.5,
+       0.35
+      ],
+      [
+       "4713",
+       2,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "pra quem você tirou\nno amigo secreto?",
+     [
+      [
+       "14839",
+       3,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ab2",
+   "autor": "usuario",
+   "say": "Calma, que nesse vídeo eu vou te ajudar.",
+   "partes": [
+    [
+     "Calma, que nesse vídeo\neu vou te ajudar.",
+     [
+      [
+       "100608",
+       1,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ab3",
+   "autor": "usuario",
+   "say": "Cinco presentes de Natal que sua família vai adorar.",
+   "titulo": true,
+   "partes": [
+    [
+     "",
+     [
+      [
+       "42063",
+       1,
+       0.8,
+       0.6
+      ],
+      [
+       "46407",
+       3,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p1a",
+   "autor": "usuario",
+   "produto": "p1",
    "say": "Sabe quando seu pai ou seu tio tem a ideia de mudar alguma coisa da casa, como mudar o armário de lugar, ou fazer uma pilastra no meio da sala, aleatoriamente, todo final de semana?",
-   "partes": [["Sabe quando seu pai ou seu tio tem\na ideia de mudar alguma coisa da casa,", [["5804",2,0.55]]],
-              ["como mudar o armário de lugar", [["15853",4,0.8]]],
-              ["ou fazer uma pilastra no meio\nda sala, aleatoriamente,", [["5710",1,0.6]]],
-              ["todo final de semana?", [["44864",3,0.75]]]]},
-  {"id": "p1b", "autor": "usuario", "produto": "p1", "say": "Pois esse kit de ferramentas é perfeito pra isso.",
-   "partes": [["Pois esse kit de ferramentas\né perfeito pra isso.", [["PROD",0,0.5]]]]},
-  {"id": "p1c", "autor": "claude", "produto": "p1", "say": "São cento e vinte e duas peças numa maleta só.",
-   "partes": [["São 122 peças\nnuma maleta só.", [["PROD",0,0.5]]]]},
-  {"id": "p1d", "autor": "claude", "produto": "p1", "say": "Tem martelo, alicate, trena, chaves de fenda, trinta bits e nove soquetes, pra parafusos de vários tamanhos.",
-   "partes": [["Tem martelo, alicate, trena,\nchaves de fenda,", [["1445",2,0.45],["44864",8,0.75]]],
-              ["30 bits e 9 soquetes, pra\nparafusos de vários tamanhos.", [["39692",1,0.5],["44858",2,0.35]]]]},
-  {"id": "p1e", "autor": "claude", "produto": "p1", "say": "Tudo organizado, fácil de guardar e de levar pra qualquer canto da casa.",
-   "partes": [["Tudo organizado, fácil de guardar\ne de levar pra qualquer canto da casa.", [["47082",3,0.5],["775",2,0.5]]]]},
-  {"id": "p1f", "autor": "claude", "produto": "p1", "say": "E é um dos kits mais vendidos do Mercado Livre, com nota quatro vírgula nove.",
-   "partes": [["E é um dos kits mais vendidos do\nMercado Livre, com nota 4,9.", [["PROD",0,0.5]]]]}
+   "partes": [
+    [
+     "Sabe quando seu pai ou seu tio tem\na ideia de mudar alguma coisa da casa,",
+     [
+      [
+       "5804",
+       2,
+       0.55
+      ]
+     ]
+    ],
+    [
+     "como mudar o armário de lugar",
+     [
+      [
+       "15853",
+       4,
+       0.8
+      ]
+     ]
+    ],
+    [
+     "ou fazer uma pilastra no meio\nda sala, aleatoriamente,",
+     [
+      [
+       "5710",
+       1,
+       0.6
+      ]
+     ]
+    ],
+    [
+     "todo final de semana?",
+     [
+      [
+       "44864",
+       3,
+       0.75
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p1b",
+   "autor": "usuario",
+   "produto": "p1",
+   "say": "Pois esse kit de ferramentas é perfeito pra isso.",
+   "partes": [
+    [
+     "Pois esse kit de ferramentas\né perfeito pra isso.",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p1c",
+   "autor": "claude",
+   "produto": "p1",
+   "say": "São cento e vinte e duas peças numa maleta só.",
+   "partes": [
+    [
+     "São 122 peças\nnuma maleta só.",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p1d",
+   "autor": "claude",
+   "produto": "p1",
+   "say": "Martelo, alicate, trena, bits e soquetes, tudo organizado e fácil de levar.",
+   "partes": [
+    [
+     "Martelo, alicate, trena,\nbits e soquetes,",
+     [
+      [
+       "44864",
+       3,
+       0.75
+      ],
+      [
+       "1445",
+       2,
+       0.45
+      ],
+      [
+       "39692",
+       1,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "tudo organizado\ne fácil de levar.",
+     [
+      [
+       "47082",
+       3,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  }
  ]
 }
