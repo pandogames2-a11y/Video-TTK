@@ -9,6 +9,8 @@ FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 PIPER = "../tts/vits-piper-pt_BR-faber-medium/pt_BR-faber-medium"
 GAP = 0.3
 OUT = sys.argv[1] if len(sys.argv) > 1 else "previa.mp4"
+VERSAO = os.environ.get("VERSAO", "tiktok")
+R["falas"] = [f for f in R["falas"] if f.get("versao", VERSAO) == VERSAO]
 
 def dur(f): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
 def ts(x): return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
@@ -59,12 +61,39 @@ def prod_card(pid):
     bg = bg.convert("RGBA"); bg.alpha_composite(sh); bg.alpha_composite(ph, ((W-ph.width)//2, 860-ph.height//2))
     bg.convert("RGB").save(out); return out
 
+def final_card():
+    out = f"{T}/final_{VERSAO}.png"
+    W,H = 1080,1920; bg = Image.new("RGB",(W,H),(16,20,32)); d = ImageDraw.Draw(bg)
+    for r in range(1000,0,-8):
+        c = int(16 + 34*(1-r/1000)); d.ellipse([W/2-r, 820-r, W/2+r, 820+r], fill=(c, c+8, c+20))
+    from PIL import ImageFont
+    F = lambda n: ImageFont.truetype(FONT, n)
+    def ctext(y, txt, size, fill, stroke=6):
+        f = F(size); w = d.textlength(txt, font=f)
+        d.text(((W-w)/2, y), txt, font=f, fill=fill, stroke_width=stroke, stroke_fill=(0,0,0))
+    ctext(200, "OS 5 PRESENTES", 92, (255,212,0))
+    pos = [(200,470),(540,470),(880,470),(370,820),(710,820)]
+    for (cx,cy),pid in zip(pos, ["p1","p2","p3","p4","p5"]):
+        ph = Image.open(R["produtos"][pid]["foto"]).convert("RGBA"); k = min(270/ph.width, 270/ph.height)
+        ph = ph.resize((int(ph.width*k), int(ph.height*k)), Image.LANCZOS)
+        d.rounded_rectangle([cx-155, cy-150, cx+155, cy+200], radius=28, fill=(255,255,255))
+        bg.paste(ph, (cx-ph.width//2, cy-ph.height//2-10), ph)
+        f = F(34); code = R["produtos"][pid]["codigo"]; w = d.textlength(code, font=f)
+        d.text((cx-w/2, cy+148), code, font=f, fill=(20,20,20))
+    if VERSAO == "ig":
+        d.rounded_rectangle([110,1110,970,1290], radius=40, fill=(255,212,0))
+        ctext(1135, "COMENTA", 56, (20,20,20), 0); ctext(1195, "\"EU QUERO\"", 72, (20,20,20), 0)
+    else:
+        d.rounded_rectangle([110,1110,970,1290], radius=40, fill=(255,212,0))
+        ctext(1135, "LINKS NO GRUPO DA BIO", 58, (20,20,20), 0); ctext(1205, "TELEGRAM  •  WHATSAPP", 52, (20,20,20), 0)
+    bg.save(out); return out
+
 # 4) cada cena vira um pedaço de vídeo vertical
 parts = []
 for k,((cid, ss, cx, *rest), a, b, pid) in enumerate(scenes):
     out = f"{T}/s{k:03d}.mp4"; L = max(b - a, 0.1)
-    if cid == "PROD":
-        img = prod_card(pid); fr = int(L*30)+2
+    if cid in ("PROD", "FINAL"):
+        img = prod_card(pid) if cid == "PROD" else final_card(); fr = int(L*30)+2
         cmd = ["ffmpeg","-y","-v","error","-loop","1","-i",img,"-t",f"{L:.3f}","-vf",
                f"zoompan=z='1+0.06*on/{fr}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30,fade=t=in:st=0:d=0.2"]
     else:

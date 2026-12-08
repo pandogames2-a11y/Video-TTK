@@ -677,6 +677,90 @@
      ]
     ]
    ]
+  },
+  {
+   "id": "p5c",
+   "autor": "claude",
+   "produto": "p5",
+   "say": "É o modelo torcedor 2026/27, da Puma, verdinha, com a gola listrada e detalhes em vermelho nas laterais.",
+   "partes": [
+    [
+     "É o modelo torcedor\n2026/27, da Puma,",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "verdinha, com a gola listrada e\ndetalhes em vermelho nas laterais.",
+     [
+      [
+       "PROD",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fim_tt",
+   "versao": "tiktok",
+   "autor": "usuario",
+   "say": "Todos esses produtos estão disponíveis no grupo de promoções do Telegram e do WhatsApp, que tá na bio do meu perfil.",
+   "partes": [
+    [
+     "Todos esses produtos estão disponíveis\nno grupo de promoções",
+     [
+      [
+       "FINAL",
+       0,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "do Telegram e do WhatsApp,\nque tá na bio do meu perfil.",
+     [
+      [
+       "FINAL",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fim_ig",
+   "versao": "ig",
+   "autor": "usuario",
+   "say": "Gostou de algum desses presentes? Comenta eu quero, que eu te mando os produtos na sua DM.",
+   "partes": [
+    [
+     "Gostou de algum desses presentes?",
+     [
+      [
+       "FINAL",
+       0,
+       0.5
+      ]
+     ]
+    ],
+    [
+     "Comenta \"eu quero\", que eu te\nmando os produtos na sua DM.",
+     [
+      [
+       "FINAL",
+       0,
+       0.5
+      ]
+     ]
+    ]
+   ]
   }
  ]
 }

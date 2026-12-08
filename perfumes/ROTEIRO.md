@@ -112,3 +112,10 @@ Libertadores, fica gritando tetra por tudo que é lugar. Essa camisa do Verdão 
 (conferido: o Palmeiras ganhou a Libertadores 2026 em 28/11/2026, 1x0 no Estudiantes — é o tetra.)
 Cenas: 5824 mesa de Natal → 12851 tio no sofá → 4064 fogos → 33581 homem gritando gol na sala → foto da camisa → 12851 família comemorando.
 Falta: o FINAL do vídeo (chamada pro grupo / comentários).
+Qualidades da camisa (minhas, a pedido do usuário): "É o modelo torcedor 2026/27, da Puma, verdinha, com a gola listrada e detalhes em vermelho nas laterais."
+
+### FINAL — duas versões (pedido do usuário, 08/12/2026)
+- **TikTok** (`fim_tt`): "Todos esses produtos estão disponíveis no grupo de promoções do Telegram e do WhatsApp, que tá na bio do meu perfil."
+  Tela final: "OS 5 PRESENTES" + as 5 fotos com os códigos + selo amarelo "LINKS NO GRUPO DA BIO / TELEGRAM • WHATSAPP".
+- **Instagram/Facebook** (`fim_ig`): "Gostou de algum desses presentes? Comenta eu quero, que eu te mando os produtos na sua DM." Selo "COMENTA "EU QUERO"".
+- Montar: `python3 build_previa.py presentes_tiktok_previa.mp4` e `VERSAO=ig python3 build_previa.py presentes_instagram_facebook_previa.mp4`.
