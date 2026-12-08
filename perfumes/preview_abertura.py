@@ -34,14 +34,6 @@ ev = []
 ta = caps[-1][0]; caps = caps[:-1]
 W = lambda d: "{\\alpha&HFF&\\fscx60\\fscy60\\t(%d,%d,\\alpha&H00&\\fscx108\\fscy108)\\t(%d,%d,\\fscx100\\fscy100)}" % (d, d+180, d+180, d+300)
 ev.append(f"Dialogue: 0,{ts(ta)},{ts(END)},Dim,,0,0,0,,{{\\fad(250,0)\\p1}}m 0 0 l 1080 0 1080 1920 0 1920{{\\p0}}")
-def circ(r):
-    k = r*0.5523
-    return (f"m {r} 0 b {r+k} 0 {2*r} {r-k} {2*r} {r} b {2*r} {r+k} {r+k} {2*r} {r} {2*r} "
-            f"b {r-k} {2*r} 0 {r+k} 0 {r} b 0 {r-k} {r-k} 0 {r} 0")
-# brilho de fundo, como uma lanterna ligada lá atrás (halo largo + miolo claro), pulsando de leve
-for r, bl, al, col in ((680, 230, "A0", "&H70D0FF&"), (440, 200, "B8", "&H90E0FF&")):
-    ev.append(f"Dialogue: 1,{ts(ta)},{ts(END)},Star,,0,0,0,,{{\\an5\\pos(540,930)\\blur{bl}\\1c{col}\\alpha&HFF&"
-              f"\\t(0,500,\\alpha&H{al}&)\\t(500,{int((END-ta)*1000)},\\fscx112\\fscy112)\\p1}}{circ(r)}{{\\p0}}")
 ev.append(f"Dialogue: 2,{ts(ta)},{ts(END)},Num,,0,0,0,,{{\\pos(540,760)}}" + W(0) + "5")
 ev.append(f"Dialogue: 2,{ts(ta)},{ts(END)},Tit,,0,0,0,,{{\\pos(540,960)}}" + W(250) + "PRESENTES " + W(480) + "DE NATAL")
 ev.append(f"Dialogue: 2,{ts(ta)},{ts(END)},Sub,,0,0,0,,{{\\pos(540,1090)}}" + W(800) + "QUE SUA FAMÍLIA " + W(1150) + "VAI ADORAR")
@@ -62,9 +54,9 @@ PlayResY: 1920
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Inter Display,66,&H0000D4FF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,400,1
 Style: Dim,Inter Display,10,&H70000000,&H70000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: Num,Inter Display,300,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,10,4,5,0,0,0,1
+Style: Num,Inter Display,300,&H0000D4FF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,10,4,5,0,0,0,1
 Style: Star,Inter Display,10,&H0000D4FF,&H0000D4FF,&H0000A0FF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: Tit,Inter Display,108,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,8,4,5,0,0,0,1
+Style: Tit,Inter Display,108,&H0000D4FF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,8,4,5,0,0,0,1
 Style: Sub,Inter Display,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,5,0,0,0,1
 
 [Events]
