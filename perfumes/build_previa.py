@@ -98,9 +98,9 @@ for pid, a, b in prods: blocks[pid] = (min(a, blocks.get(pid,(a,b))[0]), max(b, 
 thumbs = []
 for pid,(a,b) in blocks.items():
     P = R["produtos"][pid]
-    ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},Nome,,0,0,0,,{{\\pos(178,88)\\fad(200,200)}}{P['nome']}")
-    ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},Mini,,0,0,0,,{{\\pos(178,134)\\fad(200,200)}}CÓDIGO NO MERCADO LIVRE:")
-    ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},Cod,,0,0,0,,{{\\pos(178,166)\\fad(200,200)}}{P['codigo']}")
+    ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},Nome,,0,0,0,,{{\\pos(204,84)\\fad(200,200)}}{P['nome']}")
+    ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},Mini,,0,0,0,,{{\\pos(204,134)\\fad(200,200)}}CÓDIGO NO MERCADO LIVRE:")
+    ev.append(f"Dialogue: 4,{ts(a)},{ts(b)},Cod,,0,0,0,,{{\\pos(204,166)\\fad(200,200)}}{P['codigo']}")
     thumbs.append((P["foto"], a, b))
 open(f"{T}/cap.ass","w").write("""[Script Info]
 ScriptType: v4.00+
@@ -114,9 +114,9 @@ Style: Dim,Inter Display,10,&H70000000,&H70000000,&H00000000,&H00000000,0,0,0,0,
 Style: Num,Inter Display,300,&H0000D4FF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,10,4,5,0,0,0,1
 Style: Tit,Inter Display,108,&H0000D4FF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,8,4,5,0,0,0,1
 Style: Sub,Inter Display,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,5,0,0,0,1
-Style: Nome,Inter Display,30,&H00FFFFFF,&H00FFFFFF,&H40000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
-Style: Mini,Inter Display,24,&H20FFFFFF,&H20FFFFFF,&H40000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
-Style: Cod,Inter Display,40,&H0000D4FF,&H0000D4FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,7,0,0,0,1
+Style: Nome,Inter Display,38,&H00FFFFFF,&H00FFFFFF,&H40000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
+Style: Mini,Inter Display,28,&H20FFFFFF,&H20FFFFFF,&H40000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
+Style: Cod,Inter Display,56,&H0000D4FF,&H0000D4FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -127,7 +127,7 @@ cmd = ["ffmpeg","-y","-v","error","-i",f"{T}/bg.mp4"]
 for ph,_,_ in thumbs: cmd += ["-loop","1","-i",ph]
 fc, last = "", "0:v"
 for k,(ph,a,b) in enumerate(thumbs):
-    fc += f"[{k+1}:v]scale=120:-1,format=rgba,fade=t=in:st={a:.2f}:d=0.2:alpha=1[t{k}];[{last}][t{k}]overlay=40:70:enable='between(t,{a:.2f},{b:.2f})':shortest=1[v{k}];"
+    fc += f"[{k+1}:v]scale=145:-1,format=rgba,fade=t=in:st={a:.2f}:d=0.2:alpha=1[t{k}];[{last}][t{k}]overlay=40:70:enable='between(t,{a:.2f},{b:.2f})':shortest=1[v{k}];"
     last = f"v{k}"
 fc += f"[{last}]ass={T}/cap.ass[v];"
 na = len(thumbs) + 1

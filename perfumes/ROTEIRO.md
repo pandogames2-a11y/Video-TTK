@@ -97,3 +97,4 @@ brigadeiro e pode fazer qualquer tipo de alimento para essa ceia de Natal que n�
 Qualidades (minhas, curtas, pelo anúncio/foto): "São 5 panelas com tampa de vidro, pra ver a comida sem abrir, e ainda vem com 3 utensílios."
 Cenas: 21304 mãe/avó conversando → 5383 avó abraçada pela neta → foto das panelas → 49231 legumes na frigideira no fogo →
 42910 omelete virando → 14530 ovo frito → 41112 chocolate → 3806 almôndegas no molho → 42148 mesa de Natal → 42909 ovo na frigideira → foto → 47555 refogado no fogão.
+- (08/12) Cantinho maior (miniatura 145 px, nome 38, código 56) — o usuário não tinha visto o código do kit e do fone.
