@@ -68,3 +68,15 @@ Cenas (Mixkit): 44562 árvore de Natal em casa → 4713 pessoa procurando no not
 | 5 | CAMISA DO PALMEIRAS 2026/27 (Camisa Palmeiras 2026/27 masculina jogo torcedor, Puma, verde) | `2JUBS1-B3SD` | https://meli.la/2LVT9V6 | `produtos/p5_camisa.png` (`recorta_produto.py … 225`) |
 
 Canto da tela (teste `produtos/teste_canto_p1.jpg`): miniatura + nome + "CÓDIGO NO MERCADO LIVRE:" + código em amarelo.
+
+### Presente 1 — kit de ferramentas (08/12/2026)
+Texto do usuário: "Sabe quando seu pai ou seu tio tem a ideia de mudar alguma coisa da casa, como mudar o armário de lugar
+ou fazer uma pilastra no meio da sala aleatoriamente, todo final de semana? Pois esse kit de ferramentas é perfeito pra isso."
+Qualidades (o usuário pediu que **eu** escrevesse; só o que o anúncio diz): "São 122 peças numa maleta só. Tem martelo, alicate,
+trena, chaves de fenda, 30 bits e 9 soquetes, pra parafusos de vários tamanhos. Tudo organizado, fácil de guardar e de levar pra
+qualquer canto da casa. E é um dos kits mais vendidos do Mercado Livre, com nota 4,9."
+
+## Como montar a prévia (vale para o vídeo todo)
+`roteiro.json` (falas com `say` falado, partes = pedaço de legenda + cenas `[clipe, início, posição_do_corte]`, `PROD` = foto grande
+do produto em fundo escuro com zoom lento; `produto` liga o cantinho com miniatura + nome + código) → `python3 build_previa.py presentes_previa.mp4`.
+Voz provisória Piper em `audio/<id>.wav` (refeita só quando o texto muda).
