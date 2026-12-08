@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pirulito</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// "Nessa cidade as pessoas só podem escolher chupar ou lamber pirulito" — bonecos de palito com cabeça de foto, 2D chapado.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1080, H = 1920, INK = '#17131f';
+let TL = null, WORDS = [];
+window.FPS = 30;
+const rnd = s => { s = Math.sin(s * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const lerp = (a, b, k) => a + (b - a) * k;
+let BOIL = 0;
+const jt = k => (rnd(k * 13.7 + BOIL * 7.1) - 0.5) * 3;
+// ---------- traço ----------
+function path(pts, close) { X.beginPath(); pts.forEach(([x, y], i) => { const px = x + jt(i + x * .01), py = y + jt(i + 3 + y * .013); i ? X.lineTo(px, py) : X.moveTo(px, py); }); if (close) X.closePath(); }
+function poly(pts, fill, lw = 7) { path(pts, true); if (fill) { X.fillStyle = fill; X.fill(); } if (lw) { X.lineWidth = lw; X.strokeStyle = INK; X.lineJoin = 'round'; X.stroke(); } }
+function stroke(pts, lw, col) { path(pts); X.lineCap = 'round'; X.lineJoin = 'round'; X.lineWidth = lw; X.strokeStyle = col || INK; X.stroke(); }
+// caixa vertical no mundo (frente plana virada para a câmera), x0..x1, altura h, na profundidade z
+function wbox(x0, x1, z, h, fill, lw) { const a = proj(x0, 0, z), b = proj(x1, h, z); poly([[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]]], fill, lw); return [a, b]; }
+
+
+// ---------- legendas: uma palavra por vez ----------
+function caption(t) {
+  const w = WORDS.find(w => t >= w.t0 - .04 && t < Math.max(w.t1 + .06, w.t0 + .22)); if (!w) return;
+  const txt = w.w.replace(/[.,!?…]/g, '').toUpperCase(), p = (t - w.t0 + .04) / .12, a = Math.min(1, ease(p));
+  X.save(); X.globalAlpha = a; X.translate(540, 1520); X.scale(.9 + .1 * a, .9 + .1 * a); X.filter = `blur(${(1 - a) * 4}px)`;
+  X.font = '900 120px Arial Black, Arial'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineJoin = 'round';
+  X.lineWidth = 22; X.strokeStyle = INK; X.strokeText(txt, 0, 0); X.fillStyle = '#fff'; X.fillText(txt, 0, 0); X.restore();
+}
+
+// corte de entrada: a imagem chega de lado num chicote rápido, com rastro e clarão
+const CUT = document.createElement('canvas'); CUT.width = W; CUT.height = H;
+function cutIn(k) {
+  const e = 1 - Math.pow(1 - Math.min(1, k), 3), g = CUT.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.drawImage(C, 0, 0);
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = INK; X.fillRect(0, 0, W, H);
+  const s = 1 + (1 - e) * .35, dx = (1 - e) * 900;
+  for (let i = 5; i >= 0; i--) {
+    X.globalAlpha = i ? .16 : 1;
+    X.setTransform(s, 0, 0, s, W / 2 * (1 - s) + dx * (1 + i * .18), H / 2 * (1 - s));
+    X.drawImage(CUT, 0, 0);
+  }
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.globalAlpha = Math.pow(1 - e, 2) * .85; X.fillStyle = '#fff'; X.fillRect(0, 0, W, H); X.globalAlpha = 1;
+}
+
+window.renderFrame = function (t) {
+  NOW = t; BOIL = Math.floor(t * 10);
+  X.setTransform(1, 0, 0, 1, 0, 0); X.filter = 'none'; X.globalAlpha = 1;
+  direct(t); if (t < .5) cutIn(t / .5); caption(t);
+  X.globalAlpha = .07; X.drawImage(GRAIN, 0, 0); X.globalAlpha = 1;
+};
+const GRAIN = document.createElement('canvas'); GRAIN.width = W; GRAIN.height = H;
+(() => { const g = GRAIN.getContext('2d'), d = g.createImageData(W, H); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); })();
+
+(async () => {
+  TL = await (await fetch('timeline.json')).json(); WORDS = await (await fetch('audio/words.json')).json();
+  await loadCast();
+  window.TOTAL = TL.total; renderFrame(0); window.READY = true;
+})();
+</script>
+<script src="rua2d.js"></script>
+<script src="bonecos.js"></script>
+<script src="scenes.js"></script></body></html>
