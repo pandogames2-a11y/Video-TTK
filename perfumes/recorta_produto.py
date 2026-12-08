@@ -4,7 +4,8 @@ from PIL import Image, ImageFilter
 from scipy import ndimage
 src, out = sys.argv[1], sys.argv[2]
 im = Image.open(src).convert("RGB"); a = np.asarray(im).astype(int)
-white = (a.min(axis=2) > 235) & (np.ptp(a, axis=2) < 18)
+TH = int(sys.argv[3]) if len(sys.argv) > 3 else 235
+white = (a.min(axis=2) > TH) & (np.ptp(a, axis=2) < 18)
 lab, _ = ndimage.label(white)
 border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
 bg = np.isin(lab, list(border))
