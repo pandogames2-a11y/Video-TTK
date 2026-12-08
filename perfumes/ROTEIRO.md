@@ -49,3 +49,11 @@ Cenas sugeridas (vídeos reais grátis do Mixkit, como no vídeo do tênis):
 - Amostra: `python3 preview_cenas.py` → `amostra_cenas_perfumes.mp4` (frases de exemplo minhas até o usuário escrever o roteiro).
 - (03/12) **Miniatura do perfume ao lado do nome** no canto (provisória: frasco desenhado `thumbs_provisorios.py` → `thumbs/*.png`; trocar pelas fotos reais dos anúncios sem fundo).
 - (03/12) **Legenda letra por letra** (máquina de escrever: cada letra acende na sua vez, em ASS com `\t` de alpha; a frase não aparece formada). Na versão final, o ritmo das letras segue o tempo de cada palavra da narração.
+
+## ROTEIRO DO USUÁRIO (texto oficial — só entra o que ele escreve)
+### Abertura (08/12/2026)
+"Natal chegando e você ainda não sabe o que vai dar pra quem você tirou no amigo secreto?
+Calma, que nesse vídeo eu vou te ajudar. 5 presentes de Natal que sua família vai adorar."
+Cenas (Mixkit): 44562 árvore de Natal em casa → 4713 pessoa procurando no notebook → 14839 entregando presente
+→ 100608 presentes com pisca-pisca → 42063 mãe dando presente pra filha → 46407 árvore com presentes.
+Prévia: `python3 preview_abertura.py` → `abertura_previa.mp4` (voz provisória Piper em `audio/f1..3.wav`, 10 s).
