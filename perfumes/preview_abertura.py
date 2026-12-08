@@ -34,12 +34,14 @@ ev = []
 ta = caps[-1][0]; caps = caps[:-1]
 W = lambda d: "{\\alpha&HFF&\\fscx60\\fscy60\\t(%d,%d,\\alpha&H00&\\fscx108\\fscy108)\\t(%d,%d,\\fscx100\\fscy100)}" % (d, d+180, d+180, d+300)
 ev.append(f"Dialogue: 0,{ts(ta)},{ts(END)},Dim,,0,0,0,,{{\\fad(250,0)\\p1}}m 0 0 l 1080 0 1080 1920 0 1920{{\\p0}}")
-import math
-pts = [(400+(400 if k%2==0 else 165)*math.sin(k*math.pi/5), 400-(400 if k%2==0 else 165)*math.cos(k*math.pi/5)) for k in range(10)]
-star = "m %d %d " % pts[0] + "l " + " ".join("%d %d" % q for q in pts[1:])
-spin = int((END - ta) * 1000)
-# estrela amarela atrás do título, girando 360° (entra crescendo)
-ev.append(f"Dialogue: 1,{ts(ta)},{ts(END)},Star,,0,0,0,,{{\\an5\\pos(540,930)\\org(540,930)\\blur3\\fscx10\\fscy10\\alpha&HFF&\\t(0,300,\\fscx100\\fscy100\\alpha&H00&)\\t(0,{spin},\\frz-360)\\p1}}{star}{{\\p0}}")
+def circ(r):
+    k = r*0.5523
+    return (f"m {r} 0 b {r+k} 0 {2*r} {r-k} {2*r} {r} b {2*r} {r+k} {r+k} {2*r} {r} {2*r} "
+            f"b {r-k} {2*r} 0 {r+k} 0 {r} b 0 {r-k} {r-k} 0 {r} 0")
+# brilho de fundo, como uma lanterna ligada lá atrás (halo largo + miolo claro), pulsando de leve
+for r, bl, al, col in ((470, 140, "A8", "&H60C8FF&"), (230, 90, "60", "&HC0F0FF&"), (90, 45, "30", "&HFFFFFF&")):
+    ev.append(f"Dialogue: 1,{ts(ta)},{ts(END)},Star,,0,0,0,,{{\\an5\\pos(540,930)\\blur{bl}\\1c{col}\\alpha&HFF&"
+              f"\\t(0,500,\\alpha&H{al}&)\\t(500,{int((END-ta)*1000)},\\fscx112\\fscy112)\\p1}}{circ(r)}{{\\p0}}")
 ev.append(f"Dialogue: 2,{ts(ta)},{ts(END)},Num,,0,0,0,,{{\\pos(540,760)}}" + W(0) + "5")
 ev.append(f"Dialogue: 2,{ts(ta)},{ts(END)},Tit,,0,0,0,,{{\\pos(540,960)}}" + W(250) + "PRESENTES " + W(480) + "DE NATAL")
 ev.append(f"Dialogue: 2,{ts(ta)},{ts(END)},Sub,,0,0,0,,{{\\pos(540,1090)}}" + W(800) + "QUE SUA FAMÍLIA " + W(1150) + "VAI ADORAR")
