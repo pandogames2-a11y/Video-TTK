@@ -65,5 +65,6 @@ Cenas (Mixkit): 44562 árvore de Natal em casa → 4713 pessoa procurando no not
 | 2 | FONE BLUETOOTH TWS A6S (Fone de Ouvido Bluetooth TWS A6s, preto) | `2JUBS1-UVSL` | https://meli.la/2MKR4AD | falta (o print não chegou como arquivo; foto de fundo de mármore) |
 | 3 | JOGO DE PANELAS 5 PEÇAS (Conjunto de Panelas Caçarolas 5 peças antiaderente + 3 utensílios e tampas, Rei das Panelas) | `2JUBS1-VEY2` | https://meli.la/17jJpq3 | `produtos/p3_panelas.png` (`recorta_produto.py … 200`) |
 | 4 | CAMINHÃO ESCAVADEIRA DE CONTROLE REMOTO (MoveBrinca, RC 11 canais, escala 1:12, gira 360°, luzes e sons) | `2JUBS1-T3UD` | https://meli.la/2P5HWnX | `produtos/p4_caminhao.png` (foto do anúncio com fundo desenhado → miniatura quadrada com cantos redondos e borda branca) |
+| 5 | CAMISA DO PALMEIRAS 2026/27 (Camisa Palmeiras 2026/27 masculina jogo torcedor, Puma, verde) | `2JUBS1-B3SD` | https://meli.la/2LVT9V6 | `produtos/p5_camisa.png` (`recorta_produto.py … 225`) |
 
 Canto da tela (teste `produtos/teste_canto_p1.jpg`): miniatura + nome + "CÓDIGO NO MERCADO LIVRE:" + código em amarelo.
