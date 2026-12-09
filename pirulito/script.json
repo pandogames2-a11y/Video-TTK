@@ -235,16 +235,16 @@
   "tail": 0.8
  },
  {
-  "scene": "part2",
-  "voice": "none",
-  "lead": 0.1,
-  "tail": 2.4
- },
- {
   "scene": "cta",
   "voice": "narr",
   "text": "Se quiser promos resenhudas para este Natal, entra na nossa comunidade do Telegram ou do WhatsApp. O link tá na bio do perfil.",
   "lead": 0.3,
   "tail": 1.2
+ },
+ {
+  "scene": "part2",
+  "voice": "none",
+  "lead": 0.1,
+  "tail": 2.4
  }
 ]

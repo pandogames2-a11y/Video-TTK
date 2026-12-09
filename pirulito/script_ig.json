@@ -235,17 +235,17 @@
   "tail": 0.8
  },
  {
-  "scene": "part2",
-  "voice": "none",
-  "lead": 0.1,
-  "tail": 2.4
- },
- {
   "scene": "cta_ig",
   "voice": "narr",
   "text": "Se quiser promos resenhudas para este Natal, entra na nossa comunidade do Telegram ou do WhatsApp. Comenta eu quero, que eu te envio o link na DM.",
   "say": "Se quiser promos resenhudas para este Natal, entra na nossa comunidade do Telegram ou do WhatsApp. Comenta eu quero, que eu te envio o link na dê éme.",
   "lead": 0.3,
   "tail": 1.2
+ },
+ {
+  "scene": "part2",
+  "voice": "none",
+  "lead": 0.1,
+  "tail": 2.4
  }
 ]
