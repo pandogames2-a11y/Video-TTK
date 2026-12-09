@@ -1,18 +1,243 @@
 [
- {"scene":"open","voice":"narr","text":"Nessa cidade, as pessoas só podem escolher chupar ou lamber pirulito.","lead":0.0,"tail":0.3},
- {"scene":"examples","voice":"narr","text":"A tia da merenda chupa. O carteiro lambe. O cachorro chupa. Já o gato lambe.","lead":0.1,"tail":0.3},
- {"scene":"decree","voice":"narr","text":"E foi sendo assim por longos anos, desde o decreto do rei Júlio Cocielo Primeiro até os dias de hoje.","say":"E foi sendo assim por longos anos, desde o decreto do rei Júlio Cocielo primeiro, até os dias de hoje.","lead":0.2,"tail":0.3},
- {"scene":"ney","voice":"narr","text":"Pois um menino, chamado Menino Ney, disse que estava cansado de lamber, pois desde a sua infância só lambia, e agora ele queria chupar.","lead":0.2,"tail":0.3},
- {"scene":"dad","voice":"narr","text":"Mas seu pai nunca o deixou fazer isso, pois dizia ser um crime gravíssimo.","lead":0.2,"tail":0.3},
- {"scene":"school","voice":"narr","text":"Então, um dia, voltando da escola com seu amigo, ele disse a ele que, à noite, por volta das 10 e 30, ia chupar.","say":"Então, um dia, voltando da escola com seu amigo, ele disse a ele que, à noite, por volta das dez e trinta, ia chupar.","lead":0.2,"tail":0.3},
- {"scene":"friend","voice":"narr","text":"Seu amigo disse: \"Você não tem medo, cara? Dizem que quem contraria a regra sofre uma consequência terrível.\"","lead":0.2,"tail":0.3},
- {"scene":"decided","voice":"narr","text":"Mas o Menino Ney estava decidido. E assim foi feito.","lead":0.2,"tail":0.3},
- {"scene":"room","voice":"narr","text":"Em seu quarto, quando deu o horário, ele pegou o pirulito e enfiou tudo na boca, começando a chupar.","lead":0.2,"tail":0.4},
- {"scene":"flame","voice":"narr","text":"Nessa mesma hora, ele sentiu uma chama se acender dentro dele, e começou a ouvir uma voz em seu ouvido.","lead":0.2,"tail":0.3},
- {"scene":"voice","voice":"narr","text":"Uma voz… A voz o dizia para ir até o campo, porque lá ele iria entender o que realmente aconteceu.","lead":0.2,"tail":0.3},
- {"scene":"window","voice":"narr","text":"Menino Ney, então, calçou seu sapato e, sem ninguém de casa o ver, saiu pela janela até o campo.","lead":0.2,"tail":0.3},
- {"scene":"field","voice":"narr","text":"Chegando lá, ele viu um homem parado na arquibancada. Ele estava com algo na boca, mas não era um pirulito.","lead":0.2,"tail":0.3},
- {"scene":"walk","voice":"narr","text":"Ele começou a andar em direção ao Menino Ney.","lead":0.2,"tail":0.3},
- {"scene":"face","voice":"narr","text":"Quando os dois ficaram frente a frente, Menino Ney viu, e ficou claro o que era aquilo na boca do homem… e quem ele era…","lead":0.2,"tail":0.8},
- {"scene":"part2","voice":"none","lead":0.1,"tail":2.4}
+ {
+  "scene": "open",
+  "voice": "narr",
+  "text": "Nessa cidade, as pessoas só podem escolher chupar ou lamber pirulito.",
+  "lead": 0.0,
+  "tail": 0.3
+ },
+ {
+  "scene": "examples",
+  "voice": "narr",
+  "text": "A tia da merenda chupa. O carteiro lambe. O cachorro chupa. Já o gato lambe.",
+  "lead": 0.1,
+  "tail": 0.3
+ },
+ {
+  "scene": "decree",
+  "voice": "narr",
+  "text": "E foi sendo assim por longos anos, desde o decreto do rei Júlio Cocielo Primeiro até os dias de hoje.",
+  "say": "E foi sendo assim por longos anos, desde o decreto do rei Júlio Cocielo primeiro, até os dias de hoje.",
+  "lead": 0.2,
+  "tail": 0.3
+ },
+ {
+  "scene": "ney",
+  "voice": "narr",
+  "text": "Pois um menino, chamado Menino Ney, disse que estava cansado de lamber, pois desde a sua infância só lambia, e agora ele queria chupar.",
+  "lead": 0.2,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Pois um menino, chamado Menino Ney, disse que estava cansado de lamber, pois desde a sua infância só lambia, e agora ele queria chupar."
+   },
+   {
+    "clip": "neymar",
+    "who": "ney",
+    "cut": [
+     [
+      85.3,
+      86.7
+     ]
+    ],
+    "text": "\"Isso é minha vida particular.\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "dad",
+  "voice": "narr",
+  "text": "Mas seu pai nunca o deixou fazer isso, pois dizia ser um crime gravíssimo.",
+  "lead": 0.2,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Mas seu pai nunca o deixou fazer isso, pois dizia ser um crime gravíssimo."
+   },
+   {
+    "clip": "neymar",
+    "who": "ney",
+    "cut": [
+     [
+      66.88,
+      67.64
+     ],
+     [
+      70.38,
+      72.4
+     ]
+    ],
+    "text": "\"Por que que eu não posso? Acho que não tem um, um porquê, né?\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "school",
+  "voice": "narr",
+  "text": "Então, um dia, voltando da escola com seu amigo, ele disse a ele que, à noite, por volta das 10 e 30, ia chupar.",
+  "say": "Então, um dia, voltando da escola com seu amigo, ele disse a ele que, à noite, por volta das dez e trinta, ia chupar.",
+  "lead": 0.2,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Então, um dia, voltando da escola com seu amigo, ele disse a ele que, à noite, por volta das 10 e 30, ia chupar.",
+    "say": "Então, um dia, voltando da escola com seu amigo, ele disse a ele que, à noite, por volta das dez e trinta, ia chupar."
+   },
+   {
+    "clip": "ney_fake",
+    "who": "amigo",
+    "cut": [
+     [
+      29.2,
+      31.45
+     ]
+    ],
+    "text": "\"Está seguro? Está seguro?\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "friend",
+  "voice": "narr",
+  "text": "Seu amigo disse: \"Você não tem medo, cara? Dizem que quem contraria a regra sofre uma consequência terrível.\"",
+  "lead": 0.2,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Seu amigo disse: \"Você não tem medo, cara? Dizem que quem contraria a regra sofre uma consequência terrível.\""
+   },
+   {
+    "clip": "neymar_medo",
+    "who": "ney",
+    "cut": [
+     [
+      4.1,
+      5.96
+     ]
+    ],
+    "text": "\"Eles têm mais medo de me pegar do que eu deles.\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "decided",
+  "voice": "narr",
+  "text": "Mas o Menino Ney estava decidido. E assim foi feito.",
+  "lead": 0.2,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Mas o Menino Ney estava decidido."
+   },
+   {
+    "clip": "neymar",
+    "who": "ney",
+    "cut": [
+     [
+      73.1,
+      74.8
+     ]
+    ],
+    "text": "\"É, eu posso sim, e eu vou.\"",
+    "gap": 0.3
+   },
+   {
+    "text": "E assim foi feito.",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "room",
+  "voice": "narr",
+  "text": "Em seu quarto, quando deu o horário, ele pegou o pirulito e enfiou tudo na boca, começando a chupar.",
+  "lead": 0.2,
+  "tail": 0.4,
+  "parts": [
+   {
+    "text": "Em seu quarto, quando deu o horário, ele pegou o pirulito e enfiou tudo na boca, começando a chupar."
+   },
+   {
+    "clip": "neymar",
+    "who": "ney",
+    "cut": [
+     [
+      97.6,
+      101.25
+     ]
+    ],
+    "text": "\"Acabo errando, sim, como errei já muitas vezes, e ainda vou errar.\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "flame",
+  "voice": "narr",
+  "text": "Nessa mesma hora, ele sentiu uma chama se acender dentro dele, e começou a ouvir uma voz em seu ouvido.",
+  "lead": 0.2,
+  "tail": 0.3
+ },
+ {
+  "scene": "voice",
+  "voice": "narr",
+  "text": "Uma voz… A voz o dizia para ir até o campo, porque lá ele iria entender o que realmente aconteceu.",
+  "lead": 0.2,
+  "tail": 0.3
+ },
+ {
+  "scene": "window",
+  "voice": "narr",
+  "text": "Menino Ney, então, calçou seu sapato e, sem ninguém de casa o ver, saiu pela janela até o campo.",
+  "lead": 0.2,
+  "tail": 0.3
+ },
+ {
+  "scene": "field",
+  "voice": "narr",
+  "text": "Chegando lá, ele viu um homem parado na arquibancada. Ele estava com algo na boca, mas não era um pirulito.",
+  "lead": 0.2,
+  "tail": 0.3
+ },
+ {
+  "scene": "walk",
+  "voice": "narr",
+  "text": "Ele começou a andar em direção ao Menino Ney.",
+  "lead": 0.2,
+  "tail": 0.3,
+  "parts": [
+   {
+    "text": "Ele começou a andar em direção ao Menino Ney."
+   },
+   {
+    "clip": "neymar",
+    "who": "ney",
+    "cut": [
+     [
+      19.78,
+      22.05
+     ]
+    ],
+    "text": "\"Eu tô falando com vocês, tem como olhar pra mim, por gentileza?\"",
+    "gap": 0.3
+   }
+  ]
+ },
+ {
+  "scene": "face",
+  "voice": "narr",
+  "text": "Quando os dois ficaram frente a frente, Menino Ney viu, e ficou claro o que era aquilo na boca do homem… e quem ele era…",
+  "lead": 0.2,
+  "tail": 0.8
+ },
+ {
+  "scene": "part2",
+  "voice": "none",
+  "lead": 0.1,
+  "tail": 2.4
+ }
 ]

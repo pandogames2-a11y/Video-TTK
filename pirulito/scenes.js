@@ -328,7 +328,7 @@ function direct(t) {
       schoolBld(800);
       const jump = t > tch ? Math.max(0, Math.sin((t - tch) * 9)) * 40 * Math.exp(-(t - tch) * 3) : 0;
       pessoa('amigo', px + 70, G, { face: 1, walk: 1, phase: t * 7 + 1, jump: -jump * 3, armL: [.4, .3], armR: [.25 + jump * .02, .2] });
-      pessoa('ney', px - 60, G, { face: 1, walk: 1, phase: t * 7, talk: t > wt('disse', 'school') && t < SC('school').say1 ? talk(t) * .5 : 0, armR: [.4, .3] });
+      pessoa('ney', px - 60, G, { face: 1, walk: 1, phase: t * 7, talk: t > wt('disse', 'school') && t < wt('chupar', 'school') + .5 ? talk(t) * .5 : 0, armR: [.4, .3] });
     });
     if (t > tn - .2) card(['22:30'], (t - tn + .2) / .35, 330, { size: 120, bg: '#1b2a63', fg: '#ffd60a', rot: -.04 });
     if (t > tch - .1) card(['VOU CHUPAR!'], (t - tch + .1) / .3, 520, { size: 72, bg: '#ff7ab8', fg: '#fff', rot: .05 });
@@ -339,7 +339,7 @@ function direct(t) {
     const sa = wt('você', 'friend'), tt2 = wt('consequência', 'friend'), cam = RUA(1735, 3.9 + ease(u / 6) * .4, 1360);
     rua2d(t, cam, () => {
       pessoa('ney', 1660, G, { face: 1, armR: [.3, .2] });
-      pessoa('amigo', 1800, G, { face: -1, talk: t > sa ? talk(t) * .7 : 0, armL: [1.4 + Math.sin(t * 6) * .3, .8], armR: [.5, .3], tilt: -.04, after: h => { if (t > sa) sweat(h.head[0] + 80, h.head[1] - 60, t); } });
+      pessoa('amigo', 1800, G, { face: -1, talk: t > sa && t < wt('terrível', 'friend') + .6 ? talk(t) * .7 : 0, armL: [1.4 + Math.sin(t * 6) * .3, .8], armR: [.5, .3], tilt: -.04, after: h => { if (t > sa) sweat(h.head[0] + 80, h.head[1] - 60, t); } });
     });
     if (t > tt2 - .2) stamp('CONSEQUÊNCIA TERRÍVEL', (t - tt2 + .2) / .3, 540, 380, '#7b2cbf', .08, 58);
     return;
@@ -422,7 +422,7 @@ function direct(t) {
   }
 
   if (n === 'walk') {
-    const k = ease(u / 2.6), mx = lerp(1380, 900, k), my = lerp(ARQ.top, 1350, clamp(k * 1.4)), cam = { cx: lerp(1100, 800, k), zoom: 1.9, ay: 1350, sy: 1480 };
+    const k = ease(u / 2.6), mx = lerp(1380, 900, k), my = lerp(ARQ.top, 1350, clamp(k * 1.4)), cz = closeOn('ney'), cam = { cx: lerp(lerp(1100, 800, k), 700, cz), zoom: lerp(1.9, 2.5, cz), ay: 1350, sy: 1480 };
     fieldSet(t, cam, () => {
       pessoa('ney', 516, 1350, { face: 1, armL: [.6, .3], armR: [.6, .3], after: h => sweat(h.head[0] + 70, h.head[1] - 60, t) });
       pessoa('sombra', mx, my, { face: -1, walk: 1, phase: t * 5, scale: S * 1.15, after: h => { for (const ex of [-40, 40]) { X.fillStyle = 'rgba(255,255,255,.85)'; X.beginPath(); X.ellipse(h.head[0] + ex, h.head[1] - 10, 16, 8, 0, 0, 7); X.fill(); } } });
