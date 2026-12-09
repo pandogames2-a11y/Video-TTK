@@ -48,7 +48,8 @@ Cenas sugeridas (vídeos reais grátis do Mixkit, como no vídeo do tênis):
 - Nome do perfume + notas **bem pequenos no cantinho** (em cima, à esquerda).
 - Amostra: `python3 preview_cenas.py` → `amostra_cenas_perfumes.mp4` (frases de exemplo minhas até o usuário escrever o roteiro).
 - (03/12) **Miniatura do perfume ao lado do nome** no canto (provisória: frasco desenhado `thumbs_provisorios.py` → `thumbs/*.png`; trocar pelas fotos reais dos anúncios sem fundo).
-- (03/12) **Legenda letra por letra** (máquina de escrever: cada letra acende na sua vez, em ASS com `\t` de alpha; a frase não aparece formada). Na versão final, o ritmo das letras segue o tempo de cada palavra da narração.
+- (09/12) **Legenda UMA PALAVRA DE CADA VEZ** (pedido do usuário): amarela, maiúsculas, contorno escuro, entra com leve desfoque e cresce um pouco, no tempo exato de cada palavra da voz (ElevenLabs). Substitui a letra por letra.
+- (03/12, substituída) **Legenda letra por letra** (máquina de escrever: cada letra acende na sua vez, em ASS com `\t` de alpha; a frase não aparece formada). Na versão final, o ritmo das letras segue o tempo de cada palavra da narração.
 
 ## ROTEIRO DO USUÁRIO (texto oficial — só entra o que ele escreve)
 ### Abertura (08/12/2026)

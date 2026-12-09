@@ -167,14 +167,32 @@ tend = ev[-1].split(",")[2]
 ev.append(f"Dialogue: 2,{ts(ta)},{tend},Num,,0,0,0,,{{\\pos(540,760)}}" + W(0) + "5")
 ev.append(f"Dialogue: 2,{ts(ta)},{tend},Tit,,0,0,0,,{{\\pos(540,960)}}" + W(250) + "PRESENTES " + W(480) + "DE NATAL")
 ev.append(f"Dialogue: 2,{ts(ta)},{tend},Sub,,0,0,0,,{{\\pos(540,1090)}}" + W(800) + "QUE SUA FAMÍLIA " + W(1150) + "VAI ADORAR")
-for i,(a,b,c) in enumerate(caps):
-    n = sum(1 for ch in c if ch != "\n"); step = (b - a) * 1000 * 0.9 / max(1, n)
-    txt, ms = "", 0
-    for ch in c:
-        if ch == "\n": txt += "\\N"; continue
-        txt += "{\\alpha&HFF&\\t(%d,%d,\\alpha&H00&)}%s" % (ms, ms + 50, ch); ms += step
-    end = caps[i+1][0] if i+1 < len(caps) else END
-    ev.append(f"Dialogue: 3,{ts(a)},{ts(min(end, b + 1.2))},Cap,,0,0,0,,{txt}")
+# legenda: UMA PALAVRA DE CADA VEZ (pedido 09/12), no tempo exato da fala (ElevenLabs) ou proporcional (Piper)
+for f, st, d, chars in plan:
+    if f.get("titulo"): continue
+    cw = " ".join(c for c, _ in f["partes"]).split()
+    if not cw: continue
+    if chars:
+        say = "".join(c for c, _ in chars)
+        sw = [(norm(m.group()), chars[m.start()][1]) for m in re.finditer(r"\S+", say)]
+    else:
+        sw = [(norm(m.group()), d * m.start() / max(1, len(f["say"]))) for m in re.finditer(r"\S+", f["say"])]
+    tw, j = [], 0
+    for w in cw:
+        k = next((k for k in range(j, min(j + 5, len(sw))) if sw[k][0] == norm(w)), None)
+        if k is None: tw.append(None)
+        else: tw.append(sw[k][1]); j = k + 1
+    if tw[0] is None: tw[0] = 0.0
+    for i in range(len(tw)):   # palavra que não bateu (ex.: "122" falado por extenso): fica entre as vizinhas
+        if tw[i] is None:
+            nx = next((x for x in tw[i+1:] if x is not None), d - 0.3); pv = tw[i-1]
+            gap = [x for x in tw[i:]].index(next((x for x in tw[i:] if x is not None), None)) if any(x is not None for x in tw[i:]) else len(tw) - i
+            tw[i] = pv + (nx - pv) / (gap + 1)
+    for i, w in enumerate(cw):
+        a0 = st + tw[i]; a1 = st + (tw[i+1] if i + 1 < len(cw) else d + 0.15)
+        a1 = min(a1, a0 + 1.1)
+        ev.append(f"Dialogue: 3,{ts(a0)},{ts(max(a1, a0 + 0.12))},Word,,0,0,0,,"
+                  "{\\fad(50,40)\\blur4\\fscx82\\fscy82\\t(0,110,\\blur0\\fscx100\\fscy100)}" + w.upper())
 # cantinho: um bloco por produto, do 1º ao último trecho dele
 blocks = {}
 for pid, a, b in prods: blocks[pid] = (min(a, blocks.get(pid,(a,b))[0]), max(b, blocks.get(pid,(a,b))[1]))
@@ -192,6 +210,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Word,Inter Display,96,&H0000D4FF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,8,3,2,40,40,380,1
 Style: Cap,Inter Display,66,&H0000D4FF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,400,1
 Style: Dim,Inter Display,10,&H70000000,&H70000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: Num,Inter Display,300,&H0000D4FF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,10,4,5,0,0,0,1
