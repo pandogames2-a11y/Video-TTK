@@ -450,4 +450,25 @@ function direct(t) {
     card(['PARTE 2'], (u - .4) / .4, 960, { size: 150, bg: '#ff7ab8', rot: .03 });
     return;
   }
+
+  if (n === 'cta' || n === 'cta_ig') { // chamada para a comunidade de promos
+    X.fillStyle = '#0d1b2a'; X.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) starAt(rnd(i) * W, rnd(i + 9) * H, 6 + rnd(i + 3) * 8, `rgba(255,255,255,${.15 + .3 * rnd(i + 5)})`);
+    for (let i = 0; i < 14; i++) { const y = ((t * 60 + rnd(i) * H) % (H + 100)) - 50; starAt(rnd(i + 20) * W, y, 8, 'rgba(255,214,10,.5)'); }
+    const ki = spring(u / .45), bob = Math.sin(t * 3) * 14;
+    if (ki > 0) { X.save(); X.translate(330, 430 + bob); X.scale(ki * .8, ki * .8); // Telegram
+      X.beginPath(); X.arc(0, 0, 170, 0, 7); X.fillStyle = '#2aabee'; X.fill(); X.lineWidth = 14; X.strokeStyle = INK; X.stroke();
+      X.rotate(-.18); poly([[-95, 5], [100, -75], [55, 95], [15, 40]], '#fff', 9); poly([[15, 40], [100, -75], [-5, 85]], '#cfe9f7', 7); X.restore(); }
+    const kw = spring((u - .15) / .45);
+    if (kw > 0) { X.save(); X.translate(750, 430 - bob); X.scale(kw * .8, kw * .8); // WhatsApp
+      X.beginPath(); X.arc(0, 0, 170, 0, 7); X.fillStyle = '#25d366'; X.fill(); X.lineWidth = 14; X.strokeStyle = INK; X.stroke();
+      X.beginPath(); X.arc(0, -8, 95, 0, 7); X.moveTo(-60, 60); X.lineTo(-95, 100); X.lineTo(-20, 80); X.fillStyle = '#fff'; X.fill(); X.lineWidth = 9; X.stroke();
+      X.save(); X.translate(0, -8); X.rotate(.6); X.fillStyle = '#25d366'; X.beginPath(); X.roundRect(-22, -48, 44, 96, 16); X.fill(); X.restore(); X.restore(); }
+    card(['PROMOS RESENHUDAS', 'DE NATAL'], (u - .3) / .4, 760, { size: 66, cols: ['#d62828', '#2b9348'] });
+    card(['COMUNIDADE NO TELEGRAM', 'E NO WHATSAPP'], (u - .45) / .4, 960, { size: 56, cols: ['#1b8ad3', '#128c4a'] });
+    if (n === 'cta') card(['LINK NA BIO DO PERFIL'], (t - wt('link', n) + .2) / .4, 1160, { size: 74, bg: '#ffd60a', rot: .03 });
+    else { card(['COMENTA "EU QUERO"'], (t - wt('comenta', n) + .2) / .4, 1140, { size: 74, bg: '#ff4d8d', fg: '#fff', rot: -.04 });
+      card(['TE ENVIO O LINK NA DM'], (t - wt('link', n) + .2) / .4, 1300, { size: 64, bg: '#ffd60a', rot: .03 }); }
+    return;
+  }
 }

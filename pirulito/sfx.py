@@ -72,3 +72,6 @@ steps(SCN['walk']['t0'] + .1, SCN['walk']['t1'], .5, .25, heavy=True)
 heart(SCN['walk']['t0'], SCN['face']['t1'] - .5, .3)
 sting(wt('viu', 'face'), .25); sting(wt('quem', 'face'), .3)
 p2 = SCN['part2']['t0']; whoosh(p2, .5); thud(p2 + .4, .6)
+
+ct = SCN.get('cta') or SCN.get('cta_ig')
+if ct: chime(ct['t0'] + .15)
