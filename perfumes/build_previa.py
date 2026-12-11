@@ -44,8 +44,10 @@ for i, f in enumerate(R["falas"]):
     if ELEVEN:
         wav = f"audio/el_{f['id']}.wav"
         prev = R["falas"][i-1]["say"] if i else ""; nxt = R["falas"][i+1]["say"] if i+1 < len(R["falas"]) and "versao" not in R["falas"][i+1] else ""
+        if f.get("cortada"): continue   # fala tirada do vídeo (só fica como contexto da voz, mantém o cache)
         chars = eleven(f["say"], wav, prev, nxt)
     else:
+        if f.get("cortada"): continue
         wav = f"audio/{f['id']}.wav"; key = f"audio/{f['id']}.txt"; chars = None
         if not (os.path.exists(wav) and os.path.exists(key) and open(key).read() == f["say"]):
             subprocess.run(["python3","-m","piper","-m",PIPER+".onnx","-c",PIPER+".onnx.json","-f",wav,"--length-scale","0.88"],

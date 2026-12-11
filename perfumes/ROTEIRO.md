@@ -125,3 +125,5 @@ Qualidades da camisa (minhas, a pedido do usuário): "É o modelo torcedor 2026/
 `TTS=eleven SPEED=1.15 python3 build_previa.py presentes_tiktok_final.mp4` e o mesmo com `VERSAO=ig` → `presentes_instagram_facebook_final.mp4` (2:06 / 2:05).
 Conta `api.us.elevenlabs.io` (tentada primeiro): ficou 9.508/10.000. Cache em `audio/cache/` (mudar texto de uma fala gasta crédito de novo só nela e nas vizinhas).
 As legendas usam o tempo exato de cada letra do ElevenLabs para dividir as partes. "cancerígenos" ficou (texto do usuário; recomendei tirar).
+
+- (11/12) **Início cortado** (pedido do usuário): o vídeo começa direto no título "5 presentes de Natal que sua família vai adorar". As falas ab1/ab2 ficaram no `roteiro.json` com `"cortada": true` (não entram no vídeo; só servem de contexto pra voz não mudar). TikTok 1:59, Instagram/Facebook 1:58.
