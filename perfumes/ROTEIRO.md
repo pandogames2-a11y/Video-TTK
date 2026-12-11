@@ -127,3 +127,4 @@ Conta `api.us.elevenlabs.io` (tentada primeiro): ficou 9.508/10.000. Cache em `a
 As legendas usam o tempo exato de cada letra do ElevenLabs para dividir as partes. "cancerígenos" ficou (texto do usuário; recomendei tirar).
 
 - (11/12) **Início cortado** (pedido do usuário): o vídeo começa direto no título "5 presentes de Natal que sua família vai adorar". As falas ab1/ab2 ficaram no `roteiro.json` com `"cortada": true` (não entram no vídeo; só servem de contexto pra voz não mudar). TikTok 1:59, Instagram/Facebook 1:58.
+- (11/12) **Música de Natal do usuário** (Drive, pasta "exemplos de edição", `2026-12-11 14-04-43.mp3`, não vai pro repositório) de fundo, volume 0.16 (~10 dB abaixo da voz), começando em 1,7 s do arquivo (pula o silêncio), fade in/out → `presentes_tiktok_final_musica.mp4` e `presentes_instagram_facebook_final_musica.mp4` (ffmpeg amix por cima dos `_final.mp4`).
